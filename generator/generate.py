@@ -227,6 +227,26 @@ def ask_gemini(prompt):
 INTERVIEW_SLOTS = {1, 3}  # part % 5: 2 of every 5 topics (about 2 a day) are interview query questions
 
 
+# Planned topics (user's list, 2026-11-29): important beginner/intermediate topics, taken in order.
+PLANNED_CONCEPTS = ["COUNT(*) vs COUNT", "NULL in Aggregates", "ORDER BY 2 Columns", "OFFSET Pagination",
+                    "INSERT INTO SELECT", "AUTO_INCREMENT", "CHECK Constraint", "Composite Key", "Primary vs Unique",
+                    "ON DELETE CASCADE", "ROUND, CEIL, FLOOR", "STRING_AGG", "DDL DML DCL TCL", "3 Tables JOIN",
+                    "Anti Join", "INTERSECT & EXCEPT", "UPDATE with JOIN", "DELETE with JOIN", "UPSERT",
+                    "Scalar Subquery", "Temporary Table", "DATEDIFF & EXTRACT", "Clustered Index",
+                    "Composite Index", "Materialized View", "Function vs Proc", "GRANT & REVOKE", "SAVEPOINT",
+                    "SQL vs NoSQL", "OLTP vs OLAP"]
+PLANNED_INTERVIEW = ["No-Order Customers", "Above Dept Average", "Dept Count with 0", "Customer 1st Order",
+                     "YoY Growth %", "Find Missing IDs", "Median Salary", "Odd / Even Rows", "Swap Gender",
+                     "Pass All Subjects"]
+
+
+def planned_next(part, current_topic=""):
+    """The next topic from the planned list (interview list for interview slots); None when the list is used up."""
+    done = {t["topic"].strip().lower() for t in topics()} | {current_topic.strip().lower()}
+    pool = PLANNED_INTERVIEW if is_interview(part + 1) else PLANNED_CONCEPTS
+    return next((t for t in pool if t.lower() not in done), None)
+
+
 def is_interview(part):
     return part % 5 in INTERVIEW_SLOTS
 
@@ -249,11 +269,15 @@ def build_prompt(pid, part, topic, feedback=None, previous=None):
         want += (" This is an INTERVIEW QUERY QUESTION post (module \"Interview Prep\"): one real SQL interview"
                  " problem - the sample table(s), what we must find, the FULL query, a clause-by-clause breakdown"
                  " and the exact result rows.")
-    if is_interview(part + 1):
+    planned = planned_next(part, topic or "")
+    if planned:
+        want += f' "next" MUST be exactly "{planned}".'
+    elif is_interview(part + 1):
         want += (' "next" MUST be the title of a real SQL INTERVIEW QUERY question (<= 18 chars, e.g. "Duplicate'
                  ' Emails", "Consecutive Logins", "Dept Top Earner"), not covered yet.')
     else:
-        want += ' "next" must be a concept topic (not an interview query question).'
+        want += (' "next" must be an IMPORTANT beginner/intermediate concept that is asked in interviews or used'
+                 ' daily (not a niche / deep / DBA-only topic, not an interview query question).')
     prompt = (f"{RULES}\nAlready covered topics:\n{covered}\n\nTwo example posts:\n{examples}\n\n"
               f'Now write post id "{pid}", part {part}. {want}')
     if feedback:
@@ -302,9 +326,12 @@ def validate(c, pid, part, promised=None):
     for k in ("module", "topic", "hook", "slides", "caption"):
         if not c.get(k):
             raise ValueError(f"missing {k}")
-    if c.get("next") and len(c["next"]) > 22:
+    planned = planned_next(part, c.get("topic", ""))
+    if planned:
+        c["next"] = planned  # the next topic comes from the planned list, not from the AI
+    elif c.get("next") and len(c["next"]) > 22:
         raise ValueError(f'"next" topic "{c["next"]}" is too long; keep it <= 18 chars')
-    if c.get("next"):
+    if c.get("next") and not planned:
         nw = words(c["next"])  # reject only a next topic that adds nothing new to a covered one
         dup = next((t for t in topics() + [{"id": c.get("id", ""), "topic": c.get("topic", "")}]
                     if nw and nw <= words(t["topic"])), None)
