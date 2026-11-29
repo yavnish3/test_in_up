@@ -1,0 +1,302 @@
+{
+ "format": "BEFORE / AFTER",
+ "plan": "Using Before/After format to show how Covering Index skips the heavy table lookup, making it the perfect visual for performance gains.",
+ "theme": "fire",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Query slow? Covering Index se magic karo aur speed full on badhao bro.",
+   "say": "Query slow? Covering Index se magic karo aur speed full on badhao bro.",
+   "cues": [
+    {
+     "word": "Covering",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "karo",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Covering **Index**",
+   "visual": {
+    "type": "define",
+    "term": "Covering Index",
+    "meaning": "Index ke andar hi required data store karna taaki original table tak jana na pade.",
+    "at": "Covering",
+    "meaning_at": "data"
+   },
+   "cap": "Covering Index matlab index ke andar hi required data store karna, taaki original table tak jana hi na pade.",
+   "say": "Covering Index matlab index ke andar hi required data store karna, taaki original table tak jana hi na pade.",
+   "cues": [
+    {
+     "word": "Covering",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "data",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "andar",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "**Create** Index",
+   "visual": {
+    "type": "query",
+    "file": "idx.sql",
+    "lines": [
+     {
+      "code": "CREATE INDEX idx_emp_sal",
+      "at": "Pehle,",
+      "explain": "Naya index structure banaya yahan."
+     },
+     {
+      "code": "ON employees (dept, salary);",
+      "at": "Phir,",
+      "explain": "Ab dept aur salary index mein hai."
+     },
+     {
+      "code": "SELECT dept, salary",
+      "at": "Uske",
+      "explain": "Wahi columns lo jo index mein hain."
+     },
+     {
+      "code": "FROM employees",
+      "at": "Phir,",
+      "explain": "Ye base table ko point karti hai."
+     },
+     {
+      "code": "WHERE dept = 'IT';",
+      "at": "Aakhir",
+      "explain": "Sirf IT dept ka data filter karo."
+     }
+    ],
+    "output": "IT | 50k",
+    "output_at": "hai"
+   },
+   "cap": "Pehle, naya index structure banaya yahan. Phir, ab dept aur salary index mein hai. Uske baad, wahi columns lo jo index mein hain. Phir, ye base table ko point karti hai. Aakhir mein, sirf IT dept ka data filter karo.",
+   "say": "Pehle, naya index structure banaya yahan. Phir, ab dept aur salary index mein hai. Uske baad, wahi columns lo jo index mein hain. Phir, ye base table ko point karti hai. Aakhir mein, sirf IT dept ka data filter karo.",
+   "cues": [
+    {
+     "word": "index",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Phir,",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "sirf",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Query **Demo**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "DEPT",
+     "SALARY"
+    ],
+    "rows": [
+     [
+      "IT",
+      "50k"
+     ],
+     [
+      "IT",
+      "60k"
+     ]
+    ],
+    "row_at": [
+     "IT"
+    ],
+    "highlight": [
+     0,
+     1
+    ]
+   },
+   "cap": "Jab tum ye query chalaoge, database original table skip kar dega. Wo direct index se data uthayega, literally lightning fast, no cap bro.",
+   "say": "Jab tum ye query chalaoge, database original table skip kar dega. Wo direct index se data uthayega, literally lightning fast, no cap bro.",
+   "cues": [
+    {
+     "word": "skip",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "fast",
+     "do": "kinetic",
+     "target": "0.1ms 🚀"
+    },
+    {
+     "word": "table",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Index **Only**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Normal",
+     "at": "Normal",
+     "points": [
+      "Table lookup"
+     ]
+    },
+    "right": {
+     "label": "Covering",
+     "at": "Covering",
+     "points": [
+      "No lookup"
+     ]
+    }
+   },
+   "cap": "Normal index mein table lookup zaroori hai, lekin Covering Index mein table lookup skip ho jaata hai. Full on mastery, literally magic.",
+   "say": "Normal index mein table lookup zaroori hai, lekin Covering Index mein table lookup skip ho jaata hai. Full on mastery, literally magic.",
+   "cues": [
+    {
+     "word": "lookup",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "skip",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "zaroori",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Badi **Galti**",
+   "visual": {
+    "type": "code",
+    "file": "mistake.sql",
+    "lines": [
+     {
+      "code": "SELECT * FROM employees",
+      "at": "SELECT"
+     }
+    ]
+   },
+   "cap": "SELECT * mat likho, kyunki sari columns index mein nahi hoti. Sirf wahi cols select karo jo index mein hain, varna table lookup hoga.",
+   "say": "SELECT * mat likho, kyunki sari columns index mein nahi hoti. Sirf wahi cols select karo jo index mein hain, varna table lookup hoga.",
+   "cues": [
+    {
+     "word": "mat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "select",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Key **Points**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Index mein required data",
+      "at": "Index"
+     },
+     {
+      "text": "Table lookup skip",
+      "at": "skip"
+     },
+     {
+      "text": "Avoid SELECT *",
+      "at": "Avoid"
+     }
+    ]
+   },
+   "cap": "Index mein saara required data rakho, table lookup skip karo, aur SELECT * se bachna zaroori hai. Covering Index is full on king.",
+   "say": "Index mein saara required data rakho, table lookup skip karo, aur SELECT * se bachna zaroori hai. Covering Index is full on king.",
+   "cues": [
+    {
+     "word": "king",
+     "do": "kinetic",
+     "target": "MASTER 🏆"
+    },
+    {
+     "word": "rakho,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "SELECT",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Query slow? Covering Index se magic karo! 🚀\n\n✅ Index mein saara required data\n✅ Table lookup skip ho jaata hai\n✅ SELECT * se bachna zaroori\n✅ Sirf zaroori cols select karein\n\nSQL Series · Part 95\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #coding #database #tech #interviewtips #queryoptimization #datascience #softwareengineering #learnsql #codinglife #the30secdev #backend #webdev #mysql #postgresql #performance #indexing #programming #techreels #codingtips #devcommunity #computerscience #data #sqlserver #query #optimization #databaseadministration #codingbootcamp #developer #techeducation",
+ "beat_times": [
+  [
+   0.0,
+   3.83
+  ],
+  [
+   3.83,
+   10.2
+  ],
+  [
+   10.2,
+   23.64
+  ],
+  [
+   23.64,
+   31.82
+  ],
+  [
+   31.82,
+   39.01
+  ],
+  [
+   39.01,
+   46.52
+  ],
+  [
+   46.52,
+   53.49
+  ]
+ ],
+ "voice": "gemini"
+}

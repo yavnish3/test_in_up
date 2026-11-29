@@ -346,10 +346,48 @@ def fix_demo(b):
     v["steps"] = steps
 
 
+# story format -> words its hook must contain (all regexes must match) + an example hook
+HOOK_PATTERNS = {
+    "BUG HUNT": ([r"bug|galat|wrong"], "Ye query galat rows de rahi hai, bug dhoondo 👀"),
+    "BEFORE AFTER": ([r"pehle|before", r"\bab\b|after|baad|now"], "Meri query pehle 10 sec, ab 0.1 sec - kaise?"),
+    "REAL WORLD": ([r"swiggy|zomato|flipkart|instagram|bank|upi|amazon|uber|netflix|paytm|zepto|blinkit|ola"],
+                   "Swiggy tumhara order kaise dhoondta hai?"),
+    "BUILD UP": ([r"select \*|ek clause|one clause|step by step"], "SELECT * se shuru, ek clause at a time"),
+    "INTERVIEWER ASKS": ([r"interview"], "Interviewer ne poocha: ___?"),
+    "MYTH VS FACT": ([r"sab bolte|log bolte|myth|sach"], "Sab bolte hain ___. Sach ye hai"),
+    "SPEED RUN": ([r"tareek|ways|\d+\s*sec"], "___ 3 tareekon se, 30 second mein"),
+    "POV": ([r"^\W*pov"], "POV: tumne WHERE bhool ke DELETE chala diya 💀"),
+    "DO THIS NOT THAT": ([r"band karo|mat karo|mat likho|stop"], "SELECT * band karo. Ye likho"),
+    "LISTICLE": ([r"\b\d+\s+(baatein|baate|cheezein|things|tips|galtiyan|tricks|rules)"],
+                 "3 baatein ___ ke baare mein jo pehle pata honi chahiye thi"),
+    "NOBODY TELLS YOU": ([r"koi nahi batata|nobody"], "___ ke baare mein ye koi nahi batata"),
+    "STORYTIME": ([r"\b(meri|mera|maine|mujhe)\b"], "Meri query 10 sec se 0.1 sec kaise hui"),
+    "HOT TAKE": ([r"unpopular|hot take"], "Unpopular opinion: ___"),
+    "TIER LIST": ([r"rank|tier"], "Saare ___ ranked, worst to best"),
+    "REPLY TO COMMENT": ([r"poocha|pucha|comment|asked"], "Kisi ne poocha: ___? Dekho"),
+    "MISTAKES": ([r"galti|mistake"], "Interview clear karna hai? Ye galti mat karna"),
+    "STEAL MY CHEAT SHEET": ([r"cheat ?sheet|steal"], "Meri ___ cheat sheet le lo 📸"),
+}
+
+
+def check_hook(sc, hook):
+    """The hook must follow the chosen story format's hook pattern."""
+    fmt = re.sub(r"[^A-Z ]", " ", str(sc.get("format", "")).upper())
+    fmt = re.sub(r"\s+", " ", fmt).strip()
+    if fmt not in HOOK_PATTERNS:
+        raise ValueError(f'"format" must be one of: {", ".join(HOOK_PATTERNS)} (got "{sc.get("format")}")')
+    pats, example = HOOK_PATTERNS[fmt]
+    text = re.sub(r"\[[a-z ]+\]", "", hook.lower())
+    if not all(re.search(p, text) for p in pats):
+        raise ValueError(f'hook must follow the {fmt} hook pattern, e.g. "{example}" (your hook: "{hook}")')
+    sc["format"] = fmt
+
+
 def check_script(sc, post):
     beats = sc.get("beats") or []
     if len(beats) != 7:
         raise ValueError(f"need 7 beats, got {len(beats)}")
+    check_hook(sc, str(beats[0].get("say", "")))
     for i, b in enumerate(beats):
         b["id"] = ["hook", "b1", "b2", "b3", "b4", "galti", "recap"][i]
         if i > 0:

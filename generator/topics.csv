@@ -93,3 +93,4 @@ SQL091,Interview Prep,Dept Top Earner,"Har dept ka top earner nikalna = classic 
 SQL092,Database Programming,Audit Trail Log,"Audit Trail = Data ka CCTV, OLD aur NEW values track karo, Trigger se automatic logging, Security aur debugging ke liye best",
 SQL093,Interview Prep,Rolling 7-Day Avg,"Rolling avg = trend analysis, 6 PRECEDING zaroori hai, Window functions best weapon, Data smooth karke insights",
 SQL094,Database Design,Index Merge Part 2,"Index Merge = 2 indexes ka combo, AND/OR conditions ke liye useful, EXPLAIN plan se check karo, Composite index hamesha behtar hai",SQL046
+SQL095,Database Design,Covering Index Part 3,"Index mein saara required data, Table lookup skip ho jaata hai, SELECT * se bachna zaroori, Sirf zaroori cols select karein",SQL046
