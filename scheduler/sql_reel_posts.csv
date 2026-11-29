@@ -708,18 +708,6 @@ SQL Series · Part 94
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #SQL #Database #CodingTips #IndexMerge #Backend #SQLTutorial #Programming #Developers #Tech #LearnSQL #InterviewPrep #Databases #Optimization #Hinglish",
-SQL095,Database Design,Covering Index Part 3,SQL046,Part 95 | Covering Index Part 3,"Query fast? Covering Index se magic karo ⚡
-
-✅ Index mein saara required data rakho
-✅ Table lookup skip karke speed badhao
-✅ SELECT * use karna band karo
-✅ Index Only Scan ka fayda uthao
-
-SQL Series · Part 95
-
-Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
-
-#sql #database #indexing #coveringindex #backend #engineering #dbms #mysql #postgresql #codingtips #interviewtips #techhindi #hinglish #sqlqueries #performance #softwaredeveloper #webdev #datasecurity #programming #30secdev #rahul #amit #codinglife #genztech #techeducation #developers #backendengineer #databaseoptimization #fastqueries #nocap",
 SQL096,Interview Prep,No-Order Customers,,Part 96 | No-Order Customers,"Swiggy tumhara order kaise dhoondta hai? 🎯
 
 ✅ No-order = LEFT JOIN + IS NULL
