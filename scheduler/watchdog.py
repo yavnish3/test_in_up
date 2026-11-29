@@ -298,7 +298,7 @@ def check_accounts():
 
 def voice_problem(heard, script_words):
     hw = words(heard)
-    leak = [t for t in TAG_WORDS if t in hw]
+    leak = [t for t in TAG_WORDS if t in hw and t not in script_words]  # the script itself may say "excited"
     if leak:
         return f"voice reads audio tags aloud ({leak})"
     if script_words:
@@ -327,7 +327,11 @@ def transcribe(mp3_url, skip=0):
                                       {"inline_data": {"mime_type": "audio/mp3", "data": data}},
                                       {"text": "Transcribe EVERY spoken word exactly in Roman script. Output only the transcript."}]}]})
                 if r.ok:
-                    return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                    text = r.json()["candidates"][0]["content"]["parts"][0]["text"] or ""
+                    letters = re.findall(r"[^\W\d_]", text)
+                    if not letters or sum(c.isascii() for c in letters) / len(letters) < 0.8:
+                        continue  # empty or Devanagari transcript: unusable, not a silent voice
+                    return text
             except (requests.RequestException, KeyError, IndexError):
                 pass
     return None

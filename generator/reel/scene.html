@@ -301,7 +301,12 @@ R.beats.forEach((b, bi) => {
     h += `<div class="df" id="${id}-df"><div class="tg">📖 DEFINITION</div><div class="tm2" id="${id}-dt">${md(v.term || P.topic)}</div>` +
       `<div class="eq">=</div><div class="mn" id="${id}-dm">${md(v.meaning || '')}</div></div>`;
     els.push({ sel: `#${id}-df`, at: v.at }, { sel: `#${id}-dm`, at: v.meaning_at });
-  } else if (t === 'demo') {  // LIVE tables: the operation happens on screen (optional 2nd table, e.g. audit / orders)
+  } else if (t === 'demo') {
+    const sqlFit = q => { const n = q.length;
+      if (n <= 44) return 'font-size:34px';
+      if (n <= 60) return `font-size:${Math.floor(900 / (0.6 * n))}px`;
+      const f = Math.max(15, Math.min(26, Math.floor(2 * 880 / (0.6 * n))));
+      return `font-size:${f}px;line-height:${Math.round(f * 1.2)}px;height:auto;white-space:normal;overflow-wrap:anywhere;padding:6px 18px`; };  // LIVE tables: the operation happens on screen (optional 2nd table, e.g. audit / orders)
     const steps = (v.steps || []).slice(0, 6), two = !!(v.table2 && (v.table2.columns || []).length);
     const maxRows = two ? 3 : 5, RH = two ? 64 : 76;
     const T = [{ tag: 'a', name: v.name || '', cols: (v.columns || []).slice(0, 4), rows: (v.rows || []).slice(0, maxRows) }];
@@ -341,7 +346,7 @@ R.beats.forEach((b, bi) => {
     };
     const top1 = 88 + (T[0].name ? 46 : 0), top2 = top1 + 62 + RH * Math.max(1, T[0].peak) + 70;
     const lastBottom = (two ? top2 + 62 + RH * Math.max(1, T[1].peak) : top1 + 62 + RH * Math.max(1, T[0].peak));
-    h += `<div class="lt" id="${id}-lt">` + plan.map((p, k) => `<div class="lsq" id="${id}-sq${k}" style="font-size:${p.sql.length > 40 ? Math.max(22, Math.floor(34 * 40 / p.sql.length)) : 34}px">${esc(p.sql)}</div>`).join('') +
+    h += `<div class="lt" id="${id}-lt">` + plan.map((p, k) => `<div class="lsq" id="${id}-sq${k}" style="${sqlFit(p.sql)}">${esc(p.sql)}</div>`).join('') +
       tableHtml(T[0], top1) + (two ? `<div class="llk" id="${id}-lk" style="top:${top2 - 66}px">${esc(v.link || '⬇')}</div>` + tableHtml(T[1], top2) : '') +
       steps.map((st, k) => st.note ? `<div class="lnote" id="${id}-no${k}" style="top:${Math.min(lastBottom + 20, 760)}px">${md(st.note)}</div>` : '').join('') + `</div>`;
     V[id].live = { plan, RH };
@@ -376,6 +381,12 @@ R.beats.forEach((b, bi) => {
     });
   }
   add(h + `</div>`);
+  document.querySelectorAll(`[id^="${id}-sq"]`).forEach(el => {  // long SQL: shrink until it fits in 2 lines
+    let f = parseFloat(el.style.fontSize) || 34;
+    while (f > 14 && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > 2 * Math.round(f * 1.2) + 14)) {
+      f -= 1; el.style.fontSize = f + 'px'; if (el.style.lineHeight) el.style.lineHeight = Math.round(f * 1.2) + 'px';
+    }
+  });
 });
 
 Reel.build(R2 => {
