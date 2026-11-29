@@ -137,8 +137,9 @@ def check_failures():
     day = [r for r in runs if NOW - datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) < timedelta(hours=24)]
     failed = [r for r in day if r["conclusion"] in ("failure", "timed_out", "startup_failure")]
     if failed:
-        bad("failed runs in the last 24 h: " + ", ".join(f"{r['name']} ({r['conclusion']}, {r['created_at'][:16]})"
-                                                         for r in failed[:5]))
+        names = sorted({r["name"] for r in failed})  # stable text: names + counts (the counts are ignored for mails)
+        bad("failed runs in the last 24 h: " + ", ".join(f"{n} x{sum(r['name'] == n for r in failed)}" for n in names)
+            + f" (latest {max(r['created_at'] for r in failed)[:16]})")
     else:
         ok("no failed runs in the last 24 h")
 
@@ -548,19 +549,33 @@ def report(state):
     open(REPORT, "w", encoding="utf-8").write("\n".join(lines))
     state["last_run"] = stamp
     json.dump(state, open(STATE, "w", encoding="utf-8"), indent=1)
-    if problems and gh_headers():
-        body = "\n".join(lines)
-        try:
-            issues = requests.get(f"{GH}/repos/{REPO}/issues", headers=gh_headers(),
-                                  params={"state": "open", "labels": "watchdog"}, timeout=30).json()
-            if isinstance(issues, list) and issues:
-                requests.post(f"{GH}/repos/{REPO}/issues/{issues[0]['number']}/comments", headers=gh_headers(),
+    # e-mail only for something NEW: GitHub mails every issue comment, so the same old problem is not re-posted
+    norm = lambda x: re.sub(r"[\d:.\-T]+", "#", x)
+    current = sorted({norm(x) for x in problems + fixes})
+    new = [x for x in problems + fixes if norm(x) not in set(state.get("notified", []))]
+    state["notified"] = sorted({norm(x) for x in problems})  # fixes are one-off events, problems stay until gone
+    json.dump(state, open(STATE, "w", encoding="utf-8"), indent=1)
+    if not gh_headers():
+        return
+    try:
+        issues = requests.get(f"{GH}/repos/{REPO}/issues", headers=gh_headers(),
+                              params={"state": "open", "labels": "watchdog"}, timeout=30).json()
+        issue = issues[0]["number"] if isinstance(issues, list) and issues else None
+        if new and current:
+            body = "\n".join(lines)
+            if issue:
+                requests.post(f"{GH}/repos/{REPO}/issues/{issue}/comments", headers=gh_headers(),
                               json={"body": body}, timeout=30)
             else:
                 requests.post(f"{GH}/repos/{REPO}/issues", headers=gh_headers(), timeout=30,
                               json={"title": "🚨 Watchdog: needs attention", "body": body, "labels": ["watchdog"]})
-        except requests.RequestException as e:
-            print("could not post the issue:", e)
+        elif not problems and issue:  # everything fine again: one last comment, then close
+            requests.post(f"{GH}/repos/{REPO}/issues/{issue}/comments", headers=gh_headers(),
+                          json={"body": f"✅ All fine again ({stamp}). Closing."}, timeout=30)
+            requests.patch(f"{GH}/repos/{REPO}/issues/{issue}", headers=gh_headers(),
+                           json={"state": "closed"}, timeout=30)
+    except (requests.RequestException, ValueError, KeyError) as e:
+        print("could not update the issue:", e)
 
 
 def save():
