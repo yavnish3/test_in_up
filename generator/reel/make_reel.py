@@ -102,23 +102,36 @@ b2-b4 shows real SQL working (a live "demo", a typed "query", or "code" with its
   - partitioning / sharding / replication -> "flow" + two-table "demo" (rows going to different tables)
   - data types / constraints -> "demo" (a bad INSERT rejected, a good one accepted) + "compare"
   - interview patterns (top-N per group, nth highest, gaps & islands, YoY growth) -> typed "query" + "demo" dry run
-STORY FORMAT - choose the one that fits THIS topic best (say which one in "plan"):
-  - BUG HUNT: run a wrong query -> wrong rows on screen -> find the bug -> fixed query -> right rows
-  - BEFORE / AFTER: the slow / wrong way, then the right way, side by side
-  - REAL WORLD: a Swiggy / Zomato orders table, a bank transfer, Instagram likes, Flipkart cart...
-  - BUILD-UP: start with SELECT * and add one clause at a time; the result changes on screen after each
-  - INTERVIEWER ASKS: "Interviewer ne poocha..." -> think -> solve live
-  - MYTH VS FACT: a common belief, then a demo that breaks it
-  - SPEED RUN: 2-3 ways to solve it, one after another, and which one to use when
+STORY FORMAT - choose the one that fits THIS topic best (a format may repeat across reels; the topic decides);
+put its name in "format" and say why in "plan".
+The HOOK line follows the format's hook pattern (Hinglish, a question or a bold line):
+  - BUG HUNT: "Ye query galat rows de rahi hai, bug dhoondo 👀" -> wrong rows -> find the bug -> fix -> right rows
+  - BEFORE / AFTER: "Meri query pehle vs ab" -> the slow / wrong way, then the right way, side by side
+  - REAL WORLD: "Swiggy tumhara order kaise dhoondta hai?" -> a Swiggy / bank / Instagram / Flipkart table
+  - BUILD-UP: "SELECT * se shuru, ek clause at a time" -> the result changes on screen after each clause
+  - INTERVIEWER ASKS: "Interviewer ne poocha: ___?" -> think -> solve live
+  - MYTH VS FACT: "Sab bolte hain ___. Sach ye hai" -> the belief, then a demo that breaks it
+  - SPEED RUN: "___ 3 tareekon se, 30 second mein" -> 2-3 ways, which one to use when
+  - POV: "POV: tumne ___ kar diya 💀" -> the disaster on the rows -> how the topic saves you
+  - DO THIS, NOT THAT: "___ band karo. Ye likho" -> wrong habit on screen -> the right way and why
+  - LISTICLE: "3 baatein ___ ke baare mein jo pehle pata honi chahiye thi" -> b2-b4 = one point each
+  - NOBODY TELLS YOU: "___ ke baare mein ye koi nahi batata" -> the hidden behaviour, shown on rows
+  - STORYTIME: "Meri query 10 sec se 0.1 sec kaise hui" -> problem -> what I tried -> the fix
+  - HOT TAKE: "Unpopular opinion: ___" -> a bold (but TRUE) claim -> proof with a demo
+  - TIER LIST: "Saare ___ ranked, worst to best" -> each option on rows -> the ranking + when to use which
+  - REPLY TO COMMENT: "Kisi ne poocha: ___? Dekho" -> answer it live on a table
+  - MISTAKES: "Interview clear karna hai? Ye galti mat karna" -> the mistake on rows -> the fix
+  - STEAL MY CHEAT SHEET: "Meri ___ cheat sheet le lo 📸" -> the key rules, each one shown working
+Every format still teaches: definition in b1, practical SQL in b2-b4, the galti and the recap.
 Most of the words go to b2-b4. Every demo step shows its SQL line; the voice narrates what happens and why.
 Pick the visuals that fit THIS topic (any JOIN / anti-join topic MUST include one "venn" beat; aggregates -> bars, transactions / order -> timeline,
 queries -> query walkthrough...), and a colour "theme" for the mood of the topic:
 "fire" (performance, speed, slow queries), "ocean" (joins, relations), "matrix" (data quality, NULLs,
 cleaning), "gold" (transactions, money, banking), "candy" (functions, strings, dates), "neon" (anything else).
 
-Return JSON: {"plan": "1-2 lines: the story format + why these visuals teach THIS topic best", "theme": "...", "beats": [...], "caption": "..."}
+Return JSON: {"format": "one STORY FORMAT name", "plan": "1-2 lines: why this format and these visuals teach THIS topic best", "theme": "...", "beats": [...], "caption": "..."}
 beats = exactly 7, in this order, ids: "hook", "b1", "b2", "b3", "b4", "galti", "recap"
-  hook:  a question that states the real problem this topic solves (__W_HOOK__ words). No visual needed.
+  hook:  the chosen format's hook line, about the real problem this topic solves (__W_HOOK__ words). No visual needed.
   b1-b4: teach the topic step by step (__W_BEAT__ words each; a "query" walkthrough beat needs 6-8 words
          PER query line, e.g. 5 lines -> 30-40 words); together they explain it fully.
   galti: the common mistake, why it is wrong, and the right way (__W_GALTI__ words)
@@ -863,7 +876,7 @@ def make_reel(post, out_root):
             raw = ask_script(post, feedback, previous, attempt)
             sc = check_script(raw, post)
             if sc.get("plan"):
-                print(f"  plan: {str(sc['plan'])[:200]}", flush=True)
+                print(f"  format: {sc.get('format', '-')} | plan: {str(sc['plan'])[:200]}", flush=True)
         except (ValueError, KeyError, TypeError, json.JSONDecodeError) as e:
             print(f"  bad script: {e}", flush=True)
             fb_hist.append(str(e))
