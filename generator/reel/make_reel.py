@@ -33,7 +33,9 @@ def pick_voice():
     return name
 GEMINI_TTS_MODELS = ["gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview",
                      "gemini-3.8-flash-lite-tts"]  # 2.5 first: the expressive voice the user approved
-TAG_MODELS = {"gemini-2.5-flash-preview-tts"}  # models that act [bracket] audio tags instead of reading them
+# tested 2026-11-29: 2.5 and 3.1 act [bracket] tags (no speech_metadata support); 3.8 / 3.8-lite need the style field
+# (3.8-lite reads bracket tags aloud). 3.8 Flash TTS free tier = 10 requests/day.
+TAG_MODELS = {"gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview"}
 # Gemini 3.8 TTS reads the text verbatim: mood goes in a speech_metadata "style" per piece (Interactions API),
 # sounds / pauses inline as <laugh> / <short pause>.
 STYLE_FOR = {"excited": "excited, high energy", "energetic": "energetic, quick and clear",
