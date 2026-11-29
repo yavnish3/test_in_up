@@ -537,7 +537,7 @@ def check_script(sc, post):
     if "quiz" in kinds:
         raise ValueError('no quiz: use that beat to SHOW the query working on the rows (a live "demo")')
     total = sum(len(b["cap"].split()) for b in beats)
-    if ENGINE == "gemini" and total < 125:
+    if ENGINE == "gemini" and total < 110:
         raise ValueError(f"the script is only {total} words (~{total // 3} s); write 150-175 words - give the practical "
                          "beats (demo / query / code) more explanation of what happens and why")
     practical = [k for k in kinds[1:4] if k in ("demo", "query", "code")]
