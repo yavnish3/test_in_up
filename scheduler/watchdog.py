@@ -226,44 +226,9 @@ def check_queues():
 # ---------------------------------------------------------------- 5. AI model health -> model order for the generator
 
 def check_models():
-    keys = gemini_keys()
-    if not keys:
-        bad("no Gemini key: model check skipped")
-        return
-    try:  # a ping costs free quota the generator needs: check at most every 6 h, with one key
-        last = json.load(open(HEALTH, encoding="utf-8"))
-        if time.time() - last.get("checked", 0) < 6 * 3600:
-            return ok(f"AI model check skipped (done {(time.time() - last['checked']) / 3600:.1f} h ago)")
-    except (OSError, ValueError):
-        pass
-    good, down = [], []
-    for m in TEXT_MODELS:
-        alive = False
-        for k in keys[:1]:
-            try:
-                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
-                                  headers={"x-goog-api-key": k}, timeout=40,
-                                  json={"contents": [{"parts": [{"text": "Reply: ok"}]}]})
-                if r.ok:
-                    alive = True
-                    break
-            except requests.RequestException:
-                pass
-        (good if alive else down).append(m)
-    old = {}
-    try:
-        old = json.load(open(HEALTH, encoding="utf-8"))
-    except (OSError, ValueError):
-        pass
-    json.dump({"text_order": good + down, "down": down, "checked": int(time.time())},
-              open(HEALTH, "w", encoding="utf-8"), indent=1)
-    if down:
-        msg = f"AI models not answering: {down} -> moved to the end of the list"
-        (fixed if set(down) != set(old.get("down", [])) else ok)(msg)
-    else:
-        ok("all Gemini text models answer")
-    if not good:
-        bad("NO Gemini text model answers (generator will fall back to Groq / GitHub Models)")
+    # Gemini is not pinged (it would spend the generator's free quota); the generator already moves on to the next
+    # model / Groq / GitHub Models when one is busy. Only the Groq backup is checked.
+    ok("Gemini not pinged by the watchdog (saves quota)")
     gk = os.environ.get("GROQ_API_KEY")
     if gk:
         try:
@@ -322,35 +287,18 @@ def transcribe(mp3_url, skip=0):
         audio.raise_for_status()
     except requests.RequestException:
         return None
-    if skip and os.environ.get("GROQ_API_KEY"):  # the second look uses a different model family (Whisper)
+    if os.environ.get("GROQ_API_KEY"):  # Groq Whisper first (no Gemini quota); 2nd look = a different Whisper
         try:
             r = requests.post("https://api.groq.com/openai/v1/audio/transcriptions", timeout=120,
                               headers={"Authorization": "Bearer " + os.environ["GROQ_API_KEY"]},
                               files={"file": ("voice.mp3", audio.content, "audio/mpeg")},
-                              data={"model": "whisper-large-v3", "language": "en"})
+                              data={"model": "whisper-large-v3", "language": "en", "temperature": "0.2" if skip else "0",
+                                    "prompt": "Roman Hinglish SQL tutorial: bro, scene kya hai, query, table, matlab."})
             if r.ok and r.json().get("text", "").strip():
                 return r.json()["text"]
         except requests.RequestException:
             pass
-    data = base64.b64encode(audio.content).decode()
-    combos = [(k, m) for m in ("gemini-3-flash-preview", "gemini-flash-lite-latest", "gemini-3.1-flash-lite")
-              for k in gemini_keys()[:2]][skip:]
-    for k, m in combos:
-        if True:
-            try:
-                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
-                                  headers={"x-goog-api-key": k}, timeout=120, json={"contents": [{"parts": [
-                                      {"inline_data": {"mime_type": "audio/mp3", "data": data}},
-                                      {"text": "Transcribe EVERY spoken word exactly in Roman script. Output only the transcript."}]}]})
-                if r.ok:
-                    text = r.json()["candidates"][0]["content"]["parts"][0]["text"] or ""
-                    letters = re.findall(r"[^\W\d_]", text)
-                    if not letters or sum(c.isascii() for c in letters) / len(letters) < 0.8:
-                        continue  # empty or Devanagari transcript: unusable, not a silent voice
-                    return text
-            except (requests.RequestException, KeyError, IndexError):
-                pass
-    return None
+    return None  # Groq only: no transcript means no voice verdict (never a false 'silent')
 
 
 FIXQ = os.path.join(HERE, "fix_queue.json")
@@ -367,26 +315,42 @@ def queue_fix(kind, pid):
 
 
 def vision_bad(images, what, skip=0):
-    """Ask Gemini to look at images; returns {index: reason} for images with broken layout."""
-    parts = []
-    for k, data in enumerate(images, 1):
-        parts += [{"text": f"Image {k}:"}, {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(data).decode()}}]
-    parts.append({"text": f"These are {what}. Check ONLY layout defects: text overlapping other text or a sticker/box, "
-                          "text cut off at an edge or inside its box, or text going outside the frame. Ignore style, "
-                          "colours, emojis and intentional decorations. Answer ONLY JSON: "
-                          '{"bad": [{"image": <number>, "why": "<short>"}]} (empty list if all fine).'})
-    combos = [(k, m) for m in ("gemini-3-flash-preview", "gemini-flash-lite-latest") for k in gemini_keys()[:2]][skip:]
-    for k, m in combos:
-        try:
-            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
-                              headers={"x-goog-api-key": k}, timeout=120,
-                              json={"contents": [{"parts": parts}], "generationConfig": {"responseMimeType": "application/json"}})
-            if r.ok:
-                t = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-                return {int(x["image"]): x.get("why", "") for x in json.loads(t).get("bad", []) if str(x.get("image", "")).isdigit()}
-        except (requests.RequestException, KeyError, IndexError, ValueError):
-            pass
-    return None
+    """Groq vision (no Gemini quota): returns {index: reason} for images with broken layout, None if no answer.
+    skip > 0 = the confirming second look (different temperature)."""
+    key = os.environ.get("GROQ_API_KEY")
+    if not key:
+        return None
+    ask = (f"These are {what}. Check ONLY layout defects: text overlapping other text or a sticker/box, "
+           "text cut off at an edge or inside its box, or text going outside the frame. Ignore style, colours, "
+           'emojis and intentional decorations. Answer ONLY JSON: {"bad": [{"image": <number>, "why": "<short>"}]} '
+           "(empty list if all fine). Image numbers start at the given first number.")
+    out = {}
+    for start in range(0, len(images), 5):  # Groq takes up to 5 images per request
+        chunk = images[start:start + 5]
+        content = [{"type": "text", "text": ask + f" First image number: {start + 1}."}]
+        for data in chunk:
+            content.append({"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(data).decode()}})
+        ans = None
+        for attempt in range(4):
+            try:
+                r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=120,
+                                  headers={"Authorization": "Bearer " + key},
+                                  json={"model": "qwen/qwen3.8-27b", "temperature": 0.2 if skip else 0,
+                                        "response_format": {"type": "json_object"},
+                                        "messages": [{"role": "user", "content": content}]})
+                if r.ok:
+                    ans = json.loads(r.json()["choices"][0]["message"]["content"])
+                    break
+                time.sleep(min(30, float(r.headers.get("retry-after", 0) or 0) + 5 * (attempt + 1)))
+            except (requests.RequestException, KeyError, IndexError, ValueError):
+                pass
+        if ans is None:
+            return None
+        for x in ans.get("bad", []):
+            n = int(x["image"]) if str(x.get("image", "")).isdigit() else 0
+            if start < n <= start + len(chunk):
+                out[n] = x.get("why", "")
+    return out
 
 
 def fetch(url):
