@@ -33,7 +33,30 @@ def pick_voice():
     return name
 GEMINI_TTS_MODELS = ["gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview",
                      "gemini-3.8-flash-lite-tts"]  # 2.5 first: the expressive voice the user approved
-TAG_MODELS = {"gemini-2.5-flash-preview-tts"}  # models that act audio tags instead of reading them
+TAG_MODELS = {"gemini-2.5-flash-preview-tts"}  # models that act [bracket] audio tags instead of reading them
+# Gemini 3.8 TTS reads the text verbatim: mood goes in a speech_metadata "style" per piece (Interactions API),
+# sounds / pauses inline as <laugh> / <short pause>.
+STYLE_FOR = {"excited": "excited, high energy", "energetic": "energetic, quick and clear",
+             "playful": "playful and light", "teasing": "teasing, fun", "confident": "confident and punchy"}
+VOICE_BASE = "young Gen Z desi Indian tech creator talking to a friend in casual Hinglish, "
+
+
+def tts_pieces(text):
+    """'[excited] line one\n\n[energetic] line two' -> [(text, style), ...] for the 3.8 models."""
+    out, style = [], "excited, high energy"
+    for para in text.split("\n\n"):
+        for chunk in re.split(r"(\[[a-z ]+\])", para):
+            tag = re.fullmatch(r"\[([a-z ]+)\]", chunk.strip())
+            if tag:
+                if tag.group(1) == "laughs":
+                    out.append(("<laugh>", style))
+                else:
+                    style = STYLE_FOR.get(tag.group(1), style)
+            elif chunk.strip():
+                out.append((chunk.strip(), style))
+        if out:
+            out[-1] = (out[-1][0] + " <short pause>", out[-1][1])
+    return out
 MAX_TEMPO = 1.35
 GAP, HOOK_GAP, TAIL = 0.18, 0.1, 0.25
 MIN_SECONDS, MAX_SECONDS = 20, 90
@@ -620,9 +643,20 @@ def gemini_tts(text, wav, trim=True):
     for attempt in range(5 * len(combos)):
         model, key = combos[attempt % len(combos)]
         body["contents"][0]["parts"][0]["text"] = text if model in TAG_MODELS else plain
+        styled = model.startswith("gemini-3.8")
         try:
-            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                              headers={"x-goog-api-key": key}, json=body, timeout=180)
+            if styled:  # Interactions API: verbatim text + a style annotation per piece
+                r = requests.post("https://generativelanguage.googleapis.com/v1beta/interactions",
+                                  headers={"x-goog-api-key": key}, timeout=180, json={
+                                      "model": model, "response_format": {"type": "audio"},
+                                      "generation_config": {"speech_config": [{"voice": voice}]},
+                                      "input": [{"type": "user_input", "content": [
+                                          {"type": "text", "text": t, "annotations": [
+                                              {"type": "speech_metadata", "style": VOICE_BASE + st}]}
+                                          for t, st in tts_pieces(text)]}]})
+            else:
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                  headers={"x-goog-api-key": key}, json=body, timeout=180)
         except requests.RequestException:
             continue
         if r.status_code in (429, 500, 503):
@@ -633,13 +667,17 @@ def gemini_tts(text, wav, trim=True):
         r.raise_for_status()
         if not TTS_LOCK:
             TTS_LOCK.append((model, key))
-        pcm = base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
         raw = wav + ".raw.wav"
-        with wave.open(raw, "wb") as w:
-            w.setnchannels(1)
-            w.setsampwidth(2)
-            w.setframerate(24000)
-            w.writeframes(pcm)
+        if styled:  # already a WAV file
+            out = next(c for st in r.json().get("steps", []) for c in st.get("content", []) if c.get("type") == "audio")
+            open(raw, "wb").write(base64.b64decode(out["data"]))
+        else:
+            pcm = base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+            with wave.open(raw, "wb") as w:
+                w.setnchannels(1)
+                w.setsampwidth(2)
+                w.setframerate(24000)
+                w.writeframes(pcm)
         if trim:
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", TRIM, wav], check=True)
             os.remove(raw)
