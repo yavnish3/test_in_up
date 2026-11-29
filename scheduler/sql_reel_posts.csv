@@ -740,3 +740,28 @@ SQL Series · Part 98
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #coding #datascience #interviewtips #sqlqueries #learnsql #techtips #windowfunctions #database #backend #devlife #codingtips #sqltips #programming #techreels #engineering #dataanalysis #sqlserver #postgresql #mysql #cte #interviewpreparation #developer #softareengineering #100daysofcode #codinglife #techcareer #data #analytics #techcommunity",
+SQL087,Database Security,SQL Injection,,Part 87 | SQL Injection,"Meri query galat rows de rahi thi, phir SQL Injection ka scene seekha. 🔓
+
+SQL Injection se bachna hai toh ye baatein yaad rakho:
+✅ SQL Injection = Hacking via input fields
+✅ ' OR '1'='1' logic ko bypass karta hai
+✅ Never use string concatenation for queries
+✅ Always use Prepared Statements 🛡️
+
+SQL Series · Part 87
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #hacking #cybersecurity #backend #programming #coding #sqlqueries #sqlinjection #websecurity #developer #techindia #hindi #hinglish #softwareengineer #datasecurity #infosecurity #codinglife #fullstack #mysql #postgresql #interviewtips #learntocode #backenddeveloper #dbms #dataprivacy #securitytips #devcommunity #the30secdev #cs",
+SQL099,Aggregate Functions,NULL in Part 2,SQL018,Part 99 | NULL in Part 2,"Meri salary ka average pehle galat aati thi, ab NULL ka khel dekho! 📦
+
+✅ COUNT(*) sab rows ginta hai
+✅ Aggregates NULL ko ignore karte
+✅ AVG denominator kam hota
+✅ Fix: COALESCE(col, 0) use karo
+
+SQL Series · Part 99
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #databasemanagement #codingtips #nullvalues #sqlqueries #learnsql #codingindia #sqlinterview #dataengineering #techcreator #hindi #programming #backenddev #codingjourney #database #dataanalyst #sqlhelp #techcommunity #computerscience #softwareengineering #coding101 #codinglife #databaseadmin #sqlserver #postgresql #mysql #datatech #devlife #codingfun",

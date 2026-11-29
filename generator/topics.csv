@@ -97,3 +97,4 @@ SQL095,Database Design,Covering Index Part 3,"Index mein saara required data, Ta
 SQL096,Interview Prep,No-Order Customers,"No-order = LEFT JOIN + IS NULL, Unmatched rows mein NULL aata, NOT IN mein NULL trap se bacho, NOT EXISTS ekdum safe option hai",
 SQL097,Aggregate Functions,COUNT(*) vs COUNT Part 2,"COUNT(*) = Total rows (incl. NULL), COUNT(col) = Non-NULL values only, NULL values count mein skip hoti hain, Business report ke liye sahi function chuno",SQL021
 SQL098,Interview Prep,Above Dept Average,"PARTITION BY dept ka avg nikala, CTE mein results store kiye, WHERE se filter kiya, Window functions are best",
+SQL099,Aggregate Functions,NULL in Part 2,"COUNT(*) sab rows ginta hai, Functions NULL ko ignore karte, AVG mein denominator kam hota, Fix: COALESCE(col, 0) use karo",SQL018
