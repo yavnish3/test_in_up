@@ -273,16 +273,14 @@ def check_accounts():
 # ---------------------------------------------------------------- 7. QA of new AI posts (+ regenerate bad reels)
 
 def voice_problem(heard, script_words):
+    """Whisper may translate Hinglish or switch script, so only two robust checks: a spoken audio-tag word
+    (not said by the script itself) and an (almost) silent voice."""
     hw = words(heard)
-    leak = [t for t in TAG_WORDS if t in hw and t not in script_words]  # the script itself may say "excited"
+    leak = [t for t in TAG_WORDS if t in hw and t not in script_words]
     if leak:
         return f"voice reads audio tags aloud ({leak})"
-    if script_words:
-        extra = [w for w in hw if w not in script_words and len(w) > 3]
-        if hw and len(extra) / len(hw) > 0.25:
-            return f"voice says lines that are not in the script ({len(extra)} extra words)"
-    if len(hw) < 40:
-        return f"voice too short / silent ({len(hw)} words heard)"
+    if len((heard or "").split()) < 40:
+        return f"voice too short / silent ({len((heard or '').split())} words heard)"
     return None
 
 
@@ -297,8 +295,8 @@ def transcribe(mp3_url, skip=0):
             r = requests.post("https://api.groq.com/openai/v1/audio/transcriptions", timeout=120,
                               headers={"Authorization": "Bearer " + os.environ["GROQ_API_KEY"]},
                               files={"file": ("voice.mp3", audio.content, "audio/mpeg")},
-                              data={"model": "whisper-large-v3", "language": "en", "temperature": "0.2" if skip else "0",
-                                    "prompt": "Roman Hinglish SQL tutorial: bro, scene kya hai, query, table, matlab."})
+                              data={"model": "whisper-large-v3", "temperature": "0.2" if skip else "0"})  # no prompt:
+            # a prompt once made Whisper return a few made-up words (would look like a silent voice)
             if r.ok and r.json().get("text", "").strip():
                 return r.json()["text"]
         except requests.RequestException:
@@ -477,13 +475,17 @@ def drop_reel_from_queue(pid, why):
     fixed(f"{pid}: {why} -> removed from the reel queue; the next Generate run rebuilds it (try {tries + 1}/3)")
 
 
+QA_FROM = 98
+
+
 def qa_posts(state):
     base, cloud = media()
     auth = cld_auth()
     if not (base and auth):
         return bad("Cloudinary not configured: post QA skipped")
     content = os.path.join(GEN, "content")
-    ids = sorted(f[:-5] for f in os.listdir(content) if re.fullmatch(r"SQL\d{3}\.json", f) and int(f[3:6]) >= 82)
+    # only reels made with the current voice system (SQL098+); older ones were checked by hand on 2026-11-29
+    ids = sorted(f[:-5] for f in os.listdir(content) if re.fullmatch(r"SQL\d{3}\.json", f) and int(f[3:6]) >= QA_FROM)
     done = set(state.get("qa_done", []))
     posted = {r["id"] for r in read_csv(os.path.join(HERE, "posted.csv"))}
     queued = {r["id"] for r in read_csv(os.path.join(HERE, "sql_reel_posts.csv"))}
