@@ -765,3 +765,17 @@ SQL Series · Part 99
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #databasemanagement #codingtips #nullvalues #sqlqueries #learnsql #codingindia #sqlinterview #dataengineering #techcreator #hindi #programming #backenddev #codingjourney #database #dataanalyst #sqlhelp #techcommunity #computerscience #softwareengineering #coding101 #codinglife #databaseadmin #sqlserver #postgresql #mysql #datatech #devlife #codingfun",
+SQL100,Sorting & Limit,ORDER BY 2 Part 2,SQL019,Part 100 | ORDER BY 2 Part 2,"Meri inventory report galat rows de rahi thi, Rahul ka scene sorted nahi tha! 💀
+
+SQL hamesha left-to-right priority deta hai. Jab ek column mein 'tie' hota hai, tab doosra column tie-breaker banta hai.
+
+✅ Tie hone pe Col 2 trigger hota hai
+✅ Har column ka direction (ASC/DESC) alag se batayein
+✅ Comma mandatory hai multi-sort ke liye
+✅ Results hamesha consistent rehte hain
+
+SQL Series · Part 100
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datascience #analytics #coding #programming #backend #interviewtips #sqlqueries #sorting #datavisualization #techindia #hinglish #softwareengineering #mysql #postgresql #sqlserver #learntocode #engineering #dataanalysis #webdevelopment #developer #internship #placement #30secdev #rahul #chai #inventory #logic #nocap",

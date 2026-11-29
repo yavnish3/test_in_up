@@ -1483,5 +1483,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL100": {
+  "caption": "Multiple columns sorting seekho! 🔢\n\nEk column se sorting toh sab karte hain, par tie-breaking ke liye multiple columns zaroori hain.\n\nIs post mein:\n✅ Multiple ORDER BY kyun chahiye\n✅ Tie-breaking logic explained\n✅ Item ASC aur Qty DESC ka combo\n✅ Query breakdown step-by-step\n✅ Common sorting mistake\n\nSQL Series · Part 100/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlorderby #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming #mysql #postgresql #sqlqueries #database #dbms #backend #webdevelopment #techhindi #codingmemes #datavisualization #sqlinterview #interviewtips #softwareengineer #dataskills #bigdata #analytics #developer #codinglife #30secdev #sqlcourse",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
