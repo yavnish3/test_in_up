@@ -316,6 +316,16 @@ def transcribe(mp3_url, skip=0):
         audio.raise_for_status()
     except requests.RequestException:
         return None
+    if skip and os.environ.get("GROQ_API_KEY"):  # the second look uses a different model family (Whisper)
+        try:
+            r = requests.post("https://api.groq.com/openai/v1/audio/transcriptions", timeout=120,
+                              headers={"Authorization": "Bearer " + os.environ["GROQ_API_KEY"]},
+                              files={"file": ("voice.mp3", audio.content, "audio/mpeg")},
+                              data={"model": "whisper-large-v3", "language": "en"})
+            if r.ok and r.json().get("text", "").strip():
+                return r.json()["text"]
+        except requests.RequestException:
+            pass
     data = base64.b64encode(audio.content).decode()
     combos = [(k, m) for m in ("gemini-3-flash-preview", "gemini-flash-lite-latest", "gemini-3.1-flash-lite")
               for k in gemini_keys()[:2]][skip:]

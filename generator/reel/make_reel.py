@@ -653,9 +653,11 @@ TAGS = {"hook": "[excited]", "b1": "[excited]", "b2": "[energetic]", "b3": "[ene
         "galti": "[teasing]", "recap": "[confident]"}
 
 
-def tagged(b, hook_tag=True):
+def tagged(b, hook_tag=True, tags=True):
     """Gemini TTS audio tags for an energetic Gen Z delivery (not spoken, not shown in captions).
     The very first tag of a recording is sometimes read aloud, so the hook's tag goes after its first sentence."""
+    if not tags:
+        return b["say"]
     say = re.sub(r"\b(Galat|galat)\b", r"[laughs] \1", b["say"], count=1)
     tag = TAGS.get(b.get("id"), "[energetic]")
     if b.get("id") == "hook":
@@ -666,30 +668,48 @@ def tagged(b, hook_tag=True):
     return f"{tag} {say}"
 
 
-def leaked_tags(wav):
-    """Quick check right after TTS: does the first few seconds contain a spoken audio-tag word?"""
+TAG_WORDS = ("excited", "playful", "energetic", "teasing", "confident", "laughs")
+
+
+def leaked_tags(wav, script=""):
+    """Right after TTS: transcribe the WHOLE recording and return audio-tag words that were spoken aloud
+    (words the script itself says do not count). Groq Whisper first (own quota), Gemini as backup."""
     import base64
     import requests
     from generate import gemini_keys
-    clip = wav + ".head.mp3"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-t", "4", "-ac", "1", clip], check=False)
+    clip = wav + ".check.mp3"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-ac", "1", "-ar", "16000", "-b:a", "48k", clip],
+                   check=False)
+    said = set(re.findall(r"[a-z]+", script.lower()))
+    found = lambda text: [t for t in TAG_WORDS if t in re.findall(r"[a-z]+", text.lower()) and t not in said]
     try:
-        data = base64.b64encode(open(clip, "rb").read()).decode()
+        audio = open(clip, "rb").read()
     except OSError:
         return []
     finally:
         if os.path.exists(clip):
             os.remove(clip)
+    if os.environ.get("GROQ_API_KEY"):
+        for model in ("whisper-large-v3", "whisper-large-v3-turbo"):
+            try:
+                r = requests.post("https://api.groq.com/openai/v1/audio/transcriptions", timeout=120,
+                                  headers={"Authorization": "Bearer " + os.environ["GROQ_API_KEY"]},
+                                  files={"file": ("voice.mp3", audio, "audio/mpeg")},
+                                  data={"model": model, "language": "en"})
+                if r.ok:
+                    return found(r.json().get("text", ""))
+            except requests.RequestException:
+                pass
+    data = base64.b64encode(audio).decode()
     for k in gemini_keys()[:2]:
         for m in ("gemini-flash-lite-latest", "gemini-3.1-flash-lite"):
             try:
                 r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
-                                  headers={"x-goog-api-key": k}, timeout=60, json={"contents": [{"parts": [
+                                  headers={"x-goog-api-key": k}, timeout=90, json={"contents": [{"parts": [
                                       {"inline_data": {"mime_type": "audio/mp3", "data": data}},
                                       {"text": "Transcribe every spoken word exactly. Output only the words."}]}]})
                 if r.ok:
-                    heard = r.json()["candidates"][0]["content"]["parts"][0]["text"].lower()
-                    return [t for t in ("excited", "playful", "energetic", "teasing", "confident") if t in heard]
+                    return found(r.json()["candidates"][0]["content"]["parts"][0]["text"])
             except (requests.RequestException, KeyError, IndexError):
                 pass
     return []
@@ -742,13 +762,14 @@ def build_timeline(sc, wd, rate=RATE):
     if ENGINE == "gemini":
         lens = gemini_tts_once([tagged(b) for b in sc["beats"]], wd)
         full = os.path.join(wd, "voice", "full.wav")
-        leak = leaked_tags(full) if lens is not None and os.path.exists(full) else []
-        if leak:
-            print(f"  voice read a tag aloud ({leak}): recording again without the hook tag", flush=True)
-            lens = gemini_tts_once([tagged(b, hook_tag=False) for b in sc["beats"]], wd)
+        script = " ".join(b["say"] for b in sc["beats"])
+        leak = leaked_tags(full, script) if lens is not None and os.path.exists(full) else []
+        if leak:  # the TTS read tags aloud: record again with no tags at all (plain but clean)
+            print(f"  voice read tags aloud ({leak}): recording again without any audio tags", flush=True)
+            lens = gemini_tts_once([tagged(b, tags=False) for b in sc["beats"]], wd)
         if lens is None:
             print("  could not split the voice cleanly, using one request per beat", flush=True)
-            lens = [gemini_tts(tagged(b), os.path.join(wd, "voice", f"beat_{i}.wav"))
+            lens = [gemini_tts(tagged(b, tags=not leak), os.path.join(wd, "voice", f"beat_{i}.wav"))
                     for i, b in enumerate(sc["beats"])]
         gaps = HOOK_GAP + GAP * (len(lens) - 1)
         tempo = min(MAX_TEMPO, max(1.1, sum(lens) / (80 - gaps)))  # >= 1.1x: snappier reels
