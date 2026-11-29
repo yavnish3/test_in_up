@@ -215,6 +215,8 @@ def style():
         base = re.sub(r'Friendly and modern, but at most ONE light word like\n"yaar" or "bhai" in the whole beat; no slang like "no cap", "fr", "bestie", "it\'s giving"\.',
                       "Gen Z desi creator energy: use Gen Z phrases (bro, scene kya hai, literally, no cap, full on, "
                       "lowkey, sach mein, ekdum, chill) - at least ONE in every beat and 5+ in the whole reel.", base)
+    from generate import SQL_FACTS
+    base = base.replace("Accuracy rules:\n", "Accuracy rules:\n" + SQL_FACTS + "\n", 1)
     return (base.replace("__SAYCAP__", SAYCAP[SCRIPT].replace("__TOTAL__", w[4]))
             .replace("__W_HOOK__", w[0]).replace("__W_BEAT__", w[1])
             .replace("__W_GALTI__", w[2]).replace("__W_RECAP__", w[3])

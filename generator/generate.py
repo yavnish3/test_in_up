@@ -71,6 +71,21 @@ def topics():
         return list(csv.DictReader(f))
 
 
+SQL_FACTS = """SQL facts that are often stated wrongly - state them exactly like this:
+- Window frame: with ORDER BY and no ROWS/RANGE clause, the default frame is RANGE BETWEEN UNBOUNDED PRECEDING
+  AND CURRENT ROW (a running total / running average, ties included). Without ORDER BY the frame is the whole
+  partition. A rolling N-row window needs ROWS BETWEEN N-1 PRECEDING AND CURRENT ROW.
+- COUNT(*) counts all rows; COUNT(col) skips NULLs; SUM / AVG / MIN / MAX ignore NULLs (AVG divides by non-NULL count).
+- NULL = NULL is not true (unknown); use IS NULL. NOT IN (subquery) returns no rows if the subquery has a NULL.
+- WHERE runs before GROUP BY and SELECT, so it cannot use a SELECT alias or an aggregate (use HAVING).
+- A LEFT JOIN with a WHERE filter on the right table's column drops the NULL rows (acts like INNER JOIN);
+  put that filter in ON to keep them.
+- UNION removes duplicates, UNION ALL keeps them. BETWEEN includes both ends.
+- RANK leaves gaps after ties (1,1,3), DENSE_RANK does not (1,1,2), ROW_NUMBER is always unique.
+- Without ORDER BY, row order (and which rows LIMIT returns) is not guaranteed.
+- DELETE / UPDATE without WHERE changes every row. TRUNCATE cannot be rolled back in MySQL (it can in PostgreSQL).
+- DISTINCT applies to the whole selected row, not only the first column."""
+
 RULES = """
 You write Instagram carousel posts for "The 30 sec developers" (@the30secdev), an Indian SQL-teaching page.
 Language: friendly desi Hinglish (Roman script), like a dost explaining. Words like
@@ -278,7 +293,7 @@ def build_prompt(pid, part, topic, feedback=None, previous=None):
     else:
         want += (' "next" must be an IMPORTANT beginner/intermediate concept that is asked in interviews or used'
                  ' daily (not a niche / deep / DBA-only topic, not an interview query question).')
-    prompt = (f"{RULES}\nAlready covered topics:\n{covered}\n\nTwo example posts:\n{examples}\n\n"
+    prompt = (f"{RULES}\n{SQL_FACTS}\nAlready covered topics:\n{covered}\n\nTwo example posts:\n{examples}\n\n"
               f'Now write post id "{pid}", part {part}. {want}')
     if feedback:
         prompt += (f"\n\nYour previous attempt did not fit on the slides: {feedback}\n"
