@@ -51,4 +51,11 @@ jobs:
         if: ${{ !cancelled() && hashFiles('scheduler/.loop_done_reel') == '' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run reel_loop.yml --ref main
+        run: |
+          # a failed run waits up to 1 h (inside the 6 h job limit) so a broken step cannot restart every few minutes
+          if [ "${{ job.status }}" != "success" ]; then
+            start=$(date -d "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID --jq .run_started_at)" +%s)
+            left=$(( start + 20400 - $(date +%s) )); [ "$left" -gt 3600 ] && left=3600
+            if [ "$left" -gt 0 ]; then echo "run failed: next run in $(( left / 60 )) min"; sleep "$left"; fi
+          fi
+          gh workflow run reel_loop.yml --ref main
