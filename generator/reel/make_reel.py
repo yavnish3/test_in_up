@@ -272,6 +272,51 @@ def missing_points(post, caps):
     return miss
 
 
+# Best visual idea per planned topic (a starting point: the AI may do better, never worse)
+VISUAL_IDEAS = {
+    "COUNT(*) vs COUNT": "demo: table with NULL cells glowing; three live counters COUNT(*)=5, COUNT(col)=3, COUNT(DISTINCT)=2 tick up as rows are scanned",
+    "NULL in Aggregates": "demo: NULL salary cells highlighted, AVG computed live (sum / non-NULL count) vs COALESCE(salary,0) average; compare the two numbers",
+    "ORDER BY 2 Columns": "demo sort step: first by dept (rows jump into groups), then by salary inside each group; bars optional",
+    "OFFSET Pagination": "demo: 10 rows split into page cards (page 1, 2, 3) as LIMIT/OFFSET change; flow for page = (n-1)*size",
+    "INSERT INTO SELECT": "two-table demo: rows filtered in table1 fly into table2 one by one",
+    "AUTO_INCREMENT": "demo: inserts without id get 1,2,3; delete row 3, next insert gets 4 (gap stays)",
+    "CHECK Constraint": "demo: bad INSERT (age = -5) rejected with a red shake, good one accepted",
+    "Composite Key": "demo: (student, course) pairs; a duplicate pair rejected, same student other course accepted",
+    "Primary vs Unique": "compare card + demo: NULL accepted in UNIQUE column, rejected in PRIMARY KEY; one PK vs many UNIQUE",
+    "ON DELETE CASCADE": "two-table demo with link label FOREIGN KEY: delete a customer -> their orders vanish from table2",
+    "ROUND, CEIL, FLOOR": "code with real outputs for 4.567 / -4.5; number line (flow) showing which way each rounds",
+    "STRING_AGG": "demo: rows of one group merge into one cell 'Amit, Riya, Kabir' (add_col)",
+    "DDL DML DCL TCL": "flow / checklist: four boxes, each command flying into its box (CREATE, INSERT, GRANT, COMMIT)",
+    "3 Tables JOIN": "two-table demo chained: customers -> orders -> products, link labels, the final joined row",
+    "Anti Join": "venn with only the left part lit + demo: customers with no matching order stay highlighted",
+    "INTERSECT & EXCEPT": "venn: middle lit for INTERSECT, left-only for EXCEPT + two-table demo",
+    "UPDATE with JOIN": "two-table demo: price from table2 flows into matching rows of table1 (update steps)",
+    "DELETE with JOIN": "two-table demo: rows of table1 with a match in a blocklist table get struck and removed",
+    "UPSERT": "demo: insert of an existing key turns into an update (cell flips), a new key inserts a row",
+    "Scalar Subquery": "flow: inner query returns ONE number (stat) -> outer query uses it per row (add_col)",
+    "Temporary Table": "timeline: session starts -> temp table created -> used -> session ends -> table gone",
+    "DATEDIFF & EXTRACT": "demo add_col: days between dates, then year/month extracted per row; code with real outputs",
+    "Clustered Index": "compare: phone book (data sorted by key) vs book index at the back (pointers); flow of a lookup",
+    "Composite Index": "demo: index on (city, age); query on city uses it, query only on age does not (leftmost rule)",
+    "Materialized View": "compare: view runs the query every time vs materialized view stores the result + refresh timeline",
+    "Function vs Proc": "compare card: returns value / used in SELECT vs CALL / can change data; code for both",
+    "GRANT & REVOKE": "timeline: user Riya tries SELECT (denied) -> GRANT -> allowed -> REVOKE -> denied",
+    "SAVEPOINT": "timeline: insert A -> SAVEPOINT s1 -> insert B -> ROLLBACK TO s1 -> only A stays (demo)",
+    "SQL vs NoSQL": "compare: table rows vs JSON documents of the same data; when to use which (checklist)",
+    "OLTP vs OLAP": "compare: many small inserts (UPI payments) vs one big monthly report query; stat counters",
+    "No-Order Customers": "venn left-only + typed query (LEFT JOIN ... WHERE o.id IS NULL) + demo: NULL order cells appear, those customers stay",
+    "Above Dept Average": "bars of salaries with a dept-average line + query + demo add_col dept_avg, then filter",
+    "Dept Count with 0": "two-table demo: LEFT JOIN keeps the empty dept, COUNT(e.id) shows 0 vs COUNT(*) wrongly shows 1",
+    "Customer 1st Order": "demo: orders sorted per customer, add_col rn, filter rn = 1 + typed query",
+    "YoY Growth %": "bars per year + demo add_col LAG(prev) then growth %; typed query",
+    "Find Missing IDs": "demo: ids 1,2,4,7 with gaps glowing; add_col next_id via LEAD, filter where gap > 1",
+    "Median Salary": "demo: sort salaries, middle row(s) highlighted; odd vs even count; typed query",
+    "Odd / Even Rows": "demo: add_col rn, filter rn % 2 = 0 (even rows stay)",
+    "Swap Gender": "demo: one UPDATE with CASE flips every M<->F cell at once (update steps)",
+    "Pass All Subjects": "demo: GROUP BY student, HAVING MIN(marks) >= 40; failing students drop out",
+}
+
+
 def ask_script(post, feedback=None, previous=None, attempt=1):
     from generate import ask_writer
     slides = [{"index": i, **s, "targets": targets(s)} for i, s in enumerate(post["slides"][:6])]
@@ -282,6 +327,10 @@ def ask_script(post, feedback=None, previous=None, attempt=1):
                             "mistake": {**post["slides"][6], "targets": targets(post["slides"][6])},
                             "recap": {**post["slides"][7], "targets": targets(post["slides"][7])}},
                            ensure_ascii=False))
+    idea = VISUAL_IDEAS.get(post["topic"])
+    if idea:
+        prompt += (f"\n\nBest visual idea for this topic (use it if it fits your story, or do something even "
+                   f"clearer - never more generic): {idea}")
     if feedback:
         prompt += f"\n\nFix this problem from your last attempt: {feedback}"
     if previous:
