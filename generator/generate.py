@@ -357,6 +357,10 @@ def validate(c, pid, part, promised=None):
         raise ValueError(f'topic "{c["topic"]}" is {len(c["topic"])} chars; keep it <= 22 (short name)')
     if len(re.sub(r"\[\[|\]\]", "", c["hook"])) > 50:
         raise ValueError("hook is too long; keep it <= 45 chars")
+    for sl in c["slides"]:  # "Result [[Result]]" -> "[[Result]]": drop a word repeated right after itself
+        if isinstance(sl, dict) and sl.get("title"):
+            sl["title"] = re.sub(r"\b(\w+)\s+(\[\[)?\1(\]\])?", lambda m: f"{m.group(2) or ''}{m.group(1)}{m.group(3) or ''}",
+                                 sl["title"], flags=re.I)
     s = c["slides"]
     if len(s) != 8:
         raise ValueError(f"{len(s)} slides, need 8")
