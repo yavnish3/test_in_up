@@ -109,7 +109,7 @@ STORY FORMAT - choose the one that fits THIS topic best (a format may repeat acr
 put its name in "format" and say why in "plan".
 The HOOK line follows the format's hook pattern (Hinglish, a question or a bold line):
   - BUG HUNT: "Ye query galat rows de rahi hai, bug dhoondo 👀" -> wrong rows -> find the bug -> fix -> right rows
-  - BEFORE / AFTER: "Meri query pehle vs ab" -> the slow / wrong way, then the right way, side by side
+  - BEFORE / AFTER: "Meri query pehle vs ab" (no made-up timings: show the difference in rows read / steps) -> the slow / wrong way, then the right way, side by side
   - REAL WORLD: "Swiggy tumhara order kaise dhoondta hai?" -> a Swiggy / bank / Instagram / Flipkart table
   - BUILD-UP: "SELECT * se shuru, ek clause at a time" -> the result changes on screen after each clause
   - INTERVIEWER ASKS: "Interviewer ne poocha: ___?" -> think -> solve live
@@ -119,7 +119,7 @@ The HOOK line follows the format's hook pattern (Hinglish, a question or a bold 
   - DO THIS, NOT THAT: "___ band karo. Ye likho" -> wrong habit on screen -> the right way and why
   - LISTICLE: "3 baatein ___ ke baare mein jo pehle pata honi chahiye thi" -> b2-b4 = one point each
   - NOBODY TELLS YOU: "___ ke baare mein ye koi nahi batata" -> the hidden behaviour, shown on rows
-  - STORYTIME: "Meri query 10 sec se 0.1 sec kaise hui" -> problem -> what I tried -> the fix
+  - STORYTIME: "Meri query galat rows de rahi thi, phir ye seekha" (no made-up timings) -> problem -> what I tried -> the fix
   - HOT TAKE: "Unpopular opinion: ___" -> a bold (but TRUE) claim -> proof with a demo
   - TIER LIST: "Saare ___ ranked, worst to best" -> each option on rows -> the ranking + when to use which
   - REPLY TO COMMENT: "Kisi ne poocha: ___? Dekho" -> answer it live on a table
@@ -415,7 +415,7 @@ def fix_demo(b):
 # story format -> words its hook must contain (all regexes must match) + an example hook
 HOOK_PATTERNS = {
     "BUG HUNT": ([r"bug|galat|wrong"], "Ye query galat rows de rahi hai, bug dhoondo 👀"),
-    "BEFORE AFTER": ([r"pehle|before", r"\bab\b|after|baad|now"], "Meri query pehle 10 sec, ab 0.1 sec - kaise?"),
+    "BEFORE AFTER": ([r"pehle|before", r"\bab\b|after|baad|now"], "Meri query pehle poori table padhti thi, ab sirf index - kaise?"),
     "REAL WORLD": ([r"swiggy|zomato|flipkart|instagram|bank|upi|amazon|uber|netflix|paytm|zepto|blinkit|ola"],
                    "Swiggy tumhara order kaise dhoondta hai?"),
     "BUILD UP": ([r"select \*|ek clause|one clause|step by step"], "SELECT * se shuru, ek clause at a time"),
@@ -427,7 +427,7 @@ HOOK_PATTERNS = {
     "LISTICLE": ([r"\b\d+\s+(baatein|baate|cheezein|things|tips|galtiyan|tricks|rules)"],
                  "3 baatein ___ ke baare mein jo pehle pata honi chahiye thi"),
     "NOBODY TELLS YOU": ([r"koi nahi batata|nobody"], "___ ke baare mein ye koi nahi batata"),
-    "STORYTIME": ([r"\b(meri|mera|maine|mujhe)\b"], "Meri query 10 sec se 0.1 sec kaise hui"),
+    "STORYTIME": ([r"\b(meri|mera|maine|mujhe)\b"], "Meri query galat rows de rahi thi, phir ye seekha"),
     "HOT TAKE": ([r"unpopular|hot take"], "Unpopular opinion: ___"),
     "TIER LIST": ([r"rank|tier"], "Saare ___ ranked, worst to best"),
     "REPLY TO COMMENT": ([r"poocha|pucha|comment|asked"], "Kisi ne poocha: ___? Dekho"),
