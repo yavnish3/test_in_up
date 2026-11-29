@@ -33,6 +33,7 @@ def pick_voice():
     return name
 GEMINI_TTS_MODELS = ["gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview",
                      "gemini-3.8-flash-lite-tts"]  # 2.5 first: the expressive voice the user approved
+TAG_MODELS = {"gemini-2.5-flash-preview-tts"}  # models that act audio tags instead of reading them
 MAX_TEMPO = 1.35
 GAP, HOOK_GAP, TAIL = 0.18, 0.1, 0.25
 MIN_SECONDS, MAX_SECONDS = 20, 90
@@ -610,13 +611,15 @@ def gemini_tts(text, wav, trim=True):
     import wave
     import requests
     from generate import gemini_keys
-    combos = TTS_LOCK[:1] or [(m, k) for k in gemini_keys() for m in GEMINI_TTS_MODELS]
+    combos = TTS_LOCK[:1] or [(m, k) for m in GEMINI_TTS_MODELS for k in gemini_keys()]  # 2.5 on every key first
     voice = os.environ.get("REEL_GEMINI_VOICE", "").strip() or VOICE
     body = {"contents": [{"parts": [{"text": text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                 "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    plain = re.sub(r"\[[a-z ]+\]\s*", "", text)  # only the 2.5 model performs audio tags; others read them aloud
     for attempt in range(5 * len(combos)):
         model, key = combos[attempt % len(combos)]
+        body["contents"][0]["parts"][0]["text"] = text if model in TAG_MODELS else plain
         try:
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                               headers={"x-goog-api-key": key}, json=body, timeout=180)
