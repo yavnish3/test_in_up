@@ -397,7 +397,7 @@ def fix_demo(b):
     if v.get("type") != "demo":
         return
     steps = v.get("steps") or []
-    if len(steps) == 2:
+    if len(steps) in (1, 2):  # too short to watch: close with a highlight of the result
         last = steps[-1]
         steps.append({"op": "highlight", "table": last.get("table", 1), "rows": [0],
                       "note": "Ye raha result 👀"})
