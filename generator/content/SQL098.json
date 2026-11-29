@@ -3,7 +3,7 @@
  "part": 98,
  "module": "Interview Prep",
  "topic": "Above Dept Average",
- "next": "COUNT(*) vs COUNT",
+ "next": "NULL in Aggregates",
  "hook": "Dept ka [[Star Performer]]? Query se dhundo",
  "cover_sticker": "⭐",
  "slides": [

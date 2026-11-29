@@ -257,9 +257,10 @@ PLANNED_INTERVIEW = ["No-Order Customers", "Above Dept Average", "Dept Count wit
 
 def planned_next(part, current_topic=""):
     """The next topic from the planned list (interview list for interview slots); None when the list is used up."""
-    done = {t["topic"].strip().lower() for t in topics()} | {current_topic.strip().lower()}
+    base = lambda t: re.sub(r"\s+part\s*\d+$", "", t.strip().lower())  # "COUNT(*) vs COUNT Part 2" counts as done
+    done = {base(t["topic"]) for t in topics()} | {base(current_topic)}
     pool = PLANNED_INTERVIEW if is_interview(part + 1) else PLANNED_CONCEPTS
-    return next((t for t in pool if t.lower() not in done), None)
+    return next((t for t in pool if base(t) not in done), None)
 
 
 def is_interview(part):
