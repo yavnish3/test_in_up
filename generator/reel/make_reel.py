@@ -466,7 +466,8 @@ def check_script(sc, post):
                 full = " ".join(str(l.get("code", "")) for l in v["lines"]).upper()
                 is_select = "SELECT" in full and "FROM" in full
                 is_other = re.search(r"\b(CREATE|ALTER|INSERT|UPDATE|DELETE|MERGE|DROP|TRUNCATE|GRANT|EXPLAIN|BEGIN|START TRANSACTION)\b", full)
-                if len(v["lines"]) < 3 or not (is_select or is_other):
+                # a SELECT needs its clauses on 3+ lines; a short DDL/DML statement (CREATE INDEX ...) may be 1-2 lines
+                if not (is_select or is_other) or len(v["lines"]) < (1 if is_other else 3):
                     raise ValueError(f"beat {b['id']}: a query visual must hold the FULL statement, 3-7 lines "
                                      f"(SELECT ... FROM ..., or CREATE/ALTER/INSERT/UPDATE/DELETE ... for DDL/DML topics)")
                 if not all(len(str(l.get("explain", "")).split()) >= 4 for l in v["lines"]):
