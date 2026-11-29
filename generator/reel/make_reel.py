@@ -76,8 +76,10 @@ Use your OWN fresh example (new table / story / numbers), but the reel MUST TEAC
 (a checklist / flow / compare / code / query item). Explain the WHY and the HOW, not only the what:
 e.g. for SQL injection show the attacker's input, the query it turns into, and why that returns
 every row. A viewer who only watches the reel must understand as much as the carousel reader.
-DEFINITION: beat b1 MUST start by defining the topic in one simple line ("<topic> matlab ..." /
-"<topic> yaani ..."), and b1's visual MUST be "define" (the term + its meaning).
+DEFINITION (only when it helps): if the topic is a term the viewer may not know (a concept / jargon like
+"Covering Index", "ACID", "UPSERT"), b1 defines it in one simple line ("<topic> matlab ...") with the "define"
+visual. If the topic explains itself (an interview question, a familiar command, a "vs" comparison), SKIP the
+definition card: b1 goes straight into the problem / story with the visual that fits best.
 
 YOU DESIGN THE REEL for THIS topic (no fixed template). First decide how a viewer understands this topic best,
 write that decision in "plan", then pick the visuals for b2-b4 (and galti). Keep it PRACTICAL: at least one of
@@ -176,7 +178,7 @@ Each beat (except hook) has:
         each step as it happens, 25-40 words; for two-table topics like triggers / joins, show the table that changes,
         e.g. UPDATE a salary in "emp" -> a new row appears in "audit" (table2))
     {"type":"define","term":"<= 24 chars, the topic","meaning":"<= 80 chars, simple ROMAN HINGLISH definition (not English), e.g. Input mein SQL ghusa ke DB ko bewakoof banana","at":"word","meaning_at":"word"}
-       (ONLY for b1: the definition card)
+       (ONLY for b1, and only when the topic needs a definition)
 __SAYCAP__
   "cues": 3-5 extra effects on exact words (spread across the beat, something new every 2-3 seconds; at least one
      "zoom" or "shake" per beat), each {"word": "<word from this beat's cap>", "do": "...", "target": ...}
@@ -498,7 +500,7 @@ def check_script(sc, post):
         if SCRIPT == "deva" and not re.search(r"[\u0900-\u097F]", b["say"]):
             raise ValueError(f'beat {i + 1}: "say" must have Hindi words in Devanagari')
     b1 = beats[1]
-    if b1.get("visual", {}).get("type") != "define":  # build the card instead of rejecting the script
+    if not b1.get("visual", {}).get("type"):  # no visual at all: fall back to a definition card
         words = b1["cap"].split()
         b1["visual"] = {"type": "define", "term": post.get("topic", "")[:24],
                         "meaning": " ".join(words[:14])[:80], "at": words[0] if words else "",
@@ -506,7 +508,7 @@ def check_script(sc, post):
     keys = r"\b(matlab|yaani|yani|means|kehte|definition|ka matlab)\b"
     if post.get("interview"):
         keys = keys[:-3] + r"|nikalna|nikalo|nikaalna|dhundhna|dhundho|find|chahiye|sawaal|problem|question)\b"
-    if not re.search(keys, b1["cap"].lower()):
+    if b1["visual"]["type"] == "define" and not re.search(keys, b1["cap"].lower()):
         raise ValueError('b1 must say what the topic is ("<topic> matlab ...")' +
                          (' or what the interview question asks ("har department ka top earner nikalna hai")'
                           if post.get("interview") else ''))
