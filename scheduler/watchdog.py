@@ -128,6 +128,9 @@ def check_loops():
 
 # ---------------------------------------------------------------- 2. recent workflow failures
 
+FIXED_UNTIL = "2026-11-29T02:00"  # failures before this were the fix_queue.json Save bug (fixed): not reported
+
+
 def check_failures():
     try:
         runs = gh_get("actions/runs", per_page=30)["workflow_runs"]
@@ -135,7 +138,8 @@ def check_failures():
         bad(f"could not read workflow runs ({e})")
         return
     day = [r for r in runs if NOW - datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) < timedelta(hours=24)]
-    failed = [r for r in day if r["conclusion"] in ("failure", "timed_out", "startup_failure")]
+    failed = [r for r in day if r["conclusion"] in ("failure", "timed_out", "startup_failure")
+              and r["created_at"] > FIXED_UNTIL]
     if failed:
         names = sorted({r["name"] for r in failed})  # stable text: names + counts (the counts are ignored for mails)
         bad("failed runs in the last 24 h: " + ", ".join(f"{n} x{sum(r['name'] == n for r in failed)}" for n in names)
