@@ -595,9 +595,9 @@ def report(state):
     json.dump(state, open(STATE, "w", encoding="utf-8"), indent=1)
     # e-mail only for something NEW: GitHub mails every issue comment, so the same old problem is not re-posted
     norm = lambda x: re.sub(r"[\d:.\-T]+", "#", x)
-    current = sorted({norm(x) for x in problems + fixes})
-    new = [x for x in problems + fixes if norm(x) not in set(state.get("notified", []))]
-    state["notified"] = sorted({norm(x) for x in problems})  # fixes are one-off events, problems stay until gone
+    # auto-fixes need nothing from the user: they go in the report only; mail = a NEW problem the watchdog can't fix
+    new = [x for x in problems if norm(x) not in set(state.get("notified", []))]
+    state["notified"] = sorted({norm(x) for x in problems})
     json.dump(state, open(STATE, "w", encoding="utf-8"), indent=1)
     if not gh_headers():
         return
@@ -605,7 +605,7 @@ def report(state):
         issues = requests.get(f"{GH}/repos/{REPO}/issues", headers=gh_headers(),
                               params={"state": "open", "labels": "watchdog"}, timeout=30).json()
         issue = issues[0]["number"] if isinstance(issues, list) and issues else None
-        if new and current:
+        if new:
             body = "\n".join(lines) + ("\n\n_Video theek lagi? `scheduler/keep_reels.txt` mein uska ID (jaise SQL098) "
                                        "likh do - watchdog use phir kabhi nahi hatayega._")
             if issue:
