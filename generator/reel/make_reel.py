@@ -319,6 +319,20 @@ VISUAL_IDEAS = {
 }
 
 
+def screen_hook(sc, post, max_words=9):
+    """The big hook text on screen = the reel's own spoken hook (first sentence, short), not the carousel's."""
+    said = re.sub(r"\[[a-z ]+\]", "", str(sc["beats"][0].get("cap") or sc["beats"][0].get("say") or "")).strip()
+    first = re.split(r"(?<=[?!.])\s+", said)[0].strip() if said else ""
+    if not first:
+        return post.get("hook", "")
+    w = first.split()
+    if len(w) > max_words:
+        first = " ".join(w[:max_words]).rstrip(",;:") + "…"
+    key = next((x for x in w[:max_words] if x.strip("?!.,:").lower() in
+                {t.lower() for t in re.findall(r"[A-Za-z]+", post.get("topic", "")) if len(t) > 3}), None)
+    return first.replace(key, f"[[{key}]]", 1) if key else first
+
+
 def ask_script(post, feedback=None, previous=None, attempt=1):
     from generate import ask_writer
     slides = [{"index": i, **s, "targets": targets(s)} for i, s in enumerate(post["slides"][:6])]
@@ -1022,8 +1036,8 @@ def make_reel(post, out_root):
     caps = [[w["w"] for w in b["words"]] for b in tl["beats"]]
     html = (html.replace("__TL__", json.dumps(tl, ensure_ascii=False))
                 .replace("__CAPS__", json.dumps(caps, ensure_ascii=False))
-                .replace("__REEL__", json.dumps({"post": post, "beats": sc["beats"], "theme": sc.get("theme")},
-                                             ensure_ascii=False)))
+                .replace("__REEL__", json.dumps({"post": {**post, "hook": screen_hook(sc, post)}, "beats": sc["beats"],
+                                              "theme": sc.get("theme"), "format": sc.get("format")}, ensure_ascii=False)))
     scene = os.path.join(wd, "scene.html")
     open(scene, "w", encoding="utf-8").write(html)
 
@@ -1046,6 +1060,13 @@ def rerender(wd):
     tl = add_outro(json.loads(re.search(r"const TL = (\{.*?\}); const CAPS", old, re.S).group(1)))
     caps = re.search(r"const CAPS = (\[.*?\]); const R =", old, re.S).group(1)
     reel = re.search(r"const R = (\{.*\});</script>", old, re.S).group(1)
+    r = json.loads(reel)
+    r["post"]["hook"] = screen_hook({"beats": r["beats"]}, r["post"])  # hook text = the spoken hook
+    try:
+        r.setdefault("format", json.load(open(os.path.join(wd, "reel.json"), encoding="utf-8"))["script"].get("format"))
+    except (OSError, ValueError, KeyError):
+        pass
+    reel = json.dumps(r, ensure_ascii=False)
     for f in ("reel_lib.js", "reel_base.css", "gsap.min.js"):
         shutil.copy(os.path.join(HERE, f), wd)
     html = (open(os.path.join(HERE, "scene.html"), encoding="utf-8").read()

@@ -179,6 +179,10 @@ function hl(line) {
 }
 const norm = w => String(w).toLowerCase().normalize('NFKD').replace(/[^a-z0-9_]/g, '');
 const P = R.post, stage = document.getElementById('stage');
+const FTAG = ({ 'BUG HUNT': 'BUG HUNT 🐞', 'BEFORE AFTER': 'BEFORE/AFTER', 'REAL WORLD': 'REAL LIFE', 'BUILD UP': 'BUILD UP',
+  'INTERVIEWER ASKS': 'INTERVIEW', 'MYTH VS FACT': 'MYTH VS FACT', 'SPEED RUN': 'SPEED RUN', 'DO THIS NOT THAT': 'DO THIS',
+  'LISTICLE': 'LIST', 'NOBODY TELLS YOU': 'SECRET 🤫', 'STORYTIME': 'STORY', 'HOT TAKE': 'HOT TAKE 🔥', 'TIER LIST': 'TIER LIST',
+  'REPLY TO COMMENT': 'REPLY 💬', 'MISTAKES': 'MISTAKE', 'STEAL MY CHEAT SHEET': 'CHEAT SHEET' })[R.format] || 'POV';
 const THEMES = {
   neon:   ['#C6FF3D', '#FF4FD8', '#3DF5FF', '#0B0716'],
   fire:   ['#FFC93D', '#FF5A36', '#FF9F45', '#140806'],
@@ -206,7 +210,7 @@ const V = {};   // beat id -> { root, els: [{sel, at, kind}], fx: [] }
 R.beats.forEach((b, bi) => {
   const id = b.id, v = b.visual || {}, t = v.type || 'kinetic';
   const els = []; V[id] = { root: `#v-${id}`, els, type: t, v };
-  const tag = bi === 0 ? 'POV' : id === 'galti' ? 'RED FLAG 🚩' : id === 'recap' ? 'TL;DR' : String(bi);
+  const tag = bi === 0 ? FTAG : id === 'galti' ? 'RED FLAG 🚩' : id === 'recap' ? 'TL;DR' : String(bi);
   const step = bi === 0 ? (IV ? `🚨 INTERVIEW QUESTION · PART ${P.part}` : `SQL SERIES · PART ${P.part}`)
     : id === 'galti' ? 'GALTI MAT KARNA' : id === 'recap' ? 'YAAD RAKHO' : (IV ? '🎯 INTERVIEW Q · ' : '') + esc(P.topic).toUpperCase();
   add(`<div class="hdr" id="h-${id}"><div class="step"><span class="tag">${tag}</span>${step}</div>` +
@@ -249,10 +253,11 @@ R.beats.forEach((b, bi) => {
       </g>
       <circle id="${id}-c1" cx="${L}" cy="${Y}" r="${r}" fill="rgba(61,245,255,.10)" stroke="var(--cyan)" stroke-width="6"/>
       <circle id="${id}-c2" cx="${Rr}" cy="${Y}" r="${r}" fill="rgba(255,79,216,.10)" stroke="var(--pink)" stroke-width="6"/>
-      <text class="lab" x="${L - 120}" y="${Y + 14}" text-anchor="middle">${esc(v.left || 'A')}</text>
-      <text class="lab" x="${Rr + 120}" y="${Y + 14}" text-anchor="middle">${esc(v.right || 'B')}</text></svg>
+      <text class="lab" id="${id}-l1" x="${L - 120}" y="${Y + 14}" text-anchor="middle">${esc(v.left || 'A')}</text>
+      <text class="lab" id="${id}-l2" x="${Rr + 120}" y="${Y + 14}" text-anchor="middle">${esc(v.right || 'B')}</text></svg>
       <div class="cap2" id="${id}-vl">${md(v.label || '')}</div></div>`;
     els.push({ sel: `#${id}-c1`, at: v.left_at, kind: 'circ' }, { sel: `#${id}-c2`, at: v.right_at, kind: 'circ' },
+              { sel: `#${id}-l1`, at: v.left_at, kind: 'circ' }, { sel: `#${id}-l2`, at: v.right_at, kind: 'circ' },
               { sel: `#${id}-hi`, at: v.at, kind: 'vhi' }, { sel: `#${id}-vl`, at: v.at });
   } else if (t === 'bars') {
     const bars = (v.bars || []).slice(0, 5), max = Math.max(1, ...bars.map(x => Number(x.value) || 0));
@@ -593,7 +598,7 @@ Reel.build(R2 => {
           pts.map(p => `<div class="ci">✅ ${md(p)}</div>`).join('') + `<div class="ch">@the30secdev</div></div>`);
       const hot = (String(P.hook).match(/\[\[(.+?)\]\]/) || [])[1] || '';
       const hw = String(P.hook).replace(/\[\[|\]\]/g, '').split(/\s+/);
-      add(`<div id="loopk"><div class="hdr" style="opacity:1"><div class="step"><span class="tag">POV</span>${IV ? `🚨 INTERVIEW QUESTION · PART ${P.part}` : `SQL SERIES · PART ${P.part}`}</div></div>` +
+      add(`<div id="loopk"><div class="hdr" style="opacity:1"><div class="step"><span class="tag">${FTAG}</span>${IV ? `🚨 INTERVIEW QUESTION · PART ${P.part}` : `SQL SERIES · PART ${P.part}`}</div></div>` +
           `<div class="hk">${hw.map(w => `<span class="w"${hot.includes(w) ? ' style="color:var(--gold)"' : ''}>${esc(w)} </span>`).join('')}</div>` +
           `<div class="emo" style="right:70px;top:820px">${esc(P.cover_sticker || '🔥')}</div></div>`);
       const o = R2.P(TL.outro);

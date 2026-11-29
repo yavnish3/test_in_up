@@ -1423,5 +1423,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL096": {
+  "caption": "Jisne kabhi order nahi kiya, unhe dhoondne ki SQL query 🔍\n\nIs post mein:\n✅ Problem statement aur sample tables\n✅ LEFT JOIN + IS NULL wali hero query\n✅ Clause by clause breakdown\n✅ NOT IN vs NOT EXISTS ka interview trap\n\nSQL Series · Part 96\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #sqlinterview #dataanalyst #datascience #coding #sqlqueries #database #techhindi #sqljoins #programming #databasemanagement #softwareengineer #dataengineering #techreels #codehindimain #sqldeveloper #queryoptimization #webdev #analytics #techcommunity #computerscience #interviewprep #learning #code #devlife #SQL096 #sqlqueries",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

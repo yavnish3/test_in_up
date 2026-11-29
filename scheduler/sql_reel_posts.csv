@@ -720,3 +720,11 @@ SQL Series · Part 95
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #indexing #coveringindex #backend #engineering #dbms #mysql #postgresql #codingtips #interviewtips #techhindi #hinglish #sqlqueries #performance #softwaredeveloper #webdev #datasecurity #programming #30secdev #rahul #amit #codinglife #genztech #techeducation #developers #backendengineer #databaseoptimization #fastqueries #nocap",
+SQL096,Interview Prep,No-Order Customers,,Part 96 | No-Order Customers,"Swiggy tumhara order kaise dhoondta hai? 🎯
+
+✅ No-order = LEFT JOIN + IS NULL
+✅ Unmatched rows mein NULL aata hai
+✅ NOT IN se bacho, use NOT EXISTS
+
+SQL Series · Part 96
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye! #sql #coding #database #interview #tech #learning #programming #data #query #techindia #development #career #webdev #backend #intern #jobs #software #sqlqueries #coders #engineering #learnsql #sqlserver #postgresql #mysql #datascientist #bigdata #techies #codinglife #fullstack #hiring",
