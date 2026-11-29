@@ -415,8 +415,41 @@ def words(t):
     return re.findall(r"[a-z0-9]+", (t or "").lower())
 
 
+KEEP = os.path.join(HERE, "keep_reels.txt")  # reels the user checked by eye: never dropped, only reported
+DROPPED = os.path.join(HERE, "dropped_reels.json")
+
+
+def restore_kept():
+    """A reel the watchdog dropped but the user listed in keep_reels.txt goes back into the queue."""
+    try:
+        keep = set(re.findall(r"SQL\d{3}", open(KEEP, encoding="utf-8").read().upper()))
+        dropped = json.load(open(DROPPED, encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    path = os.path.join(HERE, "sql_reel_posts.csv")
+    rows = read_csv(path)
+    have = {r["id"] for r in rows}
+    with open(path, encoding="utf-8-sig") as f:
+        fields = next(csv.reader(f))
+    back = [pid for pid in sorted(keep & set(dropped)) if pid not in have and dropped[pid]]
+    if not back:
+        return
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        csv.DictWriter(f, fieldnames=fields).writerows(dropped[pid] for pid in back)
+    for pid in back:
+        dropped.pop(pid)
+        fixed(f"{pid}: back in the reel queue (listed in keep_reels.txt)")
+    json.dump(dropped, open(DROPPED, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 def drop_reel_from_queue(pid, why):
     """Remove an unposted reel from the queue so the next Generate run rebuilds it (max 3 tries)."""
+    try:
+        keep = set(re.findall(r"SQL\d{3}", open(KEEP, encoding="utf-8").read().upper()))
+    except OSError:
+        keep = set()
+    if pid in keep:
+        return bad(f"{pid}: {why} - kept (listed in keep_reels.txt)")
     path = os.path.join(GEN, "content", f"{pid}.json")
     try:
         c = json.load(open(path, encoding="utf-8"))
@@ -432,6 +465,13 @@ def drop_reel_from_queue(pid, why):
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(r for r in rows if r["id"] != pid)
+    dropped = {}
+    try:
+        dropped = json.load(open(DROPPED, encoding="utf-8"))
+    except (OSError, ValueError):
+        pass
+    dropped[pid] = next((r for r in rows if r["id"] == pid), None)  # kept so keep_reels.txt can bring it back
+    json.dump(dropped, open(DROPPED, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     c["reel_tries"] = tries + 1
     json.dump(c, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     fixed(f"{pid}: {why} -> removed from the reel queue; the next Generate run rebuilds it (try {tries + 1}/3)")
@@ -566,7 +606,8 @@ def report(state):
                               params={"state": "open", "labels": "watchdog"}, timeout=30).json()
         issue = issues[0]["number"] if isinstance(issues, list) and issues else None
         if new and current:
-            body = "\n".join(lines)
+            body = "\n".join(lines) + ("\n\n_Video theek lagi? `scheduler/keep_reels.txt` mein uska ID (jaise SQL098) "
+                                       "likh do - watchdog use phir kabhi nahi hatayega._")
             if issue:
                 requests.post(f"{GH}/repos/{REPO}/issues/{issue}/comments", headers=gh_headers(),
                               json={"body": body}, timeout=30)
@@ -584,7 +625,7 @@ def report(state):
 
 def save():
     files = ["scheduler/watchdog_report.md", "scheduler/watchdog_state.json", "scheduler/model_health.json",
-             "scheduler/fix_queue.json",
+             "scheduler/fix_queue.json", "scheduler/dropped_reels.json",
              "scheduler/sql_reel_posts.csv", "generator/content"]
     files = [f for f in files if os.path.exists(os.path.join(ROOT, f))]  # one missing path makes git add fail
     subprocess.run(["git", "add", *files], cwd=ROOT)
@@ -601,7 +642,7 @@ def save():
 
 def main():
     state = load_state()
-    for check in (check_loops, check_failures, check_posting, check_queues, check_models, check_accounts,
+    for check in (restore_kept, check_loops, check_failures, check_posting, check_queues, check_models, check_accounts,
                   lambda: qa_posts(state), check_topics):
         try:
             check()
