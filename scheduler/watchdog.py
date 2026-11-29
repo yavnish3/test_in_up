@@ -504,6 +504,8 @@ def qa_posts(state):
             sw = set()
             if os.path.exists(script_path):
                 sc = json.load(open(script_path, encoding="utf-8"))
+                if sc.get("voice", "gemini") != "gemini" and pid not in posted:
+                    issues.append(f"reel uses the backup voice ({sc['voice']}), not Gemini Laomedeia")
                 sw = set(words(" ".join(b.get("say", "") for b in sc.get("beats", []))))
             url = f"{base}/video/upload/insta/reel/{pid}.mp3"
             heard = transcribe(url)

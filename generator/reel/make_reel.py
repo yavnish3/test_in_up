@@ -871,15 +871,22 @@ def make_reel(post, out_root):
             feedback = str(e) + ("\nAlso keep these earlier problems fixed: " + " | ".join(earlier) if earlier else "")
             previous = raw if isinstance(raw, dict) else None
             continue
+        voice_name = os.environ.get("REEL_VOICE") or "neerja_expressive"
         try:
             tl = build_timeline(sc, wd)
         except RuntimeError as e:
             if ENGINE != "gemini":
                 raise
             print(f"  {e}: switching to the backup voice (neerja_expressive)", flush=True)
+            wanted = os.environ.get("REEL_VOICE", "")
             os.environ["REEL_VOICE"] = voice_name = "neerja_expressive"
             pick_voice()
-            tl = build_timeline(sc, wd)
+            try:
+                tl = build_timeline(sc, wd)
+            finally:  # only this reel uses the backup; the next one tries Gemini again
+                os.environ["REEL_VOICE"] = wanted
+                pick_voice()
+        tl["voice"] = voice_name
         d = tl["duration"]
         words = sum(len(b["say"].split()) for b in sc["beats"])
         print(f"  voice: {d:.1f}s ({words} words)", flush=True)
@@ -923,6 +930,7 @@ def make_reel(post, out_root):
     asyncio.run(render_thumb(thumb_data(post, sc.get("theme")), cover))
     mix(wd, tl, silent, final)
     sc["beat_times"] = [[round(b["start"], 2), round(b["end"], 2)] for b in tl["beats"]]
+    sc["voice"] = voice_name = tl.get("voice", voice_name)
     json.dump({"voice": voice_name, "script": sc, "caption": sc.get("caption", "")},
               open(os.path.join(wd, "reel.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"  done: {final}", flush=True)
