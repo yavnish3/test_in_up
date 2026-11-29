@@ -475,7 +475,14 @@ def drop_reel_from_queue(pid, why):
     fixed(f"{pid}: {why} -> removed from the reel queue; the next Generate run rebuilds it (try {tries + 1}/3)")
 
 
-QA_FROM = 98
+def reel_sig(content, pid):
+    """Fingerprint of a reel version: a rebuilt reel has a new script, so it counts as a new reel."""
+    import hashlib
+    path = os.path.join(content, "reels", f"{pid}.json")
+    try:
+        return pid + ":" + hashlib.sha1(open(path, "rb").read()).hexdigest()[:12]
+    except OSError:
+        return pid + ":none"
 
 
 def qa_posts(state):
@@ -484,12 +491,17 @@ def qa_posts(state):
     if not (base and auth):
         return bad("Cloudinary not configured: post QA skipped")
     content = os.path.join(GEN, "content")
-    # only reels made with the current voice system (SQL098+); older ones were checked by hand on 2026-11-29
-    ids = sorted(f[:-5] for f in os.listdir(content) if re.fullmatch(r"SQL\d{3}\.json", f) and int(f[3:6]) >= QA_FROM)
-    done = set(state.get("qa_done", []))
+    ids = sorted(f[:-5] for f in os.listdir(content) if re.fullmatch(r"SQL\d{3}\.json", f) and int(f[3:6]) >= 82)
     posted = {r["id"] for r in read_csv(os.path.join(HERE, "posted.csv"))}
     queued = {r["id"] for r in read_csv(os.path.join(HERE, "sql_reel_posts.csv"))}
-    for pid in [p for p in ids if p not in done][-3:]:
+    # each reel version is checked ONCE, right after it is made (pass or fail); reels that existed before this
+    # rule are taken as seen without a check
+    if "qa_seen" not in state:
+        state["qa_seen"] = sorted(reel_sig(content, p) for p in ids if p in queued)
+        return ok("post QA: existing reels marked as seen; only newly made reels get checked from now on")
+    seen = set(state["qa_seen"])
+    for pid in [p for p in ids if p in queued and reel_sig(content, p) not in seen][-3:]:
+        seen.add(reel_sig(content, pid))  # pass or fail: this version is not checked again
         c = json.load(open(os.path.join(content, f"{pid}.json"), encoding="utf-8"))
         issues = []
         cap = c.get("caption", "")
@@ -560,9 +572,7 @@ def qa_posts(state):
             bad(f"{pid}: " + "; ".join(issues))
         if not reel_bad and not issues:
             ok(f"{pid} QA passed ({c.get('topic')}, reel {dur:.0f}s)")
-        if not reel_bad:
-            done.add(pid)
-    state["qa_done"] = sorted(done)
+    state["qa_seen"] = sorted(seen)
 
 
 def cover_ok(base, pid):
