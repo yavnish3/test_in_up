@@ -230,10 +230,16 @@ def check_models():
     if not keys:
         bad("no Gemini key: model check skipped")
         return
+    try:  # a ping costs free quota the generator needs: check at most every 6 h, with one key
+        last = json.load(open(HEALTH, encoding="utf-8"))
+        if time.time() - last.get("checked", 0) < 6 * 3600:
+            return ok(f"AI model check skipped (done {(time.time() - last['checked']) / 3600:.1f} h ago)")
+    except (OSError, ValueError):
+        pass
     good, down = [], []
     for m in TEXT_MODELS:
         alive = False
-        for k in keys[:2]:
+        for k in keys[:1]:
             try:
                 r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
                                   headers={"x-goog-api-key": k}, timeout=40,
