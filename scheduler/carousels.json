@@ -1393,5 +1393,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL094": {
+  "caption": "Query mein do filters? Index Merge kaam aayega! ⚡\n\nIs post mein:\n✅ Index Merge ka concept\n✅ Do indexes ka milan\n✅ Index Merge vs Composite Index\n✅ EXPLAIN se check karna\n\nSQL Series · Part 94/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #indexmerge #databaseoptimization #learnsql #sqlinhindi #dataengineering #sqlinterview #performance #coding #techhindi #dbms #sqltricks #queryoptimization #sqlserver #postgresql #mysql #dataanalytics #datascience #softwareengineering #codinglife #database #techeducation #programming #backend #devtips #sqlquery #indexing #systemdesign #sqlbasics #developer",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
