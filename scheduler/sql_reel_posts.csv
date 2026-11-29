@@ -716,25 +716,3 @@ SQL096,Interview Prep,No-Order Customers,,Part 96 | No-Order Customers,"Swiggy t
 
 SQL Series · Part 96
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye! #sql #coding #database #interview #tech #learning #programming #data #query #techindia #development #career #webdev #backend #intern #jobs #software #sqlqueries #coders #engineering #learnsql #sqlserver #postgresql #mysql #datascientist #bigdata #techies #codinglife #fullstack #hiring",
-SQL095,Database Design,Covering Index Part 3,SQL046,Part 95 | Covering Index Part 3,"Meri query pehle 10 sec, ab 0.1 sec - Covering Index ka scene kya hai? 🚀
-
-✅ Index mein saara required data
-✅ Table lookup skip ho jaata hai
-✅ SELECT * se bachna zaroori
-✅ Sirf zaroori cols select karein
-
-SQL Series · Part 95
-Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
-
-#sql #datascience #coding #database #devlife #interviewprep #codingtips #programming #tech #softwareengineering #learnsql #sqlqueries #performance #indexing #mysql #postgresql #dataengineering #backend #codinglife #techreels #computerscience #databaseoptimization #codinginterview #webdev #queryoptimization #dataanalysis #techcommunity #programminglife #devhacks #sqlmastery",
-SQL097,Aggregate Functions,COUNT(*) vs COUNT Part 2,SQL021,Part 97 | COUNT(*) vs COUNT Part 2,"Interviewer ne poocha: COUNT(*) ya COUNT(col) mein kya asli difference hai? 🧐
-
-✅ COUNT(*) = Total rows (incl. NULL)
-✅ COUNT(col) = Non-NULL values only
-✅ NULL values skip hoti hain
-✅ Business reports mein sahi function chuno 🔥
-
-SQL Series · Part 97
-Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
-
-#SQL #COUNT #NULL #DataScience #InterviewPrep #SQLTips #DesiDev #Hinglish #SQLIndia #TechTips #LearnSQL #NoCap #GenZ #Database #SQLTricks #SQLLove #SQLCommunity #SQLHack #SQLFun #SQLGuru #SQLLife #SQLMastery #SQLDaily #SQLReel #SQLExplained #SQLHackathon",
