@@ -1,6 +1,6 @@
-# Watchdog report - 2026-11-29 19:18 IST
+# Watchdog report - 2026-11-29 23:07 IST
 
-**0 problem(s), 0 auto-fix(es), 16 ok**
+**0 problem(s), 0 auto-fix(es), 17 ok**
 
 ## OK
 - Generate loop running
@@ -8,14 +8,15 @@
 - Reel loop running
 - YouTube loop running
 - no failed runs in the last 24 h
-- last reel 4.1 h ago (62 posted)
-- last carousel 0.0 h ago (52 posted)
-- last YouTube Short 1.2 h ago (18 uploaded)
-- next reels have videos (35 queued)
-- next carousels have slides (46 queued)
+- last reel 2.8 h ago (63 posted)
+- last carousel 3.8 h ago (52 posted)
+- last YouTube Short 0.9 h ago (19 uploaded)
+- next reels have videos (36 queued)
+- next carousels have slides (47 queued)
 - Gemini not pinged by the watchdog (saves quota)
 - Groq backup answers
 - Instagram token works (@the30secdev)
-- Cloudinary credits 13.5/25.0
-- post QA: existing reels marked as seen; only newly made reels get checked from now on
-- 98 topics, no exact repeats
+- Cloudinary credits 13.63/25.0
+- SQL087 QA passed (SQL Injection, reel 66s)
+- SQL099 QA passed (NULL in Part 2, reel 53s)
+- 99 topics, no exact repeats
