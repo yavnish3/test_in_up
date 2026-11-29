@@ -581,6 +581,7 @@ def save():
     files = ["scheduler/watchdog_report.md", "scheduler/watchdog_state.json", "scheduler/model_health.json",
              "scheduler/fix_queue.json",
              "scheduler/sql_reel_posts.csv", "generator/content"]
+    files = [f for f in files if os.path.exists(os.path.join(ROOT, f))]  # one missing path makes git add fail
     subprocess.run(["git", "add", *files], cwd=ROOT)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
         return
