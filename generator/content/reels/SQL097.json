@@ -1,0 +1,350 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "Using an interview scenario makes the confusion around COUNT(*) vs COUNT(col) relatable. I'll use a visual table, a step-by-step query breakdown, and a clear comparison to teach why they behave differently with NULL values.",
+ "theme": "matrix",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: COUNT(*) ya COUNT(col) mein kya asli difference hai?",
+   "say": "Interviewer ne poocha: COUNT(*) ya COUNT(col) mein kya asli difference hai?",
+   "cues": [
+    {
+     "word": "poocha:",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "difference",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "**Sample** Data",
+   "cap": "Yeh users table dekho jahan 3 rows hain, par name column mein ek NULL value bhi hai. Yeh small data hi interview mein trap set karta hai bro.",
+   "say": "Yeh users table dekho jahan 3 rows hain, par name column mein ek NULL value bhi hai. Yeh small data hi interview mein trap set karta hai bro.",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "ID",
+     "NAME"
+    ],
+    "rows": [
+     [
+      "1",
+      "Amit"
+     ],
+     [
+      "2",
+      "NULL"
+     ],
+     [
+      "3",
+      "Rahul"
+     ]
+    ],
+    "row_at": [
+     "Amit",
+     "NULL",
+     "Rahul"
+    ],
+    "highlight": [
+     1
+    ]
+   },
+   "cues": [
+    {
+     "word": "table",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "NULL",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "trap",
+     "do": "emoji",
+     "target": "🚨"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "**Query** Walkthrough",
+   "cap": "Pehle SELECT, phir COUNT(*) se hum poori table ginte hain. Uske baad COUNT(name) likhte hain jo sirf non-NULL values dekhta hai. Aakhir mein FROM users humein pura data table se fetch karke deta hai.",
+   "say": "Pehle SELECT, phir COUNT(*) se hum poori table ginte hain. Uske baad COUNT(name) likhte hain jo sirf non-NULL values dekhta hai. Aakhir mein FROM users humein pura data table se fetch karke deta hai.",
+   "visual": {
+    "type": "query",
+    "file": "count_demo.sql",
+    "lines": [
+     {
+      "code": "SELECT",
+      "at": "Pehle",
+      "explain": "Result ke liye columns select kiye"
+     },
+     {
+      "code": "  COUNT(*) AS total,",
+      "at": "COUNT(*)",
+      "explain": "Har row count hoti hai"
+     },
+     {
+      "code": "  COUNT(name) AS filled",
+      "at": "COUNT(name)",
+      "explain": "Sirf non-NULL values count hoti"
+     },
+     {
+      "code": "FROM users;",
+      "at": "FROM",
+      "explain": "Data is table se liya"
+     }
+    ],
+    "output": "total:3 | filled:2",
+    "output_at": "total"
+   },
+   "cues": [
+    {
+     "word": "SELECT",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "non-NULL",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "table",
+     "do": "emoji",
+     "target": "💻"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "**Live** Demo",
+   "cap": "Ab result dekho: total_rows 3 aayi hain kyunki * ne NULL ko bhi gina. Par filled_names sirf 2 hain kyunki COUNT(col) ne NULL ko literally ignore kar diya, full on logic simple hai.",
+   "say": "Ab result dekho: total_rows 3 aayi hain kyunki * ne NULL ko bhi gina. Par filled_names sirf 2 hain kyunki COUNT(col) ne NULL ko literally ignore kar diya, full on logic simple hai.",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "total",
+     "filled"
+    ],
+    "rows": [
+     [
+      "3",
+      "2"
+     ]
+    ],
+    "row_at": [
+     "3",
+     "2"
+    ],
+    "highlight": [
+     0
+    ]
+   },
+   "cues": [
+    {
+     "word": "3",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "NULL",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "ignore",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "**Use** Cases",
+   "cap": "COUNT(*) tab use karo jab full table size chahiye aur NULL ki tension nahi. COUNT(col) tab use karo jab sirf non-NULL data ki availability check karni ho, lowkey yahi pro-tip hai.",
+   "say": "COUNT(*) tab use karo jab full table size chahiye aur NULL ki tension nahi. COUNT(col) tab use karo jab sirf non-NULL data ki availability check karni ho, lowkey yahi pro-tip hai.",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "COUNT(*)",
+     "at": "COUNT(*)",
+     "points": [
+      {
+       "text": "Table size",
+       "at": "Table"
+      },
+      {
+       "text": "Sab rows ginna",
+       "at": "rows"
+      },
+      {
+       "text": "NULL ka dar nahi",
+       "at": "NULL"
+      }
+     ]
+    },
+    "right": {
+     "label": "COUNT(col)",
+     "at": "COUNT(col)",
+     "points": [
+      {
+       "text": "Non-NULL values",
+       "at": "Non-NULL"
+      },
+      {
+       "text": "NULL skip karna",
+       "at": "skip"
+      },
+      {
+       "text": "Field check",
+       "at": "check"
+      }
+     ]
+    },
+    "label": "Kab kya use?",
+    "at": "Kab"
+   },
+   "cues": [
+    {
+     "word": "COUNT(*)",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "COUNT(col)",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "pro-tip",
+     "do": "emoji",
+     "target": "💡"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Common** Mistake",
+   "cap": "Bohot log sochte hain COUNT(col) NULL ko 0 ginta hai, par sach mein woh NULL ko skip karta hai. SQL mein NULL matlab unknown hota hai.",
+   "say": "Bohot log sochte hain COUNT(col) NULL ko 0 ginta hai, par sach mein woh NULL ko skip karta hai. SQL mein NULL matlab unknown hota hai.",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Mistake: NULL ko 0 ginna",
+      "at": "Mistake"
+     },
+     {
+      "text": "Reality: NULL skip hota hai",
+      "at": "Reality"
+     },
+     {
+      "text": "SQL mein NULL = unknown",
+      "at": "unknown"
+     }
+    ]
+   },
+   "cues": [
+    {
+     "word": "skip",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "unknown",
+     "do": "emoji",
+     "target": "❌"
+    },
+    {
+     "word": "NULL",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Takeaway**",
+   "cap": "COUNT(*) = Total rows, COUNT(col) = Non-NULL only, NULL values skip hoti hain, business report ke liye sahi function chuno, no cap.",
+   "say": "COUNT(*) = Total rows, COUNT(col) = Non-NULL only, NULL values skip hoti hain, business report ke liye sahi function chuno, no cap.",
+   "visual": {
+    "type": "kinetic",
+    "lines": [
+     {
+      "text": "COUNT(*) total",
+      "at": "Total"
+     },
+     {
+      "text": "COUNT(col) valid",
+      "at": "Non-NULL"
+     },
+     {
+      "text": "NULL = Skip",
+      "at": "skip"
+     },
+     {
+      "text": "Sahi function",
+      "at": "chuno"
+     }
+    ]
+   },
+   "cues": [
+    {
+     "word": "Total",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Skip",
+     "do": "shake",
+     "target": 3
+    },
+    {
+     "word": "only,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Interviewer ne poocha: COUNT(*) ya COUNT(col) mein kya asli difference hai? 🧐\n\n✅ COUNT(*) = Total rows (incl. NULL)\n✅ COUNT(col) = Non-NULL values only\n✅ NULL values skip hoti hain\n✅ Business reports mein sahi function chuno 🔥\n\nSQL Series · Part 97\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#SQL #COUNT #NULL #DataScience #InterviewPrep #SQLTips #DesiDev #Hinglish #SQLIndia #TechTips #LearnSQL #NoCap #GenZ #Database #SQLTricks #SQLLove #SQLCommunity #SQLHack #SQLFun #SQLGuru #SQLLife #SQLMastery #SQLDaily #SQLReel #SQLExplained #SQLHackathon",
+ "beat_times": [
+  [
+   0.0,
+   4.23
+  ],
+  [
+   4.23,
+   13.74
+  ],
+  [
+   13.74,
+   26.21
+  ],
+  [
+   26.21,
+   37.11
+  ],
+  [
+   37.11,
+   47.67
+  ],
+  [
+   47.67,
+   57.19
+  ],
+  [
+   57.19,
+   65.66
+  ]
+ ],
+ "voice": "gemini"
+}
