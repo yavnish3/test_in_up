@@ -727,3 +727,15 @@ SQL Series · Part 95
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #coding #database #tech #interview #learning #indexing #webdev #datascience #softwareengineering #queryoptimization #codingtips #programming #devlife #computerscience #mysql #postgresql #sqlqueries #techie #learntocode #backend #performance #optimization #codinginterview #databaseadmin #dataengineering #index #speed #webdevelopment #the30secdev",
+SQL097,Aggregate Functions,COUNT(*) vs COUNT Part 2,SQL021,Part 97 | COUNT(*) vs COUNT Part 2,"COUNT(*) ya COUNT(col)? Confusion khatam! 📊
+
+✅ COUNT(*) = Total rows (incl. NULL)
+✅ COUNT(col) = Non-NULL values only
+✅ NULL values count mein skip hoti hain
+✅ Business report ke liye sahi function chuno
+
+SQL Series · Part 97
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #coding #programming #datascience #dataanalytics #interviewtips #tech #learnsql #sqlqueries #devcommunity #codinglife #sqlserver #postgresql #mysql #data #learntocode #softwareengineering #developer #codingtips #techhacks #career #hiring #sqltricks #computerscience #backend #webdev #tutorial #the30secdev",
