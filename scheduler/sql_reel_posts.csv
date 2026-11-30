@@ -803,3 +803,17 @@ SQL Series · Part 101
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #sqlqueries #datascience #dataanalytics #backend #coding #interviewtips #sqlinterview #dbms #mysql #postgresql #sqlserver #techindia #hinglish #30secdev #programming #codinglife #softwareengineer #dataengineer #datavisualization #sqlcourse #learnsql #codingtips #techlife #development #joins #sqljoins #aggregation #grouping",
+SQL103,Interview Prep,Customer 1st Order,,Part 103 | Customer 1st Order,"Har customer ka pehla order? 🛍️
+
+Interviews mein ye query aksar poochte hain! ROW_NUMBER() use karke aap bina complex JOINs ke har group ki winner row nikaal sakte ho. 
+
+✅ Window function is best for First/Last
+✅ PARTITION BY se groups banaye
+✅ ORDER BY se sequence set kiya
+✅ WHERE rn = 1 se result filter kiya
+
+SQL Series · Part 103
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datascience #interviewtips #coding #programming #hindi #hinglish #windowfunctions #analytics #backend #softwareengineer #techindia #mysql #postgresql #dataanalyst #dbms #learncoding #row_number #sqlqueries #interviewquestions #pune #bangalore #techlife #engineering #devcommunity #queries #datavisualization #firstorder #the30secdev",
