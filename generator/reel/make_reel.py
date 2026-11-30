@@ -359,6 +359,32 @@ def screen_hook(sc, post, max_words=9):
     return first.replace(key, f"[[{key}]]", 1) if key else first
 
 
+def earlier_reels(post):
+    """Saved reel scripts of the earlier posts on the same topic (for a follow-up / advanced post)."""
+    rv = post.get("revisit_of")
+    if not rv:
+        return []
+    d = os.path.join(HERE, "..", "content")
+    out = []
+    for name in sorted(os.listdir(d)):
+        if not re.fullmatch(r"SQL\d{3}\.json", name) or name[:-5] == post.get("id"):
+            continue
+        try:
+            c = json.load(open(os.path.join(d, name), encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if name[:-5] == rv or c.get("revisit_of") == rv:
+            sc = {}
+            try:
+                sc = json.load(open(os.path.join(d, "reels", name), encoding="utf-8"))
+            except (OSError, ValueError):
+                pass
+            out.append({"id": name[:-5], "topic": c.get("topic"), "format": sc.get("format"),
+                        "visuals": [(b.get("visual") or {}).get("type") for b in sc.get("beats", [])],
+                        "hook": c.get("hook")})
+    return out
+
+
 def ask_script(post, feedback=None, previous=None, attempt=1):
     from generate import ask_writer
     slides = [{"index": i, **s, "targets": targets(s)} for i, s in enumerate(post["slides"][:6])]
@@ -369,6 +395,11 @@ def ask_script(post, feedback=None, previous=None, attempt=1):
                             "mistake": {**post["slides"][6], "targets": targets(post["slides"][6])},
                             "recap": {**post["slides"][7], "targets": targets(post["slides"][7])}},
                            ensure_ascii=False))
+    before = earlier_reels(post)
+    if before:
+        prompt += ("\n\nThis topic was taught before in: " + json.dumps(before, ensure_ascii=False)
+                   + ". This post goes DEEPER / explains it better: use a DIFFERENT story format, a different example "
+                     "table and story, and different visuals than those earlier posts; teach only what is new.")
     idea = VISUAL_IDEAS.get(post["topic"])
     if idea:
         prompt += (f"\n\nBest visual idea for this topic (use it if it fits your story, or do something even "
@@ -533,6 +564,9 @@ def check_script(sc, post):
     if len(beats) != 7:
         raise ValueError(f"need 7 beats, got {len(beats)}")
     check_hook(sc, str(beats[0].get("say", "")))
+    used = {e["format"] for e in earlier_reels(post) if e.get("format")}
+    if sc.get("format") in used:  # a follow-up on a topic must not look like the earlier post
+        raise ValueError(f'this topic already had a {sc["format"]} reel; pick a different story format')
     for i, b in enumerate(beats):
         b["id"] = ["hook", "b1", "b2", "b3", "b4", "galti", "recap"][i]
         if i > 0:

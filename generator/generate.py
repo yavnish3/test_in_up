@@ -127,7 +127,8 @@ Rules:
   You MAY continue a covered topic with another part when it needs more detail
   (something important missing or explained too shallowly in ALL its earlier parts).
   Then set "revisit_of": "<id of the FIRST post of that topic>", give it its own clear name (never add
-  "Part N" to a name), explain ONLY new material and never repeat points from any earlier part.
+  "Part N" to a name), explain ONLY new material or explain it clearly better, and never repeat points from
+  any earlier part. Use a different example table, story and angle than the earlier post (not the same format).
   For a new topic set "revisit_of": null. Prefer IMPORTANT beginner / intermediate topics that are
   used daily or asked in interviews (not niche / DBA-only depth).
 """
