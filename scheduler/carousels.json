@@ -1543,5 +1543,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL104": {
+  "caption": "Data copy-paste karne ka pro tarika! Ek-ek karke insert mat karo 📋\n\nIs post mein:\n✅ INSERT INTO SELECT kya hai\n✅ Table migration ka simple funda\n✅ SELECT vs VALUES ka difference\n✅ Common column mismatch mistake\n\nSQL Series · Part 104\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #database #learnsql #sqlinhindi #dataanalyst #sqlinterview #backend #coding #programming #mysql #postgresql #sqlserver #datamigration #insertintoselect #the30secdev #databasemanagement #dbms #sqlforbeginners #datascience #softwareengineering #engineer #techhindi #codinglife #sqlcommands #datacleaning #etl #dataengineering #developer #sqllearning",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

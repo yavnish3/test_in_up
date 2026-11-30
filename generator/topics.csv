@@ -102,3 +102,4 @@ SQL100,Sorting & Limit,ORDER BY 2 Columns,"Col 1 tie hone pe Col 2 chalta hai, C
 SQL101,Interview Prep,Dept Count with 0,"LEFT JOIN se saare groups aate hain, COUNT(column) NULL ko skip karta hai, COUNT(*) 0 ki jagah 1 de sakta hai, Parent table se GROUP BY karo",
 SQL102,Sorting & Limit,OFFSET Pagination,"Pagination = Data in pages, LIMIT = Rows per page (size), OFFSET = Rows to skip, Hamesha ORDER BY ke saath use karein",
 SQL103,Interview Prep,Customer 1st Order,"Window function is best for First/Last, PARTITION BY se groups banaye, ORDER BY se sequence set kiya, WHERE rn = 1 se result filter kiya",
+SQL104,Create & Insert,INSERT INTO SELECT,"INSERT INTO SELECT = bulk copy, Select ka result target table mein, WHERE filter use kar sakte ho 🎯, Column order aur type match karein",
