@@ -779,3 +779,17 @@ SQL Series · Part 100
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #datascience #analytics #coding #programming #backend #interviewtips #sqlqueries #sorting #datavisualization #techindia #hinglish #softwareengineering #mysql #postgresql #sqlserver #learntocode #engineering #dataanalysis #webdevelopment #developer #internship #placement #30secdev #rahul #chai #inventory #logic #nocap",
+SQL101,Interview Prep,Dept Count with 0 Part 3,SQL021,Part 101 | Dept Count with 0 Part 3,"Depts with 0 employees? Phansoge! 🪤
+
+Interviewer ka favourite trap handle karna seekho.
+
+✅ LEFT JOIN se saare groups aate hain
+✅ COUNT(column) NULL ko skip karke 0 deta hai
+✅ COUNT(*) se empty group bhi 1 ban jata hai
+✅ Parent table se hamesha GROUP BY karo
+
+SQL Series · Part 101
+
+Save karo 📌 · Follow @the30secdev daily SQL ke liye!
+
+#sql #database #sqlqueries #dataanalytics #interviewtips #mysql #postgresql #coding #softwareengineer #datavisualization #backend #tech #hinglish #sqlforbeginners #datascience #engineering #programming #dbms #joins #sqlinterview #interviewquestions #careerintech #learntocode #coderlife #webdevelopment #the30secdev #businessintelligence #analyst #data",

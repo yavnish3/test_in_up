@@ -99,3 +99,4 @@ SQL097,Aggregate Functions,COUNT(*) vs COUNT Part 2,"COUNT(*) = Total rows (incl
 SQL098,Interview Prep,Above Dept Average,"PARTITION BY dept ka avg nikala, CTE mein results store kiye, WHERE se filter kiya, Window functions are best",
 SQL099,Aggregate Functions,NULL in Part 2,"COUNT(*) sab rows ginta hai, Functions NULL ko ignore karte, AVG mein denominator kam hota, Fix: COALESCE(col, 0) use karo",SQL018
 SQL100,Sorting & Limit,ORDER BY 2 Part 2,"Col 1 tie hone pe Col 2 chalta hai, Columns ko comma se alag karein, Mix ASC/DESC allowed hai, Result hamesha consistent rehta hai",SQL019
+SQL101,Interview Prep,Dept Count with 0 Part 3,"LEFT JOIN se saare groups aate hain, COUNT(column) NULL ko skip karta hai, COUNT(*) 0 ki jagah 1 de sakta hai, Parent table se GROUP BY karo",SQL021

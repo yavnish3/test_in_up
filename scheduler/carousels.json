@@ -1498,5 +1498,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL101": {
+  "caption": "Depts with 0 employees? Interviewer phansayega! 📊\n\nSQL interview ka ek bahut common question: Har department ka employee count nikalo, unka bhi jinme koi nahi hai.\n\nIs post mein:\n✅ LEFT JOIN ka sahi use\n✅ COUNT(*) vs COUNT(col) ka difference\n✅ Sample data ke saath exact query\n✅ Common mistake se kaise bachein\n\nSQL Series · Part 101\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlqueries #sqljoins #count #sqlinhindi #learnsql #dataanalyst #coding #datascience #mysql #postgresql #database #sqlforbeginners #programming #techhindi #interviewtips #sqltricks #dbms #backend #developer #sqlcourse #30secdev #dataanalytics #sqlserver #plsql #codinglife #techindia #computerscience #dataskills",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
