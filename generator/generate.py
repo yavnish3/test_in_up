@@ -126,9 +126,8 @@ Rules:
 - Prefer a NEW topic. Each covered topic below shows what that post explained.
   You MAY continue a covered topic with another part when it needs more detail
   (something important missing or explained too shallowly in ALL its earlier parts).
-  Then set "revisit_of": "<id of the FIRST post of that topic>", name the topic
-  "<topic> Part N" (N = next part number, shown below), explain ONLY new material and
-  never repeat points from any earlier part. Max Part 4 per topic.
+  Then set "revisit_of": "<id of the FIRST post of that topic>", give it its own clear name (never add
+  "Part N" to a name), explain ONLY new material and never repeat points from any earlier part.
   For a new topic set "revisit_of": null. Prefer IMPORTANT beginner / intermediate topics that are
   used daily or asked in interviews (not niche / DBA-only depth).
 """
@@ -275,12 +274,9 @@ def is_interview(part):
 
 def build_prompt(pid, part, topic, feedback=None, previous=None):
     rows = topics()
-    n_parts = {t["id"]: sum(r.get("revisit_of") == t["id"] for r in rows) for t in rows}
     covered = "\n".join(
         f"{t['id']}: {t['topic']} ({t['module']}) - covered: {t.get('description') or '-'}"
         + (f" [part of {t['revisit_of']}]" if t.get("revisit_of") else "")
-        + (f" [next part would be Part {2 + n_parts[t['id']]}]"
-           if not t.get("revisit_of") and 0 < n_parts[t["id"]] + 1 < MAX_PART else "")
         for t in rows)
     examples = "\n\n".join(open(os.path.join(CONTENT, f"{e}.json"), encoding="utf-8").read()
                            for e in EXAMPLES)
@@ -393,13 +389,8 @@ def validate(c, pid, part, promised=None):
         n = 2 + sum(t.get("revisit_of") == rv for t in rows)
         if n > MAX_PART:
             raise ValueError(f"{rv} already has {n - 1} parts (max {MAX_PART}); pick another topic")
-        base = re.sub(r"\s*part\s*\d+\s*$", "", c["topic"], flags=re.I).strip()
-        suffix = f" Part {n}"
-        while len(base) + len(suffix) > 24 and " " in base:
-            base = base.rsplit(" ", 1)[0].rstrip(" -:,")
-            if base.lower().endswith((" vs", " aur", " and", " &")):
-                base = base.rsplit(" ", 1)[0]
-        c["topic"] = base + suffix
+        # no "Part N" in names any more (user, 2026-11-30): keep the clean topic name, revisit_of still tracks it
+        c["topic"] = re.sub(r"\s*part\s*\d+\s*$", "", c["topic"], flags=re.I).strip()
     else:
         old = similar_topic(c["topic"])
         if old:
