@@ -2,7 +2,7 @@
  "id": "SQL099",
  "part": 99,
  "module": "Aggregate Functions",
- "topic": "NULL in Part 2",
+ "topic": "NULL in Aggregates",
  "next": "ORDER BY 2 Columns",
  "hook": "NULL hai? [[Aggregates]] ka khel bigadega",
  "cover_sticker": "⚠️",
@@ -115,5 +115,6 @@
   }
  ],
  "caption": "NULL value hai toh AVG aur SUM ka jawab badal jayega! ⚠️\n\nIs post mein:\n✅ NULL ka aggregate functions par impact\n✅ COUNT(*) vs COUNT(col)\n✅ Kyun AVG(salary) 150 hai aur 100 nahi\n✅ COALESCE ka sahi istemaal\n\nSQL Series · Part 99/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #nullvalues #sqlaggregates #learnsql #sqlinhindi #dataanalyst #coding #datascience #sqlinterview #programming #dbms #sqltricks #sqltips #dataanalytics #database #query #tech #learning #codinglife #sqlbasics #null #avg #sum #count #interviewprep #sqllearning #codingtips #computerscience #softwareengineering #the30secdev",
- "revisit_of": "SQL018"
+ "revisit_of": null,
+ "reel_tries": 1
 }

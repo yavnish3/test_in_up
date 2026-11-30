@@ -129,9 +129,8 @@ Rules:
   Then set "revisit_of": "<id of the FIRST post of that topic>", name the topic
   "<topic> Part N" (N = next part number, shown below), explain ONLY new material and
   never repeat points from any earlier part. Max Part 4 per topic.
-  For a new topic set "revisit_of": null. Go deeper: advanced
-  SQL, real interview questions, query optimization, real-world case studies,
-  database design, PostgreSQL/MySQL features.
+  For a new topic set "revisit_of": null. Prefer IMPORTANT beginner / intermediate topics that are
+  used daily or asked in interviews (not niche / DBA-only depth).
 """
 
 
@@ -257,8 +256,15 @@ PLANNED_INTERVIEW = ["No-Order Customers", "Above Dept Average", "Dept Count wit
 
 def planned_next(part, current_topic=""):
     """The next topic from the planned list (interview list for interview slots); None when the list is used up."""
-    base = lambda t: re.sub(r"\s+part\s*\d+$", "", t.strip().lower())  # "COUNT(*) vs COUNT Part 2" counts as done
+    base = lambda t: re.sub(r"\s+part\s*\d+$", "", (t or "").strip().lower())  # "X Part 2" counts as done
     done = {base(t["topic"]) for t in topics()} | {base(current_topic)}
+    for name in os.listdir(CONTENT):  # every "Next" already promised by a post before this one is taken
+        m = re.fullmatch(r"SQL(\d{3})\.json", name)
+        if m and int(m.group(1)) < part:
+            try:
+                done.add(base(json.load(open(os.path.join(CONTENT, name), encoding="utf-8")).get("next")))
+            except (OSError, ValueError):
+                pass
     pool = PLANNED_INTERVIEW if is_interview(part + 1) else PLANNED_CONCEPTS
     return next((t for t in pool if base(t) not in done), None)
 
@@ -372,6 +378,9 @@ def validate(c, pid, part, promised=None):
         raise ValueError(f"unknown slide types {bad}")
     rows = topics()
     rv = c.get("revisit_of") or None
+    if promised and promised in PLANNED_CONCEPTS + PLANNED_INTERVIEW:  # a planned topic keeps its exact name
+        c["topic"], c["revisit_of"] = promised, None
+        return c
     if promised:
         c["topic"] = promised
         old = similar_topic(promised)

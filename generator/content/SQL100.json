@@ -2,9 +2,9 @@
  "id": "SQL100",
  "part": 100,
  "module": "Sorting & Limit",
- "topic": "ORDER BY 2 Part 2",
+ "topic": "ORDER BY 2 Columns",
  "next": "Dept Count with 0",
- "revisit_of": "SQL019",
+ "revisit_of": null,
  "hook": "[[Multiple]] columns sorting seekho",
  "cover_sticker": "🔢",
  "slides": [
@@ -147,5 +147,6 @@
    ]
   }
  ],
- "caption": "Multiple columns sorting seekho! 🔢\n\nEk column se sorting toh sab karte hain, par tie-breaking ke liye multiple columns zaroori hain.\n\nIs post mein:\n✅ Multiple ORDER BY kyun chahiye\n✅ Tie-breaking logic explained\n✅ Item ASC aur Qty DESC ka combo\n✅ Query breakdown step-by-step\n✅ Common sorting mistake\n\nSQL Series · Part 100/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlorderby #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming #mysql #postgresql #sqlqueries #database #dbms #backend #webdevelopment #techhindi #codingmemes #datavisualization #sqlinterview #interviewtips #softwareengineer #dataskills #bigdata #analytics #developer #codinglife #30secdev #sqlcourse"
+ "caption": "Multiple columns sorting seekho! 🔢\n\nEk column se sorting toh sab karte hain, par tie-breaking ke liye multiple columns zaroori hain.\n\nIs post mein:\n✅ Multiple ORDER BY kyun chahiye\n✅ Tie-breaking logic explained\n✅ Item ASC aur Qty DESC ka combo\n✅ Query breakdown step-by-step\n✅ Common sorting mistake\n\nSQL Series · Part 100/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlorderby #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming #mysql #postgresql #sqlqueries #database #dbms #backend #webdevelopment #techhindi #codingmemes #datavisualization #sqlinterview #interviewtips #softwareengineer #dataskills #bigdata #analytics #developer #codinglife #30secdev #sqlcourse",
+ "reel_tries": 1
 }
