@@ -793,3 +793,15 @@ SQL Series · Part 101
 Save karo 📌 · Follow @the30secdev daily SQL ke liye!
 
 #sql #database #sqlqueries #dataanalytics #interviewtips #mysql #postgresql #coding #softwareengineer #datavisualization #backend #tech #hinglish #sqlforbeginners #datascience #engineering #programming #dbms #joins #sqlinterview #interviewquestions #careerintech #learntocode #coderlife #webdevelopment #the30secdev #businessintelligence #analyst #data",
+SQL102,Aggregate Functions,NULL in Part 3,SQL018,Part 102 | NULL in Part 3,"Aggregates vs NULL: Dhoka hai! 🤯
+
+✅ NULL means missing data, not 0
+✅ COUNT(col) and AVG ignore NULLs
+✅ AVG divides only by non-NULL rows
+✅ Use COALESCE to treat NULL as 0
+
+SQL Series · Part 102
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #null #interviewtips #coding #backend #mysql #postgresql #dataanalytics #softwareengineering #the30secdev #hinglish #sqlqueries #webdev #programmer #techindia #codelife #dbms #datascience #developer #snackbreak #learnsql #codingbootcamp #genztech #fullstack #querybuilding #aggregation #coalesce #rahul #amit",

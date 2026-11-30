@@ -1,0 +1,127 @@
+{
+ "id": "SQL102",
+ "part": 102,
+ "module": "Aggregate Functions",
+ "topic": "NULL in Part 3",
+ "next": "Customer 1st Order",
+ "hook": "Aggregates vs [[NULL]]: Dhoka hai!",
+ "cover_sticker": "👻",
+ "revisit_of": "SQL018",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "NULL ka [[Asli Sach]]",
+   "sticker": "🧐",
+   "points": [
+    "NULL matlab **gayab** data",
+    "Aggregates ise **ignore** karte",
+    "0 aur NULL mein farq hai"
+   ],
+   "note": "NULL calculation mein count nahi hota 🛑",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Orders]] Table",
+   "sticker": "📦",
+   "columns": [
+    "ID",
+    "ITEM",
+    "AMT"
+   ],
+   "rows": [
+    [
+     "1",
+     "Chai",
+     "10"
+    ],
+    [
+     "2",
+     "Bun",
+     "null"
+    ],
+    [
+     "3",
+     "Puff",
+     "20"
+    ]
+   ],
+   "note": "Bun ka amount **missing** hai",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Teeno ka [[Asar]]",
+   "sticker": "💻",
+   "file": "agg_null.sql",
+   "code": "SELECT \n  COUNT(*) AS total,\n  COUNT(amt) AS non_null,\n  AVG(amt) AS avg_val\nFROM orders;",
+   "note": "Dekho COUNT(*) aur COUNT(col) ka farq"
+  },
+  {
+   "type": "table",
+   "title": "[[Result]] Table",
+   "sticker": "📊",
+   "columns": [
+    "TOTAL",
+    "NON_NULL",
+    "AVG_VAL"
+   ],
+   "rows": [
+    [
+     "3",
+     "2",
+     "15"
+    ]
+   ],
+   "note": "AVG = 30 / 2. Bun (NULL) ignore hua! 🤯",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "compare",
+   "title": "COUNT(*) vs [[COUNT(col)]]",
+   "left": {
+    "label": "COUNT(*) 🔢",
+    "points": [
+     "Sab rows ginta hai",
+     "NULL bhi include",
+     "Row count ke liye"
+    ]
+   },
+   "right": {
+    "label": "COUNT(col) 🎯",
+    "points": [
+     "Sirf values ginta",
+     "NULL skip karta",
+     "Data checking ke liye"
+    ]
+   },
+   "note": "Interview mein ye pakka puchte hain! 💡",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "NULL ko [[Handle]] karo",
+   "sticker": "🛠️",
+   "file": "fix.sql",
+   "code": "SELECT \n  AVG(COALESCE(amt, 0)) \nFROM orders;",
+   "note": "COALESCE se NULL ko 0 bana do 💡",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "mistake",
+   "wrong": "AVG(amt) hamesha total rows (3) se divide karega",
+   "right": "AVG sirf non-NULL rows (2) se divide karega",
+   "why": "NULL values ko functions ginte hi nahi hain 👻"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "NULL = **Missing**, 0 nahi",
+    "Aggregates NULL ko **ignore** karte",
+    "AVG divide by **non-NULL count**",
+    "**COALESCE** use karke 0 maano"
+   ]
+  }
+ ],
+ "caption": "Aggregates vs NULL: Dhoka hai! 👻\n\nIs post mein:\n✅ NULL vs Aggregates behavior\n✅ COUNT(*) vs COUNT(col) farq\n✅ AVG calculation ka logic\n✅ COALESCE se NULL fix karna\n\nSQL Series · Part 102\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlnull #sqlaggregates #learnsql #sqlinhindi #dataanalyst #datascience #coding #programming #mysql #postgresql #sqlserver #database #dbms #interviewprep #sqlinterview #dataanalytics #techhindi #the30secdev #backend #developer #codinglife #sqltricks #sqlcourse #sqllearning #dataengineer #bigdata #python #analyst #sqltips"
+}
