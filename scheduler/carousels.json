@@ -1513,5 +1513,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL102": {
+  "caption": "Badi list? Pagination se handle karo bhai 📄\n\nIs post mein:\n✅ Pagination kya hota hai\n✅ LIMIT vs OFFSET ka fark\n✅ Page calculation formula\n✅ ORDER BY kyun zaroori hai\n\nSQL Series · Part 102\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlpagination #sqllimit #sqloffset #learnsql #sqlinhindi #dataanalytics #database #coding #mysql #postgresql #sqlqueries #backend #developer #datascientist #interviewtips #sqlforbeginners #webdevelopment #programminghindi #techindia #the30secdev #sqlmastery #dataengineering #bigdata #dbms #sqlserver #softwareengineering #fullstack #dataskills #queries",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

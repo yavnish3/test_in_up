@@ -753,3 +753,53 @@ SQL Series · Part 87
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #hacking #cybersecurity #backend #programming #coding #sqlqueries #sqlinjection #websecurity #developer #techindia #hindi #hinglish #softwareengineer #datasecurity #infosecurity #codinglife #fullstack #mysql #postgresql #interviewtips #learntocode #backenddeveloper #dbms #dataprivacy #securitytips #devcommunity #the30secdev #cs",
+SQL099,Aggregate Functions,NULL in Aggregates,,Part 99 | NULL in Aggregates,"NULL hai? Aggregates ka khel bigadega 📦
+
+✅ COUNT(*) sab rows ginta hai
+✅ Functions NULL ko ignore karte hain
+✅ AVG mein denominator kam ho jata hai
+✅ Fix: COALESCE(col, 0) use karo
+
+SQL Series · Part 99
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #sqlqueries #dataanalytics #backend #coding #programming #interviewtips #mysql #postgresql #null #aggregates #techindia #hinglish #softwareengineer #datavisualization #developer #codinglife #learnsql #sqlserver #dataengineering #techcreator #genztech #itjobs #interviewprep #dbms #30secdev #cs #internship #placement",
+SQL100,Sorting & Limit,ORDER BY 2 Columns,,Part 100 | ORDER BY 2 Columns,"Multiple columns sorting seekho ⚡
+
+✅ Col 1 tie hone pe Col 2 chalta hai
+✅ Columns ko comma se alag karein
+✅ Mix ASC/DESC allowed hai
+✅ Result hamesha consistent rehta hai
+
+SQL Series · Part 100
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datascience #analytics #backend #coding #interviewtips #sqlqueries #programming #techindia #hinglish #sqlforbeginners #datavisualization #mysql #postgresql #dbms #webdevelopment #sorting #rahul #priya #30secdev #techtips #softwareengineer #dataengineer #developerlife #codingbootcamp #queries #bigdata #sqlserver #sortinglogic",
+SQL102,Sorting & Limit,OFFSET Pagination,,Part 102 | OFFSET Pagination,"Badi list? Pagination se handle karo bhai 📄
+
+✅ Pagination = Data divided into pages
+✅ LIMIT = How many rows per page
+✅ OFFSET = How many rows to skip
+✅ ORDER BY = Stable results for users
+
+SQL Series · Part 102
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #pagination #webdev #coding #programming #interviewtips #swiggy #amazon #developer #hinglish #softwareengineering #mysql #postgresql #dataanalyst #techindia #codinglife #dbms #optimization #performance #codingtips #engineering #queries #datavisualization #internship #placement #limit #offset #the30secdev",
+SQL101,Interview Prep,Dept Count with 0,,Part 101 | Dept Count with 0,"Depts with 0 employees? Phansoge! 🪤
+
+SQL interview me ye count logic aksar galat hota hai. 
+
+✅ LEFT JOIN saare records rakhta hai
+✅ COUNT(column) NULL ko ignore karta hai
+✅ COUNT(*) star row ginta hai (Sales 1 dikhayega!)
+✅ Parent table se GROUP BY karo
+
+SQL Series · Part 101
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #sqlqueries #datascience #dataanalytics #backend #coding #interviewtips #sqlinterview #dbms #mysql #postgresql #sqlserver #techindia #hinglish #30secdev #programming #codinglife #softwareengineer #dataengineer #datavisualization #sqlcourse #learnsql #codingtips #techlife #development #joins #sqljoins #aggregation #grouping",

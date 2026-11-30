@@ -417,6 +417,16 @@ Reel.build(R2 => {
     }
     for (let k = 1; k < els.length; k++) els[k].t = Math.max(els[k].t, els[k - 1].t + 0.06);
     els.forEach(e => e.t = Math.min(Math.max(e.t, first - 0.1), end - 0.45));
+    {  // readable: the first item shows within ~1 s, the last one >= ~2 s before the beat ends (order kept)
+      const ts = els.filter(e => e.kind !== 'box').map(e => e.t);
+      if (ts.length) {
+        const lo = Math.min(...ts), hi = Math.max(...ts);
+        const nlo = Math.min(lo, first + 0.8), cap = Math.max(nlo + 0.3, end - Math.min(2.0, (end - start) * 0.35));
+        const nhi = Math.min(hi, cap);
+        if (nlo !== lo || nhi !== hi)
+          els.forEach(e => { if (e.kind !== 'box') e.t = hi > lo ? nlo + (e.t - lo) * (nhi - nlo) / (hi - lo) : nlo; });
+      }
+    }
 
     if (bi === 0) R2.hdrIn(b.id, lead(0) - 0.35); else R2.hdrIn(b.id);
     if (bi === 0) {  // punchy first second: flash, shake, emoji burst

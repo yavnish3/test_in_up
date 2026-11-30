@@ -435,6 +435,60 @@ def fix_demo(b):
             st["at"] = b["cap"].split()[found] if caps else ""
         pos = found
     v["steps"] = steps
+    fix_sorts(v)
+
+
+def fix_sorts(v):
+    """Sort steps with an ORDER BY in their SQL: compute the order from the rows ourselves (the scene reads
+    'order' as positions in the CURRENT table; the AI often writes original row numbers)."""
+    cols = [str(c).lower() for c in v.get("columns", [])]
+    cur = [list(map(str, r)) for r in (v.get("rows") or [])]
+    def key(val):
+        try:
+            return (0, float(str(val).replace(",", "")), "")
+        except ValueError:
+            return (1, 0.0, str(val).lower())
+    for st in v.get("steps") or []:
+        if str(st.get("table", 1)) == "2":
+            continue
+        op = st.get("op")
+        try:
+            if op == "insert":
+                cur.append(list(map(str, st.get("row") or [])))
+            elif op == "delete":
+                cur.pop(max(0, min(len(cur) - 1, int(st.get("row_index") or 0))))
+            elif op == "filter":
+                cur = [cur[i] for i in st.get("keep") or [] if 0 <= i < len(cur)]
+            elif op == "update":
+                cur[int(st.get("row_index") or 0)][int(st.get("col") or 0)] = str(st.get("value", ""))
+            elif op == "add_col":
+                cols.append(str(st.get("name", "new")).lower())
+                vals = st.get("values") or []
+                for i, r in enumerate(cur):
+                    r.append(str(vals[i]) if i < len(vals) else "")
+            elif op == "sort":
+                m = re.search(r"order\s+by\s+(.+?)(?:\blimit\b|;|$)", str(st.get("sql", "")), re.I)
+                if not m:
+                    continue
+                spec = []
+                for part in m.group(1).split(","):
+                    w = part.strip().split()
+                    if not w:
+                        continue
+                    name = w[0].split(".")[-1].strip('"`').lower()
+                    if name not in cols:
+                        spec = None
+                        break
+                    spec.append((cols.index(name), len(w) > 1 and w[1].lower() == "desc"))
+                if not spec or any(str(r[i]).upper() == "NULL" for r in cur for i, _ in spec if i < len(r)):
+                    continue  # unknown column or NULLs (DB-specific order): keep the AI's order
+                order = list(range(len(cur)))
+                for i, desc in reversed(spec):  # stable multi-key sort
+                    order.sort(key=lambda k: key(cur[k][i] if i < len(cur[k]) else ""), reverse=desc)
+                st["order"] = order
+                cur = [cur[k] for k in order]
+        except (ValueError, IndexError, TypeError):
+            continue
 
 
 # story format -> words its hook must contain (all regexes must match) + an example hook
@@ -1127,6 +1181,9 @@ def rerender(wd):
     reel = re.search(r"const R = (\{.*\});</script>", old, re.S).group(1)
     r = json.loads(reel)
     r["post"]["hook"] = screen_hook({"beats": r["beats"]}, r["post"])  # hook text = the spoken hook
+    for b in r["beats"]:
+        if (b.get("visual") or {}).get("type") == "demo":
+            fix_sorts(b["visual"])  # older scripts may carry a wrong sort order
     try:
         r.setdefault("format", json.load(open(os.path.join(wd, "reel.json"), encoding="utf-8"))["script"].get("format"))
     except (OSError, ValueError, KeyError):
