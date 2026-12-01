@@ -1573,5 +1573,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL106": {
+  "caption": "Sales kitni badhi? YoY Growth query seekho 📈\n\nIs post mein:\n✅ YoY Growth ka simple funda\n✅ LAG() function ka magic\n✅ CTE ke saath clean query\n✅ Integer division trap se kaise bachein\n\nSQL Series · Part 106\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlyoy #yoygrowth #sqlinterview #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlqueries #windowfunctions #sqlquery #dbms #mysql #postgresql #sqlserver #businessintelligence #bi #data #analytics #codinglife #programmer #techhindi #interviewprep #sqltricks #sqlcourse #database #datavisualization #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

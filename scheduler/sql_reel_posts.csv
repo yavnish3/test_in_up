@@ -843,3 +843,17 @@ SQL Series · Part 105
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #backend #coding #programming #mysql #postgresql #webdev #datascience #softwareengineer #tech #interviewtips #sqlqueries #fullstack #genztech #hinglish #the30secdev #buildinpublic #dbms #autoincrement #codinglife #developer #computerscience #dataskills #careerintech #sqlforbeginners #codingbootcamp #techreels #codingreels #sqltricks",
+SQL106,Interview Prep,YoY Growth %,,Part 106 | YoY Growth %,"Sales kitni badhi? YoY Growth query 📈
+
+Business analysis ka sabse important part hai pichle saal se comparison! LAG() function use karke ye query ekdum smoothly likhi ja sakti hai.
+
+✅ LAG() function pichle saal ka data lata hai
+✅ CTE use karne se complex calculation readable banti hai
+✅ Integer division se bachne ke liye 100.0 use karo
+✅ Formula: (Current - Prev) * 100.0 / Prev
+
+SQL Series · Part 106
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #datascience #dataanalytics #coding #interviewtips #dbms #sqlqueries #yoygrowth #backend #engineering #techindia #hinglish #softwaredeveloper #mysql #postgresql",
