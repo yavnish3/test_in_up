@@ -12,8 +12,10 @@
   "SQL097",
   "SQL098"
  ],
- "last_run": "2026-12-01 03:18 IST",
- "notified": [],
+ "last_run": "2026-12-01 05:40 IST",
+ "notified": [
+  "could not read You#ube loop runs ('workflow_runs')"
+ ],
  "qa_seen": [
   "SQL082:none",
   "SQL083:05e8c81210fe",
@@ -41,6 +43,7 @@
   "SQL102:9613c7ea0e0d",
   "SQL102:cf83baf12117",
   "SQL103:52f9ad6b9ea5",
-  "SQL104:5fd449f62745"
+  "SQL104:5fd449f62745",
+  "SQL105:1219b93d6306"
  ]
 }
