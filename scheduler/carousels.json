@@ -1618,5 +1618,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL109": {
+  "caption": "Ek column se baat nahi bani? Composite Key try karo! 🤝\n\nIs post mein:\n✅ Composite Key kya hai (combo power)\n✅ Real-life stadium seat analogy\n✅ CREATE TABLE with Composite Key\n✅ Duplicate entries kaise block hoti hain\n✅ Simple PK vs Composite PK\n\nSQL Series · Part 109\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #compositekey #database #learnsql #sqlinhindi #dataanalyst #dbms #backend #coding #programming #sqlinterview #datadesign #webdev #datascience #softwareengineer #sqltips #techhindi #mysql #postgresql #sqlserver #databasebase #codinglife #fullstack #dataengineering #interviewprep #sqlqueries #primarykey #relationaldatabase #the30secdev #learncoding",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

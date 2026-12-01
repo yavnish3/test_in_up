@@ -107,3 +107,4 @@ SQL105,Create & Insert,AUTO_INCREMENT,"AUTO_INCREMENT = auto +1 counting, INSERT
 SQL106,Interview Prep,YoY Growth %,"YoY = Current vs Previous year comparison, LAG() function is the hero here 🦸, CTE use karke query readable banti hai, Decimal issues ke liye 100.0 multiply karo",
 SQL107,Database Design,CHECK Constraint,"CHECK = Data validation rule, Insert/Update par auto-run, Multiple columns par laga sakte, Data integrity ka best weapon",
 SQL108,Interview Prep,Find Missing IDs,"Recursive CTE se sequence banao, Table ke saath LEFT JOIN karo, WHERE id IS NULL se gap milega, Sequence analysis ka best way ✅",
+SQL109,Database Design,Composite Key,"Combo of 2+ columns = PK, Unique rows without extra ID, Syntax: PRIMARY KEY (c1, c2), Duplicate combos blocked ✅",
