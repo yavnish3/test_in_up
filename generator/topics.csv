@@ -103,3 +103,4 @@ SQL101,Interview Prep,Dept Count with 0,"LEFT JOIN se saare groups aate hain, CO
 SQL102,Sorting & Limit,OFFSET Pagination,"Pagination = Data in pages, LIMIT = Rows per page (size), OFFSET = Rows to skip, Hamesha ORDER BY ke saath use karein",
 SQL103,Interview Prep,Customer 1st Order,"Window function is best for First/Last, PARTITION BY se groups banaye, ORDER BY se sequence set kiya, WHERE rn = 1 se result filter kiya",
 SQL104,Create & Insert,INSERT INTO SELECT,"INSERT INTO SELECT = bulk copy, Select ka result target table mein, WHERE filter use kar sakte ho 🎯, Column order aur type match karein",
+SQL105,Create & Insert,AUTO_INCREMENT,"AUTO_INCREMENT = auto +1 counting, INSERT mein ID column skip karo, Table mein sirf ek allowed hai, Postgres: SERIAL, SQL Server: IDENTITY",

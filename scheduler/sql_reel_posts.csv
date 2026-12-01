@@ -829,3 +829,17 @@ SQL Series · Part 104
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #backend #coding #programming #sqltips #migration #datamigration #bulkinsert #mysql #postgresql #sqlqueries #dbms #webdev #fullstack #softwareengineering #codinglife #tech #learnsql #sqltricks #genz #rahul #simran #the30secdev #interviewtips #sqlquestions",
+SQL105,Create & Insert,AUTO_INCREMENT,,Part 105 | AUTO_INCREMENT,"SELECT star se shuru, ek clause at a time! 🤖
+
+SQL mein AUTO_INCREMENT use karke boring manual numbering se bachao khud ko. SQL har entry pe automatically +1 karke unique ID de deta hai. 
+
+✅ AUTO_INCREMENT = automatic numbering
+✅ INSERT mein ID column skip karo
+✅ Deleted rows ke baad gaps normal hain
+✅ Postgres mein SERIAL, SQL Server mein IDENTITY
+
+SQL Series · Part 105
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #coding #programming #mysql #postgresql #webdev #datascience #softwareengineer #tech #interviewtips #sqlqueries #fullstack #genztech #hinglish #the30secdev #buildinpublic #dbms #autoincrement #codinglife #developer #computerscience #dataskills #careerintech #sqlforbeginners #codingbootcamp #techreels #codingreels #sqltricks",
