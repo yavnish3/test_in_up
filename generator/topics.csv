@@ -105,3 +105,4 @@ SQL103,Interview Prep,Customer 1st Order,"Window function is best for First/Last
 SQL104,Create & Insert,INSERT INTO SELECT,"INSERT INTO SELECT = bulk copy, Select ka result target table mein, WHERE filter use kar sakte ho 🎯, Column order aur type match karein",
 SQL105,Create & Insert,AUTO_INCREMENT,"AUTO_INCREMENT = auto +1 counting, INSERT mein ID column skip karo, Table mein sirf ek allowed hai, Postgres: SERIAL, SQL Server: IDENTITY",
 SQL106,Interview Prep,YoY Growth %,"YoY = Current vs Previous year comparison, LAG() function is the hero here 🦸, CTE use karke query readable banti hai, Decimal issues ke liye 100.0 multiply karo",
+SQL107,Database Design,CHECK Constraint,"CHECK = Data validation rule, Insert/Update par auto-run, Multiple columns par laga sakte, Data integrity ka best weapon",

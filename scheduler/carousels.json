@@ -1588,5 +1588,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL107": {
+  "caption": "Galat data se bacho, CHECK lagao! 🛡️\n\nIs post mein:\n✅ CHECK constraint kya hai\n✅ Rules kaise set karein\n✅ Table banate waqt vs Existing table\n✅ WHERE vs CHECK ka difference\n✅ Real-life examples (Age/Price)\n\nSQL Series · Part 107\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sqlcheckconstraint #sqlconstraints #database #sqlqueries #backend #codinglife #learncoding #datacleaning #sqlinterview #sqltips #sqltutorial #mysql #postgresql #sqlserver #dataanalytics #programming #hindi #techtips #the30secdev #dbms #fullstack #softwareengineer #datagovernance #dataintegrity #codingbootcamp #techhindi #sqlcourse #sqlforbeginners #dataskills #developer",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
