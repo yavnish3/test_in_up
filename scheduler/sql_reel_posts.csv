@@ -917,3 +917,17 @@ SQL Series · Part 111
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #median #datascience #analytics #interviewtips #sqlqueries #backend #coding #hinglish #softwareengineer #dataanalysis #mysql #postgresql #windowfunctions #learnsql #techtips #programming #dbms #interviewprep #desicreator #codinglife #techindia #developer #sqlserver #data #outliers #statistics #bigdata #engineering",
+SQL112,Database Design,ON DELETE CASCADE,,Part 112 | ON DELETE CASCADE,"Swiggy account delete karne par kya hota hai? CASCADE! 🌊
+
+Database mein data cleaning manual kyun karna jab ON DELETE CASCADE hai? Jab parent row delete hoti hai, toh child rows apne aap saaf ho jati hain. No orphans, no kachra! 🧹
+
+✅ CASCADE = Auto cleanup rule
+✅ Parent gone → Child gone
+✅ Data consistency guarantee
+✅ Avoid app-side loops
+
+SQL Series · Part 112
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #coding #interviewtips #ondeletecascade #sqlqueries #dbms #softwareengineering #datacleaning #dataintegrity #mysql #postgresql #hinglish #sqlforbeginners #developerlife #techindia #codewithfun #fullstack #backenddeveloper #sqlserver #databaseadministration #cleancode #RahulSQL #SwiggyData #GenZTech #The30SecDev #CodingShorts #SQLInterview",
