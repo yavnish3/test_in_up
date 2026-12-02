@@ -111,3 +111,4 @@ SQL109,Database Design,Composite Key,"Combo of 2+ columns = PK, Unique rows with
 SQL110,Database Design,Primary vs Unique,"Primary Key = Unique + NOT NULL + Only 1, Unique Key = Unique + NULL allowed + Multiple, Dono duplicate data block karte hain, Interview ka favourite sawaal 🏆",
 SQL111,Interview Prep,Median Salary,"Median = sorted data ki middle value, Outliers se farq nahi padta, CTE + ROW_NUMBER best approach hai, Interview mein Even/Odd ka logic samjhao",
 SQL112,Database Design,ON DELETE CASCADE,"CASCADE = Auto cleanup rule, Parent gone → Child gone, FK definition mein likha jata hai, Data orphans hone se bachata hai",
+SQL113,Interview Prep,Odd / Even Rows,"ROW_NUMBER() se numbering karo, CTE ya subquery mein daalo, rn % 2 = 1 se odd nikalo, rn % 2 = 0 se even nikalo",
