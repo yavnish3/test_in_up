@@ -905,3 +905,15 @@ SQL Series · Part 110
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #primarykey #uniquekey #sqltips #backend #coding #interviewprep #dbms #mysql #postgresql #sqlqueries #webdevelopment #techindia #hinglish #softwareengineer #datacleaning #sqlserver #dataanalytics #programming #coderlife #codingmemes #fullstack #internshiptips #techjobs #developer #queries #engineering #the30secdev #learnsql",
+SQL111,Interview Prep,Median Salary,,Part 111 | Median Salary,"Median Salary? AVG se kaam nahi chalega bro 💀
+
+Interviewer ka favorite trap! 🏆
+✅ Median = Sorted data ki middle value
+✅ Outliers (crazy high salaries) se Median ko farq nahi padta
+✅ CTE + ROW_NUMBER() handle karta hai Even aur Odd rows dono
+
+SQL Series · Part 111
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #median #datascience #analytics #interviewtips #sqlqueries #backend #coding #hinglish #softwareengineer #dataanalysis #mysql #postgresql #windowfunctions #learnsql #techtips #programming #dbms #interviewprep #desicreator #codinglife #techindia #developer #sqlserver #data #outliers #statistics #bigdata #engineering",
