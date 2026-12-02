@@ -1633,5 +1633,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL110": {
+  "caption": "Dono duplicate rokتے hain, toh Primary aur Unique mein farq kya hai? ⚔️\n\nIs post mein:\n✅ Primary Key kya hai (Aadhaar jaisi)\n✅ Unique Key kya hai (Email jaisi)\n✅ NULL values ka chakkar\n✅ Table example aur interview point\n\nSQL Series · Part 110\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #primarykey #database #learnsql #sqlinhindi #dataanalyst #coding #datascience #sqlinterview #programming #techhindi #sqlconstraints #databaseadmin #sqlqueries #devcommunity #backend #sqlbasics #softwareengineer #databasete Design #techreels #codinglife #sqldeveloper #dataengineering #interviewprep #mysql #postgresql #sqlserver #query #codehelp #datastructures",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

@@ -881,3 +881,27 @@ SQL Series · Part 108
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #missingids #recursivecte #leftjoin #codinginterview #backend #datascience #softwareengineering #sqlqueries #dbms #mysql #postgresql #engineering #techindia #hinglish #30secdev #interviewprep #dataanalytics #codinglife #programmer #gapanalysis #sqltricks #learntocode #webdev #backenddeveloper #fullstack #dataskills #sqlmastery #techhacks",
+SQL109,Database Design,Composite Key,,Part 109 | Composite Key,"Meri query galat rows de rahi thi, phir maine Composite Key seekha! 🆔
+
+✅ 2+ columns ka combo = PK
+✅ Unique rows without extra ID
+✅ Syntax: PRIMARY KEY (c1, c2)
+✅ Duplicate combos blocked
+
+SQL Series · Part 109
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #databases #compositekey #backend #programming #coding #learnsql #mysql #postgresql #sqlqueries #softwareengineering #datacleaning #dbms #techtips #codinglife #techindia #developer #dataintegrity #primarykey #webdevelopment #computerscience #100daysofcode #interviewtips #sqlserver #codingreels #techreels #engineers #codingbootcamp #developercommunity #the30secdev",
+SQL110,Database Design,Primary vs Unique,,Part 110 | Primary vs Unique,"Primary Key vs Unique Key: Farq kya hai? ⚖️
+
+Interview mein aksar log NULLs ke scene mein phans jaate hain. 
+
+✅ Primary Key: Table ka identity, NOT NULL aur sirf ek.
+✅ Unique Key: NULL allow karta hai aur multiple ho sakte hain.
+✅ Pro Tip: Unique key mein multiple NULLs aa sakte hain kyunki NULL != NULL.
+
+SQL Series · Part 110
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #primarykey #uniquekey #sqltips #backend #coding #interviewprep #dbms #mysql #postgresql #sqlqueries #webdevelopment #techindia #hinglish #softwareengineer #datacleaning #sqlserver #dataanalytics #programming #coderlife #codingmemes #fullstack #internshiptips #techjobs #developer #queries #engineering #the30secdev #learnsql",
