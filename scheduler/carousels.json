@@ -1753,5 +1753,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL118": {
+  "caption": "Ek bhi subject mein fail toh [[result]] fail! 📉\n\nInterview mein ye query aksar poochte hain 'Pass All Subjects' ka logic check karne ke liye.\n\nIs post mein:\n✅ Problem Statement\n✅ MIN() function logic\n✅ GROUP BY aur HAVING ka mel\n✅ Final result table\n\nSQL Series · Part 118\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #learnsql #sqlinhindi #dataanalytics #database #coding #programming #dataanalyst #datascience #mysql #postgresql #sqlserver #techhindi #interviewprep #sqlquestions #backend #developer #codinglife #dbms #sqlforbeginners #the30secdev #logic #analytics #jobs #softwaredevelopment #codingtips #engineer #computer-science",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
