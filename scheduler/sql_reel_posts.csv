@@ -942,3 +942,27 @@ SQL Series · Part 114
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #coding #learnsql #database #query #dataanalyst #tech #hindi #programming #developer #webdev #datascience #code #interview #software #backend #analytics #engineering #computerscience #techtips #learning #postgresql #mysql #mysqlqueries #datastructures #codequality #cleancode #webdevelopment #techreels #codinglife",
+SQL113,Interview Prep,Odd / Even Rows,,Part 113 | Odd / Even Rows,"Odd ya even rows? Interview ka favorite sawaal 🎯
+
+Ekdum simple logic se samjho:
+✅ ROW_NUMBER() se numbering karo
+✅ CTE ya subquery mein daalo
+✅ rn % 2 = 1 se odd nikalo
+✅ rn % 2 = 0 se even nikalo
+
+SQL Series · Part 113
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datascience #dataanalytics #interviewtips #sqlqueries #codinglife #techindia #hinglish #softwareengineering #mysql #postgresql #dbms #developer #programmer #learnsql #codingtips #evenodd #data #datavisualization #backend #backenddeveloper #fullstack #techhacks #interviewquestions #placementprep #collegecoding #codingbootcamp #queries #the30secdev",
+SQL115,Functions,STRING_AGG,,Part 115 | STRING_AGG,"SELECT * se shuru, ek clause at a time, dekho rows comma-string kaise banti hain! 🔗
+
+✅ STRING_AGG rows ko text banata hai
+✅ Separator pass karna zaroori hai
+✅ WITHIN GROUP (ORDER BY) se sort karo
+✅ MySQL mein GROUP_CONCAT use hota hai
+
+SQL Series · Part 115
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #programming #coding #learnsql #database #techreels #hindi #developer #query #postgresql #mysql #datastructures #softwareengineering #code #interview #webdev #backend #tech #computerscience #data #analytics #engineering #learncoding #codinglife #devlife #SQLqueries #dbms #techtips #codingbootcamp #developerlife",
