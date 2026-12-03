@@ -1723,5 +1723,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL116": {
+  "caption": "Gender badalna hai? [[Swap]] query seekho! 🔄\n\nIs post mein:\n✅ Swap Gender problem kya hai\n✅ CASE statement ka kamaal\n✅ Ek query mein update logic\n✅ Do updates wali galti se bacho\n\nSQL Series · Part 116\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #swapgender #learnsql #sqlinhindi #dataanalyst #database #coding #interviewprep #sqlskills #mysql #postgresql #sqlserver #datascience #dataanalytics #programming #techhindi #codewithfun #sqltips #backend #dbms #developer #sqlforbeginners #logic #codinglife #sqlcommands #datacleaning #sqllearning #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

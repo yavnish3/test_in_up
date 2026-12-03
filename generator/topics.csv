@@ -114,3 +114,4 @@ SQL112,Database Design,ON DELETE CASCADE,"CASCADE = Auto cleanup rule, Parent go
 SQL113,Interview Prep,Odd / Even Rows,"ROW_NUMBER() se numbering karo, CTE ya subquery mein daalo, rn % 2 = 1 se odd nikalo, rn % 2 = 0 se even nikalo",
 SQL114,Functions,"ROUND, CEIL, FLOOR","ROUND: Closest number (0.5 pe upar), CEIL: Hamesha upar wala integer, FLOOR: Hamesha neeche wala integer, Use: Price, Ratings, aur Stats clean karne ke liye",
 SQL115,Functions,STRING_AGG,"STRING_AGG rows ko text banata hai, Separator pass karna zaroori hai, WITHIN GROUP (ORDER BY) se sort karo, MySQL mein GROUP_CONCAT use hota hai",
+SQL116,Interview Prep,Swap Gender,"Single UPDATE statement use karo, CASE logic se value flip karo, Bina temp table ke swap ho gaya, Interview ka classic logic sawal hai",
