@@ -12,8 +12,10 @@
   "SQL097",
   "SQL098"
  ],
- "last_run": "2026-12-03 19:25 IST",
- "notified": [],
+ "last_run": "2026-12-03 23:18 IST",
+ "notified": [
+  "last You#ube run failed (exit #)# If it says invalid_grant# run get_token#py again and update Y#_REFRESH_#OKEN#"
+ ],
  "qa_seen": [
   "SQL082:none",
   "SQL083:05e8c81210fe",
