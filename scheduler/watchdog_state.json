@@ -12,10 +12,9 @@
   "SQL097",
   "SQL098"
  ],
- "last_run": "2026-12-04 07:18 IST",
+ "last_run": "2026-12-04 11:00 IST",
  "notified": [
-  "last You#ube Short was # h ago (expected every # h)",
-  "last You#ube run failed (exit #)# If it says invalid_grant# run get_token#py again and update Y#_REFRESH_#OKEN#"
+  "failed runs in the last # h# Post carousel x# (latest #)"
  ],
  "qa_seen": [
   "SQL082:none",
@@ -59,6 +58,7 @@
   "SQL116:59d02744127a",
   "SQL117:414c6b18b26e",
   "SQL118:a8462d4b13c5",
-  "SQL119:652425cf94fa"
+  "SQL119:652425cf94fa",
+  "SQL120:132f18f2bfc7"
  ]
 }
