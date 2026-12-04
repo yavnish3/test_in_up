@@ -121,3 +121,4 @@ SQL119,Joins,3 Tables JOIN,"3 tables = chain connection ⛓️, Har table ke liy
 SQL120,Joins,Anti Join,"Anti Join = Unmatched rows, NOT EXISTS is the best way, LEFT JOIN + IS NULL is an alternative, NULL values se NOT IN fail ho sakta hai",
 SQL121,Interview Prep,Active Users,"Active user = multi-month activity, MONTH() function mahina batata hai, COUNT(DISTINCT) duplicates hataega, HAVING se aggregated data filter",
 SQL122,Joins & Set Ops,INTERSECT & EXCEPT,"INTERSECT = Sirf Common, EXCEPT = A - B, MySQL mein JOINs use, Duplicates auto remove",
+SQL123,Interview Prep,Customer Purchase,"A but not B = Anti-Join pattern, LEFT JOIN + IS NULL is the key, Subquery ya EXCEPT bhi option hai, Logical subtraction seekho ➖",

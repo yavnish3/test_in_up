@@ -1050,3 +1050,17 @@ SQL Series · Part 122
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #coding #programming #learndata #tech #codinglife #sqlqueries #datascience #mysql #postgresql #devcommunity #codingtips #programminghumor #datastructures #backend #techcareer #computerscience #softwareengineering #learntocode #itjobs #dataanalytics #databaseadministration #codingjourney #codelearning #devlife #sqltricks #queryoptimization #setoperations #interviewprep",
+SQL123,Interview Prep,Customer Purchase,,Part 123 | Customer Purchase,"Item A liya par B nahi? Ye logic seekho 👀
+
+Interviewers ka favourite topic: Anti-Joins! Jab humein wahi rows chahiye jo ek set mein hain par doosre mein nahi, tab ye query kaam aati hai.
+
+✅ Anti-Join pattern: A but not B
+✅ LEFT JOIN + IS NULL is the secret sauce
+✅ EXCEPT can do the same but JOIN is faster
+✅ Logical subtraction approach
+
+SQL Series · Part 123
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #sqlqueries #datascience #dataengineering #interviewtips #coding #programming #mysql #postgresql #techindia #hinglish #softwaredeveloper #backend #antijoin #joins #sqlserver #codinginterview #datavisualization #techhacks #learnsql #devcommunity #engineering #rahul #amit #priya #iphone #airpods #sqltricks #the30secdev",

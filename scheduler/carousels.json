@@ -1828,5 +1828,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL123": {
+  "caption": "Item A liya par AirPods nahi? Ye query likho 🎯\n\nIs post mein:\n✅ Interview query: Product A but not B\n✅ LEFT JOIN logic ka kamaal\n✅ Clause-by-clause breakdown\n✅ Common mistakes to avoid\n\nSQL Series · Part 123\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlqueries #learnsql #sqlinhindi #dataanalyst #datascience #coding #programming #sqlforbeginners #database #mysql #postgresql #sqlserver #techhindi #interviewprep #codinglife #sqltricks #dataanalytics #backend #softwareengineer #itjobs #dbms #sqlquestions #query #datastructures #computerscience #techindia #the30secdev #sqllearning",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
