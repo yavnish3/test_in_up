@@ -1028,3 +1028,25 @@ SQL Series · Part 120
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #antijoin #backend #coding #programming #sqltips #dataengineering #interviewprep #mysql #postgresql #hinglish #softwareengineer #techindia #codewithme #datavisualization #backenddeveloper #queries #sqlqueries #dbms #webdev #fullstack #genztech #priya #amit #rahul #codinglife #techreels #interviewquestions #learnsql",
+SQL121,Interview Prep,Active Users,,Part 121 | Active Users,"Kaun hai loyal user? SQL se pata karo 👥
+
+✅ Active user = multi-month activity
+✅ MONTH() function mahina batata hai
+✅ COUNT(DISTINCT) duplicates hataega
+✅ HAVING se aggregated data filter
+
+SQL Series · Part 121
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #datascience #interview #coding #query #analytics #tech #learning #database #mysql #postgresql #sqlqueries #softwareengineer #dev #programming #datastructures #code #techtips #career #developer #backend #webdev #computerscience #engineering #data #bigdata #techreels #hinenglish #codeoptimization #interviewprep",
+SQL122,Joins & Set Ops,INTERSECT & EXCEPT,,Part 122 | INTERSECT & EXCEPT,"Meri query pehle poori table scan karti thi, ab set operations se seconds mein! ⚙️
+
+✅ INTERSECT = Sirf Common
+✅ EXCEPT = A - B
+✅ MySQL mein JOINs use
+✅ Duplicates auto remove
+
+SQL Series · Part 122
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #coding #programming #learndata #tech #codinglife #sqlqueries #datascience #mysql #postgresql #devcommunity #codingtips #programminghumor #datastructures #backend #techcareer #computerscience #softwareengineering #learntocode #itjobs #dataanalytics #databaseadministration #codingjourney #codelearning #devlife #sqltricks #queryoptimization #setoperations #interviewprep",
