@@ -1215,7 +1215,7 @@
   ]
  },
  "SQL082": {
-  "caption": "Query slow? EXPLAIN se banao turbo 🔎\n\nIs post mein:\n✅ EXPLAIN ANALYZE ka purpose\n✅ Simple query ka plan dekho\n✅ Result table ko samjho\n✅ Index se optimization ka demo\n\nSQL Series · Part 82/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #explainanalyze #sqlperformance #queryplan #sqloptimization #sqltips #learnsql #sqlinhindi #datascience #dataanalyst #coding #programming #mysql #postgresql #database #sqlinterview #techhindi #databases #sqlquery #sqltutorial #sqlforbeginners #sqlpractice #sqlengine #sqlserver #sqlexpert #sqldeveloper #sqlcommunity #sqllearning #sqlcode #sqlworld #sqllife #sqlfun #sqlguru",
+  "caption": "Query slow? EXPLAIN se banao turbo 🔎\n\nIs post mein:\n✅ EXPLAIN ANALYZE ka purpose\n✅ Simple query ka plan dekho\n✅ Result table ko samjho\n✅ Index se optimization ka demo\n\nSQL Series · Part 82\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #explainanalyze #sqlperformance #queryplan #sqloptimization #sqltips #learnsql #sqlinhindi #datascience #dataanalyst #coding #programming #mysql #postgresql #database #sqlinterview #techhindi #databases #sqlquery #sqltutorial #sqlforbeginners #sqlpractice #sqlengine #sqlserver #sqlexpert #sqldeveloper #sqlcommunity #sqllearning #sqlcode #sqlworld #sqllife #sqlfun #sqlguru",
   "slides": [
    "01.jpg",
    "02.jpg",
@@ -1230,7 +1230,7 @@
   ]
  },
  "SQL083": {
-  "caption": "Badi table queries slow kar rahi hai? Partitioning use karo bhai 📂\n\nIs post mein:\n✅ Partitioning kya hai (chote tukde)\n✅ RANGE aur LIST partition\n✅ Partition Pruning ka magic\n✅ Purana data drop karna super fast\n\nSQL Series · Part 83/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #database #partitioning #learnsql #sqlinhindi #dataanalytics #coding #datascience #databaseadmin #sqlperformance",
+  "caption": "Badi table queries slow kar rahi hai? Partitioning use karo bhai 📂\n\nIs post mein:\n✅ Partitioning kya hai (chote tukde)\n✅ RANGE aur LIST partition\n✅ Partition Pruning ka magic\n✅ Purana data drop karna super fast\n\nSQL Series · Part 83\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #database #partitioning #learnsql #sqlinhindi #dataanalytics #coding #datascience #databaseadmin #sqlperformance",
   "slides": [
    "01.jpg",
    "02.jpg",
@@ -1245,7 +1245,7 @@
   ]
  },
  "SQL084": {
-  "caption": "Ek database pe bojh badh gaya? Data baanto sharding se 🔀\n\nIs post mein:\n✅ Sharding kya hai aur kyun chahiye\n✅ Partitioning aur Sharding ka farq\n✅ Shard Key chunne ka tarika\n✅ Range aur Hash Sharding ke funde\n\nSQL Series · Part 84/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sharding #databasedesign #systemdesign #learnsql #sqlinhindi #dataengineering #backend #database #scalability #softwareengineering #techhindi #coding #dataanalyst #datascience #sqlqueries #mysql #postgresql #distributed #devops #tech #programming #computerscience #cleancode #webdev #interviewprep #sqltricks #analytics #bigdata",
+  "caption": "Ek database pe bojh badh gaya? Data baanto sharding se 🔀\n\nIs post mein:\n✅ Sharding kya hai aur kyun chahiye\n✅ Partitioning aur Sharding ka farq\n✅ Shard Key chunne ka tarika\n✅ Range aur Hash Sharding ke funde\n\nSQL Series · Part 84\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sharding #databasedesign #systemdesign #learnsql #sqlinhindi #dataengineering #backend #database #scalability #softwareengineering #techhindi #coding #dataanalyst #datascience #sqlqueries #mysql #postgresql #distributed #devops #tech #programming #computerscience #cleancode #webdev #interviewprep #sqltricks #analytics #bigdata",
   "slides": [
    "01.jpg",
    "02.jpg",
@@ -1320,7 +1320,7 @@
   ]
  },
  "SQL089": {
-  "caption": "Database mein auto-pilot chahiye? Triggers use karo bhai ⚡\n\nIs post mein:\n✅ Database trigger kya hai\n✅ BEFORE vs AFTER triggers\n✅ OLD aur NEW keyword ka magic\n✅ Real-world audit log example\n\nSQL Series · Part 89/90\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #database #learnsql #sqlinhindi #dataanalyst #programming #coding #sqlqueries #backenddev #sqldeveloper #techhindi #sqltips #data #sqlserver #mysql #postgresql #sqltriggers #dbms #softwareengineering #codehindimien #devlife #computerscience #backend #datastructures #queryoptimization #sqlcode #databaseadmin #techreels #codingbootcamp #learning",
+  "caption": "Database mein auto-pilot chahiye? Triggers use karo bhai ⚡\n\nIs post mein:\n✅ Database trigger kya hai\n✅ BEFORE vs AFTER triggers\n✅ OLD aur NEW keyword ka magic\n✅ Real-world audit log example\n\nSQL Series · Part 89\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #database #learnsql #sqlinhindi #dataanalyst #programming #coding #sqlqueries #backenddev #sqldeveloper #techhindi #sqltips #data #sqlserver #mysql #postgresql #sqltriggers #dbms #softwareengineering #codehindimien #devlife #computerscience #backend #datastructures #queryoptimization #sqlcode #databaseadmin #techreels #codingbootcamp #learning",
   "slides": [
    "01.jpg",
    "02.jpg",
@@ -1350,7 +1350,7 @@
   ]
  },
  "SQL091": {
-  "caption": "Har department ka Hero kaun? SQL se nikalo bhai 🏆\n\nInterview ki sabse famous query - Dept Top Earner!\nIs post mein:\n✅ Sawaal kya hai aur sample table\n✅ DENSE_RANK() wali powerful query\n✅ Clause by clause breakdown\n✅ GROUP BY kyu fail hota hai (Mistake slide)\n\nSQL Series · Part 91/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #interviewquestions #learnsql #sqlinhindi #dataanalyst #datascience #sqlqueries #coding #techhindi #sqlinterview",
+  "caption": "Har department ka Hero kaun? SQL se nikalo bhai 🏆\n\nInterview ki sabse famous query - Dept Top Earner!\nIs post mein:\n✅ Sawaal kya hai aur sample table\n✅ DENSE_RANK() wali powerful query\n✅ Clause by clause breakdown\n✅ GROUP BY kyu fail hota hai (Mistake slide)\n\nSQL Series · Part 91\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #interviewquestions #learnsql #sqlinhindi #dataanalyst #datascience #sqlqueries #coding #techhindi #sqlinterview",
   "slides": [
    "01.jpg",
    "02.jpg",
@@ -1380,7 +1380,7 @@
   ]
  },
  "SQL093": {
-  "caption": "Weekly sales trend nikalna hai? Rolling 7-day avg query seekho 📈\n\nIs post mein:\n✅ Rolling average ka simple funda\n✅ Sample sales table\n✅ Complete interview SQL query\n✅ ROWS BETWEEN ka breakdown\n\nSQL Series · Part 93/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #rollingavg #sqlquery #sqlinterview #learnsql #sqlinhindi #dataanalyst #datascience #coding #analytics #database #SQLqueries #sqlDeveloper #techhindi #sqlskills #queryoptimization #windowfunction #businessintelligence #dataengineering #sqlshortcuts #codinglife #learncoding #techreels #indiandevs #programming #devcommunity #datainsights #sqlmaster #backend #sqlbasics",
+  "caption": "Weekly sales trend nikalna hai? Rolling 7-day avg query seekho 📈\n\nIs post mein:\n✅ Rolling average ka simple funda\n✅ Sample sales table\n✅ Complete interview SQL query\n✅ ROWS BETWEEN ka breakdown\n\nSQL Series · Part 93\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #rollingavg #sqlquery #sqlinterview #learnsql #sqlinhindi #dataanalyst #datascience #coding #analytics #database #SQLqueries #sqlDeveloper #techhindi #sqlskills #queryoptimization #windowfunction #businessintelligence #dataengineering #sqlshortcuts #codinglife #learncoding #techreels #indiandevs #programming #devcommunity #datainsights #sqlmaster #backend #sqlbasics",
   "slides": [
    "01.jpg",
    "02.jpg",
@@ -1395,7 +1395,7 @@
   ]
  },
  "SQL094": {
-  "caption": "Query mein do filters? Index Merge kaam aayega! ⚡\n\nIs post mein:\n✅ Index Merge ka concept\n✅ Do indexes ka milan\n✅ Index Merge vs Composite Index\n✅ EXPLAIN se check karna\n\nSQL Series · Part 94/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #indexmerge #databaseoptimization #learnsql #sqlinhindi #dataengineering #sqlinterview #performance #coding #techhindi #dbms #sqltricks #queryoptimization #sqlserver #postgresql #mysql #dataanalytics #datascience #softwareengineering #codinglife #database #techeducation #programming #backend #devtips #sqlquery #indexing #systemdesign #sqlbasics #developer",
+  "caption": "Query mein do filters? Index Merge kaam aayega! ⚡\n\nIs post mein:\n✅ Index Merge ka concept\n✅ Do indexes ka milan\n✅ Index Merge vs Composite Index\n✅ EXPLAIN se check karna\n\nSQL Series · Part 94\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #indexmerge #databaseoptimization #learnsql #sqlinhindi #dataengineering #sqlinterview #performance #coding #techhindi #dbms #sqltricks #queryoptimization #sqlserver #postgresql #mysql #dataanalytics #datascience #softwareengineering #codinglife #database #techeducation #programming #backend #devtips #sqlquery #indexing #systemdesign #sqlbasics #developer",
   "slides": [
    "01.jpg",
    "02.jpg",
@@ -1410,7 +1410,7 @@
   ]
  },
  "SQL095": {
-  "caption": "Query slow? Covering Index use karke speed 10x badhao! 🚀\n\nIs post mein:\n✅ Covering Index ka concept\n✅ Table lookup kaise bachayein\n✅ Normal index vs Covering index\n✅ SELECT * ka khatra\n\nSQL Series · Part 95/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #coveringindex #databaseperformance #sqltips #sqlinhindi #learnsql #sqlperformance #coding #dataanalyst #database #sqlinterview #queryoptimization #datascience #techhindi #sqloptimization #dbdesign #programming #querytuning #sqllearning #backend #devtips #dbindex #databasemanagement #computerscience #sqldesign #performance #efficientcode #codingtips #engineering #tech",
+  "caption": "Query slow? Covering Index use karke speed 10x badhao! 🚀\n\nIs post mein:\n✅ Covering Index ka concept\n✅ Table lookup kaise bachayein\n✅ Normal index vs Covering index\n✅ SELECT * ka khatra\n\nSQL Series · Part 95\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #coveringindex #databaseperformance #sqltips #sqlinhindi #learnsql #sqlperformance #coding #dataanalyst #database #sqlinterview #queryoptimization #datascience #techhindi #sqloptimization #dbdesign #programming #querytuning #sqllearning #backend #devtips #dbindex #databasemanagement #computerscience #sqldesign #performance #efficientcode #codingtips #engineering #tech",
   "slides": [
    "01.jpg",
    "02.jpg",
@@ -1440,7 +1440,7 @@
   ]
  },
  "SQL097": {
-  "caption": "COUNT(*) vs COUNT(col) ka confusion aaj hi khatam karo 🔢\n\nIs post mein:\n✅ Dono ke beech ka fark\n✅ NULL values ka role\n✅ Practical example table ke saath\n✅ Interview tips\n\nSQL Series · Part 97/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #learnsql #sqlinhindi #dataanalyst #coding #sqlquery #datascience #sqlinterview #database #techhindi #sqltricks #programming #data #analytics #backend #codinglife #sqlbasics #query #interviewprep #softwareengineering #developer #tech #learning #sqlhelp #databaseadmin #computercode #dataengineer #code #studygram #sqltips",
+  "caption": "COUNT(*) vs COUNT(col) ka confusion aaj hi khatam karo 🔢\n\nIs post mein:\n✅ Dono ke beech ka fark\n✅ NULL values ka role\n✅ Practical example table ke saath\n✅ Interview tips\n\nSQL Series · Part 97\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #learnsql #sqlinhindi #dataanalyst #coding #sqlquery #datascience #sqlinterview #database #techhindi #sqltricks #programming #data #analytics #backend #codinglife #sqlbasics #query #interviewprep #softwareengineering #developer #tech #learning #sqlhelp #databaseadmin #computercode #dataengineer #code #studygram #sqltips",
   "slides": [
    "01.jpg",
    "02.jpg",
@@ -1455,7 +1455,7 @@
   ]
  },
  "SQL098": {
-  "caption": "Team ka Star Performer dhundna hai? Window functions use karo! ⭐\n\nIs post mein:\n✅ Interview question: Above Dept Average\n✅ CTE + Window function approach\n✅ Group By vs Window Comparison\n✅ Common mistake: Aggregate in WHERE\n\nSQL Series · Part 98/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #interviewprep #dataanalyst #sqlinhindi #windowfunctions #learnsql #sqlqueries #coding #datascience #database #sqlinterview #techhindi #sqlbasics #queryoptimization #dataanalytics #sqltricks #career #interviewquestions #programming #softwareengineering #learndata #sqlserver #postgresql #mysql #bigdata #techcareers #devlife #codingtips #sqltips #analytics",
+  "caption": "Team ka Star Performer dhundna hai? Window functions use karo! ⭐\n\nIs post mein:\n✅ Interview question: Above Dept Average\n✅ CTE + Window function approach\n✅ Group By vs Window Comparison\n✅ Common mistake: Aggregate in WHERE\n\nSQL Series · Part 98\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #interviewprep #dataanalyst #sqlinhindi #windowfunctions #learnsql #sqlqueries #coding #datascience #database #sqlinterview #techhindi #sqlbasics #queryoptimization #dataanalytics #sqltricks #career #interviewquestions #programming #softwareengineering #learndata #sqlserver #postgresql #mysql #bigdata #techcareers #devlife #codingtips #sqltips #analytics",
   "slides": [
    "01.jpg",
    "02.jpg",
@@ -1470,7 +1470,7 @@
   ]
  },
  "SQL099": {
-  "caption": "NULL value hai toh AVG aur SUM ka jawab badal jayega! ⚠️\n\nIs post mein:\n✅ NULL ka aggregate functions par impact\n✅ COUNT(*) vs COUNT(col)\n✅ Kyun AVG(salary) 150 hai aur 100 nahi\n✅ COALESCE ka sahi istemaal\n\nSQL Series · Part 99/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #nullvalues #sqlaggregates #learnsql #sqlinhindi #dataanalyst #coding #datascience #sqlinterview #programming #dbms #sqltricks #sqltips #dataanalytics #database #query #tech #learning #codinglife #sqlbasics #null #avg #sum #count #interviewprep #sqllearning #codingtips #computerscience #softwareengineering #the30secdev",
+  "caption": "NULL value hai toh AVG aur SUM ka jawab badal jayega! ⚠️\n\nIs post mein:\n✅ NULL ka aggregate functions par impact\n✅ COUNT(*) vs COUNT(col)\n✅ Kyun AVG(salary) 150 hai aur 100 nahi\n✅ COALESCE ka sahi istemaal\n\nSQL Series · Part 99\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #nullvalues #sqlaggregates #learnsql #sqlinhindi #dataanalyst #coding #datascience #sqlinterview #programming #dbms #sqltricks #sqltips #dataanalytics #database #query #tech #learning #codinglife #sqlbasics #null #avg #sum #count #interviewprep #sqllearning #codingtips #computerscience #softwareengineering #the30secdev",
   "slides": [
    "01.jpg",
    "02.jpg",
@@ -1485,7 +1485,7 @@
   ]
  },
  "SQL100": {
-  "caption": "Multiple columns sorting seekho! 🔢\n\nEk column se sorting toh sab karte hain, par tie-breaking ke liye multiple columns zaroori hain.\n\nIs post mein:\n✅ Multiple ORDER BY kyun chahiye\n✅ Tie-breaking logic explained\n✅ Item ASC aur Qty DESC ka combo\n✅ Query breakdown step-by-step\n✅ Common sorting mistake\n\nSQL Series · Part 100/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlorderby #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming #mysql #postgresql #sqlqueries #database #dbms #backend #webdevelopment #techhindi #codingmemes #datavisualization #sqlinterview #interviewtips #softwareengineer #dataskills #bigdata #analytics #developer #codinglife #30secdev #sqlcourse",
+  "caption": "Multiple columns sorting seekho! 🔢\n\nEk column se sorting toh sab karte hain, par tie-breaking ke liye multiple columns zaroori hain.\n\nIs post mein:\n✅ Multiple ORDER BY kyun chahiye\n✅ Tie-breaking logic explained\n✅ Item ASC aur Qty DESC ka combo\n✅ Query breakdown step-by-step\n✅ Common sorting mistake\n\nSQL Series · Part 100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlorderby #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming #mysql #postgresql #sqlqueries #database #dbms #backend #webdevelopment #techhindi #codingmemes #datavisualization #sqlinterview #interviewtips #softwareengineer #dataskills #bigdata #analytics #developer #codinglife #30secdev #sqlcourse",
   "slides": [
    "01.jpg",
    "02.jpg",

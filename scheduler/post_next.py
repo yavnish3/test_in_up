@@ -25,7 +25,17 @@ TAG_POOL = """#sql #learnsql #sqlinhindi #sqltutorial #sqlforbeginners #sqlqueri
 #careerintech #businessintelligence #powerbi #excel #python""".split()
 
 
+def trim_hashtags(caption):
+    """Instagram rejects captions with more than 30 hashtags: drop the extra ones from the end."""
+    tags = re.findall(r"#\w+", caption)
+    for tag in reversed(tags[MAX_TAGS:]):
+        i = caption.rfind(tag)
+        caption = caption[:i].rstrip(" ") + caption[i + len(tag):]
+    return caption.rstrip()
+
+
 def fill_hashtags(caption):
+    caption = trim_hashtags(caption)
     have = re.findall(r"#\w+", caption)
     seen = {t.lower() for t in have}
     extra = []
