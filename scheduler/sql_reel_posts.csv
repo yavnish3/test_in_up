@@ -1016,3 +1016,15 @@ SQL Series · Part 119
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #backend #programming #coding #interviewprep #softwareengineer #datanalyst #sqlqueries #joins #3tablejoin #swiggy #techindia #hinglish #developer #webdev #mysql #postgresql #internship #placement #the30secdev #genztech #learncoding #codingtips #dbms #fullstack #dataengineering #queries #relationaldatabase #engineering",
+SQL120,Joins,Anti Join,,Part 120 | Anti Join,"Swiggy ke un customers ko kaise dhoondhein jinhone aaj order nahi kiya? Anti Join lagao! 🚫
+
+✅ Anti Join returns rows from the first table that have no match in the second.
+✅ NOT EXISTS is the most reliable, NULL-safe method for this.
+✅ LEFT JOIN + IS NULL is an alternative, but NOT EXISTS is usually cleaner.
+✅ Pro Tip: NOT IN fails completely if the subquery contains even one NULL!
+
+SQL Series · Part 120
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #antijoin #backend #coding #programming #sqltips #dataengineering #interviewprep #mysql #postgresql #hinglish #softwareengineer #techindia #codewithme #datavisualization #backenddeveloper #queries #sqlqueries #dbms #webdev #fullstack #genztech #priya #amit #rahul #codinglife #techreels #interviewquestions #learnsql",
