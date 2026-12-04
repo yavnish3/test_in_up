@@ -9,12 +9,10 @@ from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(HERE)
 
-# fixed clock times (UTC) chosen by the user on 2026-12-04: reels 07:00 12:00 17:00 22:00 IST,
-# carousels 2.5 h later (09:30 14:30 19:30 00:30 IST); a carousel never goes ahead of its reel
-TIMES = {
-    "reel": [(1, 30), (6, 30), (11, 30), (16, 30)],
-    "carousel": [(4, 0), (9, 0), (14, 0), (19, 0)],
-}
+# fixed clock times (UTC) chosen by the user on 2026-12-04: reel AND carousel together at
+# 07:00 12:00 17:00 22:00 IST; a carousel never goes ahead of its reel
+SLOTS = [(1, 30), (6, 30), (11, 30), (16, 30)]
+TIMES = {"reel": SLOTS, "carousel": SLOTS}
 EVERY = {}
 CSV = {"reel": "posted.csv", "carousel": "posted_posts.csv"}
 BUDGET = 5 * 3600 + 30 * 60
@@ -110,8 +108,13 @@ def main():
         print(f"Next: {kind} at {slot:%Y-%m-%d %H:%M} UTC, sleeping {wait / 60:.0f} min", flush=True)
         time.sleep(max(0, wait))
     if kind == "carousel":
-        git("pull", "--rebase", check=False)
-        pid, ready = carousel_ready()
+        for _ in range(7):  # the reel run posts at the same minute: give it up to 30 min
+            git("pull", "--rebase", check=False)
+            pid, ready = carousel_ready()
+            if not pid or ready:
+                break
+            print(f"Carousel {pid}: waiting for reel {pid}...", flush=True)
+            time.sleep(300)
         if pid and not ready:
             print(f"Carousel {pid} waits: reel {pid} is not posted yet; trying at the next slot.", flush=True)
             return
