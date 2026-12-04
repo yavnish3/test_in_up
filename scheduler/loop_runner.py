@@ -9,13 +9,13 @@ from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(HERE)
 
-TIMES = {}
-EVERY = {"reel": timedelta(hours=5)}
-# carousel SQLxxx follows its reel: it goes up AFTER_REEL after reel SQLxxx was posted,
-# and at least MIN_GAP after the previous carousel (so a carousel that is behind catches up step by step)
-AFTER_REEL = timedelta(hours=2, minutes=30)
-MIN_GAP = timedelta(hours=1)
-POLL = 600
+# fixed clock times (UTC) chosen by the user on 2026-12-04: reels 07:00 12:00 17:00 22:00 IST,
+# carousels 2.5 h later (09:30 14:30 19:30 00:30 IST); a carousel never goes ahead of its reel
+TIMES = {
+    "reel": [(1, 30), (6, 30), (11, 30), (16, 30)],
+    "carousel": [(4, 0), (9, 0), (14, 0), (19, 0)],
+}
+EVERY = {}
 CSV = {"reel": "posted.csv", "carousel": "posted_posts.csv"}
 BUDGET = 5 * 3600 + 30 * 60
 START = time.time()
@@ -40,50 +40,16 @@ def read_posted(kind):
     return out
 
 
-def carousel_due():
-    """When the next carousel may go up, or None while its reel is not posted yet."""
+def carousel_ready():
+    """The next carousel id and whether its reel is already posted."""
     import json
     with open(os.path.join(HERE, "carousels.json"), encoding="utf-8") as f:
         queue = json.load(f)
     done = read_posted("carousel")
     todo = sorted(pid for pid in queue if pid not in done)
     if not todo:
-        return None, None
-    reels = read_posted("reel")
-    pid = todo[0]
-    if pid not in reels:
-        return pid, None
-    due = reels[pid] + AFTER_REEL
-    if done:
-        due = max(due, max(done.values()) + MIN_GAP)
-    return pid, due
-
-
-def carousel_wait():
-    """Sleep until the next carousel is due (re-reading the reel CSV); False = hand over to the next run."""
-    while True:
-        git("pull", "--rebase", check=False)
-        now = datetime.now(timezone.utc)
-        left = BUDGET - (time.time() - START)
-        pid, due = carousel_due()
-        if due is None:
-            why = f"waiting for reel {pid}" if pid else "carousel queue empty"
-            if left < POLL:
-                print(f"{why}; handing over to the next run.", flush=True)
-                return False
-            print(f"{why}; checking again in {POLL // 60} min", flush=True)
-            time.sleep(POLL)
-            continue
-        wait = (due - now).total_seconds()
-        if wait > left:
-            print(f"Next carousel {pid} at {due:%H:%M} UTC is beyond this run; handing over.", flush=True)
-            time.sleep(max(0, left))
-            return False
-        print(f"Next: carousel {pid} at {due:%Y-%m-%d %H:%M} UTC, sleeping {max(0, wait) / 60:.0f} min", flush=True)
-        if wait <= POLL:
-            time.sleep(max(0, wait))
-            return True
-        time.sleep(POLL)
+        return None, False
+    return todo[0], todo[0] in read_posted("reel")
 
 
 def next_slot(now, kind):
@@ -127,14 +93,11 @@ def post(kind):
 
 def main():
     kind = os.environ.get("LOOP_KIND", "")
-    if kind not in TIMES and kind not in EVERY and kind != "carousel":
+    if kind not in TIMES and kind not in EVERY:
         sys.exit("Set LOOP_KIND to reel or carousel")
 
     if os.environ.get("POST_NOW", "no") == "yes":
         print(f"POST NOW: {kind}", flush=True)
-    elif kind == "carousel":
-        if not carousel_wait():
-            return
     else:
         git("pull", "--rebase", check=False)
         now = datetime.now(timezone.utc)
@@ -146,6 +109,12 @@ def main():
             return
         print(f"Next: {kind} at {slot:%Y-%m-%d %H:%M} UTC, sleeping {wait / 60:.0f} min", flush=True)
         time.sleep(max(0, wait))
+    if kind == "carousel":
+        git("pull", "--rebase", check=False)
+        pid, ready = carousel_ready()
+        if pid and not ready:
+            print(f"Carousel {pid} waits: reel {pid} is not posted yet; trying at the next slot.", flush=True)
+            return
     if post(kind):
         print(f"No {kind} ready right now; checking again in 1 hour.", flush=True)
         time.sleep(3600)

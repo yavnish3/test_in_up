@@ -157,7 +157,7 @@ def last_time(rows, col="posted_at"):
 
 
 def check_posting():
-    for name, path, limit in (("Reel", "posted.csv", 6.5), ("Carousel", "posted_posts.csv", 9.0)):
+    for name, path, limit in (("Reel", "posted.csv", 10.0), ("Carousel", "posted_posts.csv", 10.0)):
         rows = read_csv(os.path.join(HERE, path))
         t = last_time(rows)
         ids = [r["id"] for r in rows]
