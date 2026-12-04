@@ -9,10 +9,13 @@ from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(HERE)
 
-TIMES = {
-    "carousel": [(1, 47), (5, 47), (9, 47), (13, 47), (17, 47), (21, 47)],
-}
+TIMES = {}
 EVERY = {"reel": timedelta(hours=5)}
+# carousel SQLxxx follows its reel: it goes up AFTER_REEL after reel SQLxxx was posted,
+# and at least MIN_GAP after the previous carousel (so a carousel that is behind catches up step by step)
+AFTER_REEL = timedelta(hours=2, minutes=30)
+MIN_GAP = timedelta(hours=1)
+POLL = 600
 CSV = {"reel": "posted.csv", "carousel": "posted_posts.csv"}
 BUDGET = 5 * 3600 + 30 * 60
 START = time.time()
@@ -24,6 +27,63 @@ def last_posted_at(kind):
         times = [datetime.fromisoformat(r["posted_at"]) for r in csv.DictReader(f) if r["posted_at"]]
     times = [t if t.tzinfo else t.replace(tzinfo=timezone.utc) for t in times]
     return max(times) if times else None
+
+
+def read_posted(kind):
+    import csv
+    with open(os.path.join(HERE, CSV[kind]), encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r.get("posted_at")]
+    out = {}
+    for r in rows:
+        t = datetime.fromisoformat(r["posted_at"])
+        out[r["id"]] = t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+    return out
+
+
+def carousel_due():
+    """When the next carousel may go up, or None while its reel is not posted yet."""
+    import json
+    with open(os.path.join(HERE, "carousels.json"), encoding="utf-8") as f:
+        queue = json.load(f)
+    done = read_posted("carousel")
+    todo = sorted(pid for pid in queue if pid not in done)
+    if not todo:
+        return None, None
+    reels = read_posted("reel")
+    pid = todo[0]
+    if pid not in reels:
+        return pid, None
+    due = reels[pid] + AFTER_REEL
+    if done:
+        due = max(due, max(done.values()) + MIN_GAP)
+    return pid, due
+
+
+def carousel_wait():
+    """Sleep until the next carousel is due (re-reading the reel CSV); False = hand over to the next run."""
+    while True:
+        git("pull", "--rebase", check=False)
+        now = datetime.now(timezone.utc)
+        left = BUDGET - (time.time() - START)
+        pid, due = carousel_due()
+        if due is None:
+            why = f"waiting for reel {pid}" if pid else "carousel queue empty"
+            if left < POLL:
+                print(f"{why}; handing over to the next run.", flush=True)
+                return False
+            print(f"{why}; checking again in {POLL // 60} min", flush=True)
+            time.sleep(POLL)
+            continue
+        wait = (due - now).total_seconds()
+        if wait > left:
+            print(f"Next carousel {pid} at {due:%H:%M} UTC is beyond this run; handing over.", flush=True)
+            time.sleep(max(0, left))
+            return False
+        print(f"Next: carousel {pid} at {due:%Y-%m-%d %H:%M} UTC, sleeping {max(0, wait) / 60:.0f} min", flush=True)
+        if wait <= POLL:
+            time.sleep(max(0, wait))
+            return True
+        time.sleep(POLL)
 
 
 def next_slot(now, kind):
@@ -67,11 +127,14 @@ def post(kind):
 
 def main():
     kind = os.environ.get("LOOP_KIND", "")
-    if kind not in TIMES and kind not in EVERY:
+    if kind not in TIMES and kind not in EVERY and kind != "carousel":
         sys.exit("Set LOOP_KIND to reel or carousel")
 
     if os.environ.get("POST_NOW", "no") == "yes":
         print(f"POST NOW: {kind}", flush=True)
+    elif kind == "carousel":
+        if not carousel_wait():
+            return
     else:
         git("pull", "--rebase", check=False)
         now = datetime.now(timezone.utc)
