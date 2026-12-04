@@ -9,11 +9,11 @@ from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(HERE)
 
-# fixed clock times (UTC) chosen by the user on 2026-12-04: reel AND carousel together at
-# 07:00 12:00 17:00 22:00 IST; a carousel never goes ahead of its reel
-SLOTS = [(1, 30), (6, 30), (11, 30), (16, 30)]
-TIMES = {"reel": SLOTS, "carousel": SLOTS}
-EVERY = {}
+# user 2026-12-04: a reel every 5 h exactly; the carousel goes up right after each reel
+# (one carousel per reel, never ahead of the reels)
+TIMES = {}
+EVERY = {"reel": timedelta(hours=5)}
+POLL = 300
 CSV = {"reel": "posted.csv", "carousel": "posted_posts.csv"}
 BUDGET = 5 * 3600 + 30 * 60
 START = time.time()
@@ -39,7 +39,7 @@ def read_posted(kind):
 
 
 def carousel_ready():
-    """The next carousel id and whether its reel is already posted."""
+    """(next carousel id, True) when a reel went up after the last carousel and that carousel's reel is posted."""
     import json
     with open(os.path.join(HERE, "carousels.json"), encoding="utf-8") as f:
         queue = json.load(f)
@@ -47,7 +47,24 @@ def carousel_ready():
     todo = sorted(pid for pid in queue if pid not in done)
     if not todo:
         return None, False
-    return todo[0], todo[0] in read_posted("reel")
+    reels = read_posted("reel")
+    if todo[0] not in reels or not reels:
+        return todo[0], False
+    return todo[0], not done or max(reels.values()) > max(done.values())
+
+
+def carousel_wait():
+    """Poll until the next reel is posted; False = hand over to the next run."""
+    while True:
+        git("pull", "--rebase", check=False)
+        pid, ready = carousel_ready()
+        if ready:
+            print(f"Reel posted -> carousel {pid} now", flush=True)
+            return True
+        if BUDGET - (time.time() - START) < POLL:
+            print("No new reel in this run; handing over to the next run.", flush=True)
+            return False
+        time.sleep(POLL)
 
 
 def next_slot(now, kind):
@@ -91,11 +108,14 @@ def post(kind):
 
 def main():
     kind = os.environ.get("LOOP_KIND", "")
-    if kind not in TIMES and kind not in EVERY:
+    if kind not in TIMES and kind not in EVERY and kind != "carousel":
         sys.exit("Set LOOP_KIND to reel or carousel")
 
     if os.environ.get("POST_NOW", "no") == "yes":
         print(f"POST NOW: {kind}", flush=True)
+    elif kind == "carousel":
+        if not carousel_wait():
+            return
     else:
         git("pull", "--rebase", check=False)
         now = datetime.now(timezone.utc)
@@ -107,17 +127,6 @@ def main():
             return
         print(f"Next: {kind} at {slot:%Y-%m-%d %H:%M} UTC, sleeping {wait / 60:.0f} min", flush=True)
         time.sleep(max(0, wait))
-    if kind == "carousel":
-        for _ in range(7):  # the reel run posts at the same minute: give it up to 30 min
-            git("pull", "--rebase", check=False)
-            pid, ready = carousel_ready()
-            if not pid or ready:
-                break
-            print(f"Carousel {pid}: waiting for reel {pid}...", flush=True)
-            time.sleep(300)
-        if pid and not ready:
-            print(f"Carousel {pid} waits: reel {pid} is not posted yet; trying at the next slot.", flush=True)
-            return
     if post(kind):
         print(f"No {kind} ready right now; checking again in 1 hour.", flush=True)
         time.sleep(3600)
