@@ -119,3 +119,4 @@ SQL117,Database Design,DDL DML DCL TCL,"DDL: CREATE, DROP, ALTER, DML: INSERT, U
 SQL118,Interview Prep,Pass All Subjects,"GROUP BY se student-wise group banao, MIN(marks) se lowest score dhoondo, HAVING MIN >= 40 se fail log bahar, Logic: Lowest pass = Everyone pass ✅",
 SQL119,Joins,3 Tables JOIN,"3 tables = chain connection ⛓️, Har table ke liye ek JOIN aur ON, Bridge table dhoondna zaroori hai, Sequence matter nahi karta, logic sahi ho",
 SQL120,Joins,Anti Join,"Anti Join = Unmatched rows, NOT EXISTS is the best way, LEFT JOIN + IS NULL is an alternative, NULL values se NOT IN fail ho sakta hai",
+SQL121,Interview Prep,Active Users,"Active user = multi-month activity, MONTH() function mahina batata hai, COUNT(DISTINCT) duplicates hataega, HAVING se aggregated data filter",

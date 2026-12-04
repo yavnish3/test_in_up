@@ -1798,5 +1798,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL121": {
+  "caption": "Kaun hai loyal user? SQL se pata karo 📊\n\nInterview mein aksar 'Active Users' ka logic pucha jaata hai. Iska secret COUNT(DISTINCT) mein chhupa hai!\n\nIs post mein:\n✅ Active user query ka logic\n✅ MONTH() aur YEAR() ka use\n✅ GROUP BY + HAVING ka combo\n✅ Distinct count kyun zaroori hai\n\nSQL Series · Part 121\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #activeusers #sqlqueries #sqlinterview #dataanalytics #learnsql #sqlinhindi #coding #dataanalyst #datascience #mysql #postgresql #sqlserver #database #sqlforbeginners #interviewprep #codinglife #techindia #programming #dbms #sqltricks #datavisualization #backend #fullstack #engineer #analyticsskills #sqltips #loyalcustomers #businessintelligence #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
