@@ -1002,3 +1002,17 @@ SQL Series · Part 118
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #interviewtips #coding #programming #backend #engineering #datastructures #sqlquery #passallsubjects #dbms #mysql #postgresql #techshorts #hinglish #sqlforbeginners #developer #womenintech #datanalysis #logic #techtips #sqltricks #placementpreparation #interviewquestions #careeradvice #computerscience #codingbootcamp #learntocode #sqlserver #the30secdev",
+SQL119,Joins,3 Tables JOIN,,Part 119 | 3 Tables JOIN,"SELECT * se shuru, 3 tables join kaise? ⛓️
+
+Joins don't have to be confusing! Think of them as a chain reaction using a bridge table. 🔗
+
+✅ 3 tables = chain connection
+✅ Har JOIN ke liye ek ON condition
+✅ N tables = N-1 JOIN keywords
+✅ Logic: User -> Order -> Item
+
+SQL Series · Part 119
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #coding #interviewprep #softwareengineer #datanalyst #sqlqueries #joins #3tablejoin #swiggy #techindia #hinglish #developer #webdev #mysql #postgresql #internship #placement #the30secdev #genztech #learncoding #codingtips #dbms #fullstack #dataengineering #queries #relationaldatabase #engineering",

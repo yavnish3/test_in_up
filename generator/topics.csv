@@ -117,3 +117,4 @@ SQL115,Functions,STRING_AGG,"STRING_AGG rows ko text banata hai, Separator pass 
 SQL116,Interview Prep,Swap Gender,"Single UPDATE statement use karo, CASE logic se value flip karo, Bina temp table ke swap ho gaya, Interview ka classic logic sawal hai",
 SQL117,Database Design,DDL DML DCL TCL,"DDL: CREATE, DROP, ALTER, DML: INSERT, UPDATE, DELETE, DCL: GRANT, REVOKE, TCL: COMMIT, ROLLBACK",
 SQL118,Interview Prep,Pass All Subjects,"GROUP BY se student-wise group banao, MIN(marks) se lowest score dhoondo, HAVING MIN >= 40 se fail log bahar, Logic: Lowest pass = Everyone pass ✅",
+SQL119,Joins,3 Tables JOIN,"3 tables = chain connection ⛓️, Har table ke liye ek JOIN aur ON, Bridge table dhoondna zaroori hai, Sequence matter nahi karta, logic sahi ho",
