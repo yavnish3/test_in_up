@@ -1078,3 +1078,16 @@ SQL Series · Part 124
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #sqlqueries #backend #engineering #mysql #postgresql #codingtips #developer #techindia #hinglish #softwareengineering #datasync #sqljoin #interviewtips #dbms #webdev #programming #codinglife #30secdev #swiggy #zomato #dataanalytics #query #joins #backenddeveloper #techtips #genztech #learnsql #codingbootcamp",
+SQL125,Modify Data,DELETE with JOIN,,Part 125 | DELETE with JOIN,"Swiggy inactive users ko apni list se kaise clean karta hai? 🧹
+
+Cross-table cleanup is a life saver when you need to remove data based on conditions in another table. No cap, it's easier than it looks! 🎯
+
+✅ MySQL uses Alias right after DELETE
+✅ Postgres uses the USING keyword
+✅ Pro Tip: Always run a SELECT first to check what you're deleting!
+
+SQL Series · Part 125
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #mysql #postgresql #coding #backend #webdevelopment #datacleaning #softwareengineering #interviewtips #techhindi #hinglish #sqlqueries #programming #learnsql #dataskills #coderlife #developer #mysqlquery #dbms #engineering #computerscience #codinglife #techshorts #reelsindia #the30secdev #datacleanup #crossjoin #deletejoin",
