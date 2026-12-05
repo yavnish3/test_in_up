@@ -12,8 +12,9 @@
   "SQL097",
   "SQL098"
  ],
- "last_run": "2026-12-05 06:55 IST",
+ "last_run": "2026-12-05 07:22 IST",
  "notified": [
+  "could not read You#ube loop runs ('workflow_runs')",
   "failed runs in the last # h# Post carousel x# (latest #)"
  ],
  "qa_seen": [
@@ -62,6 +63,7 @@
   "SQL120:132f18f2bfc7",
   "SQL121:a5f72c718f6e",
   "SQL122:c1918abe6233",
-  "SQL123:2b31080a9f06"
+  "SQL123:2b31080a9f06",
+  "SQL124:ec8ea0f377f9"
  ]
 }
