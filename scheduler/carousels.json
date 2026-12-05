@@ -1903,5 +1903,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL128": {
+  "caption": "Dates overlap ho gayi? Tension mat lo! 📅\n\nIs post mein:\n✅ Overlap ka logic (Golden Rule)\n✅ Self JOIN ka kamaal\n✅ Duplicates kaise hatayein\n✅ Interview query breakdown\n\nSQL Series · Part 128\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #dataanalytics #learnsql #sqlinhindi #coding #database #dataanalyst #programming #datascience #mysql #postgresql #techhindi #sqlskills #interviewprep #querying #backendeveloper #datacleaning #sqlforbeginners #sqlmastery #overlap #dates #dbms #sqlchallenge #the30secdev #csstudents #itjobs #sqlbasics #codinglife",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

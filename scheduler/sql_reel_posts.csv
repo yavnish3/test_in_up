@@ -1103,3 +1103,29 @@ SQL Series · Part 126
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #dataanalytics #backend #coding #interviewprep #projectmanagement #mysql #postgresql #datediff #techindia #hinglish #softwareengineering #dataviz #queries #jobs #codinglife #sqlqueries #learning #developer #webdev #overdue #projectdeadline #productivity #techshortcuts #tipsandtricks #dbms #sqlforbeginners #the30secdev #genztech",
+SQL127,Modify Data,UPSERT,,Part 127 | UPSERT,"Meri query galat rows de rahi thi, phir maine UPSERT seekha, no cap! 🤝
+
+✅ UPSERT = Insert or Update combo
+✅ MySQL: ON DUPLICATE KEY syntax
+✅ Postgres: ON CONFLICT syntax
+✅ Requires Unique/Primary Key to work
+
+SQL Series · Part 127
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #upsert #mysql #postgresql #datastructures #interviewtips #softwareengineering #programming #techindia #hindi #hinglish #30secdev #backenddeveloper #dbms #sqlqueries #codingbootcamp #developer #computerscience #dataengineering #swiggy #techshorts #reelsindia #codingreels #fullstack #engineering #learntocode #webdev #codinglife",
+SQL128,Interview Prep,Project Overlap,,Part 128 | Project Overlap,"Dates overlap ho gayi? Tension mat lo! 📅
+
+Interviewers ka favorite sawal: do dates ke beech overlap kaise dhoondein? Ye raha uska golden logic!
+
+✅ Self JOIN is king for row comparison
+✅ Logic: Start_A <= End_B AND Start_B <= End_A
+✅ Avoid duplicates using a.id < b.id
+✅ Dry run karke interviewer ko impress karo
+
+SQL Series · Part 128
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #sqlqueries #interviewprep #coding #datanalysis #backend #softwareengineering #projects #overlap #selfjoin #sqltricks #hinglish #genztech #Rahul #P1 #P2 #dates #logic #dbms #codingtips #programmer #sqlcourse #mysql #postgresql #sqlserver #dataskills #techinterview #overlapcheck #the30secdev",
