@@ -1888,5 +1888,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL127": {
+  "caption": "Nayi row ya update? UPSERT seekho 🔄\n\nIs post mein:\n✅ UPSERT kya hota hai\n✅ Swiggy cart wala logic\n✅ MySQL vs Postgres syntax\n✅ Result table ka breakdown\n\nSQL Series · Part 127\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlupsert #mysql #postgresql #sqlqueries #learnsql #sqltips #dataanalyst #dbms #backend #codinglife #sqlinterview #datascience #softwareengineering #databasemanagement #hindi #the30secdev #programming #queries #dataskills #techindia #upsert #sqlforbeginners #developer #sqlhelp #database #fullstack #engineer #analytics #career",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
