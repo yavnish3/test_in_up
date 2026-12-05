@@ -12,11 +12,8 @@
   "SQL097",
   "SQL098"
  ],
- "last_run": "2026-12-05 07:22 IST",
- "notified": [
-  "could not read You#ube loop runs ('workflow_runs')",
-  "failed runs in the last # h# Post carousel x# (latest #)"
- ],
+ "last_run": "2026-12-05 11:56 IST",
+ "notified": [],
  "qa_seen": [
   "SQL082:none",
   "SQL083:05e8c81210fe",

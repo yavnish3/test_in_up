@@ -1,23 +1,20 @@
-# Watchdog report - 2026-12-05 07:22 IST
+# Watchdog report - 2026-12-05 11:56 IST
 
-**2 problem(s), 0 auto-fix(es), 14 ok**
-
-## Needs attention
-- could not read YouTube loop runs ('workflow_runs')
-- failed runs in the last 24 h: Post carousel x1 (latest 2026-12-04T04:39)
+**0 problem(s), 0 auto-fix(es), 15 ok**
 
 ## OK
 - Generate loop running
 - Carousel loop running
 - Reel loop running
-- last reel 0.5 h ago (89 posted)
-- last carousel 0.4 h ago (89 posted)
-- last YouTube Short 0.7 h ago (48 uploaded)
-- next reels have videos (35 queued)
-- next carousels have slides (35 queued)
+- YouTube loop running
+- no failed runs in the last 24 h
+- last reel 0.1 h ago (90 posted)
+- last carousel 0.0 h ago (90 posted)
+- last YouTube Short 1.3 h ago (49 uploaded)
+- next reels have videos (34 queued)
+- next carousels have slides (34 queued)
 - Gemini not pinged by the watchdog (saves quota)
 - Groq backup answers
 - Instagram token works (@the30secdev)
-- Cloudinary credits 15.98/25.0
-- SQL124 QA passed (UPDATE with JOIN, reel 57s)
+- Cloudinary credits 16.07/25.0
 - 124 topics, no exact repeats
