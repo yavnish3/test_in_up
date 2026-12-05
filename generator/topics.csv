@@ -124,3 +124,4 @@ SQL122,Joins & Set Ops,INTERSECT & EXCEPT,"INTERSECT = Sirf Common, EXCEPT = A -
 SQL123,Interview Prep,Customer Purchase,"A but not B = Anti-Join pattern, LEFT JOIN + IS NULL is the key, Subquery ya EXCEPT bhi option hai, Logical subtraction seekho ➖",
 SQL124,Modify Data,UPDATE with JOIN,"UPDATE + JOIN = Cross-table sync, MySQL: UPDATE...JOIN...SET, Postgres: UPDATE...SET...FROM, Hamesha WHERE use karein ⚠️",
 SQL125,Modify Data,DELETE with JOIN,"DELETE + JOIN = Cross table cleanup, MySQL: Alias DELETE ke turant baad, Postgres: USING keyword ka istemal, Practice: Pehle SELECT chala kar dekho",
+SQL126,Interview Prep,Project Deadlines,"Deadline filter: col < 'date', Logic: Late + Not Finished, AND use karo dono conditions ke liye, Status check karna mat bhoolna",
