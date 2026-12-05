@@ -1843,5 +1843,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL124": {
+  "caption": "Doosri table ka data dekh kar pehli table update karni hai? UPDATE with JOIN seekho! 🔄\n\nIs post mein:\n✅ UPDATE with JOIN kya hai\n✅ MySQL vs Postgres syntax\n✅ Real-world order tracking example\n✅ Common mistakes to avoid\n\nSQL Series · Part 124\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlupdate #sqljoin #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlqueries #database #mysql #postgresql #sqlserver #backend #webdevelopment #programming #sqltips #sqlinterview #datacleaning #techindia #hindi #sqltricks #dbms #codinglife #softwareengineer #dataskills #analytics #developer #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

@@ -1064,3 +1064,17 @@ SQL Series · Part 123
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #sqlqueries #datascience #dataengineering #interviewtips #coding #programming #mysql #postgresql #techindia #hinglish #softwaredeveloper #backend #antijoin #joins #sqlserver #codinginterview #datavisualization #techhacks #learnsql #devcommunity #engineering #rahul #amit #priya #iphone #airpods #sqltricks #the30secdev",
+SQL124,Modify Data,UPDATE with JOIN,,Part 124 | UPDATE with JOIN,"Swiggy par order 'Delivered' kaise hota hai? 🤝
+
+Update ek table ko karna hai, par condition doosri table mein hai? JOIN karke dono ko sync karo ⚡
+
+✅ MySQL: UPDATE table1 JOIN table2 SET...
+✅ Postgres: UPDATE table1 SET... FROM table2
+✅ Logic: Use cross-table filters like a pro
+✅ Catch: Don't forget the JOIN or it's an Error ❌
+
+SQL Series · Part 124
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #sqlqueries #backend #engineering #mysql #postgresql #codingtips #developer #techindia #hinglish #softwareengineering #datasync #sqljoin #interviewtips #dbms #webdev #programming #codinglife #30secdev #swiggy #zomato #dataanalytics #query #joins #backenddeveloper #techtips #genztech #learnsql #codingbootcamp",
