@@ -1963,5 +1963,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL132": {
+  "caption": "Date se panga? Yeh do functions seekho 📅\n\nIs post mein:\n✅ DATEDIFF se gap nikalna\n✅ EXTRACT se Year/Month alag karna\n✅ DATEDIFF vs EXTRACT difference\n✅ Interview mein Age calculation logic\n\nSQL Series · Part 132\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #datediff #sqlextract #learnsql #sqlinhindi #dataanalytics #sqlinterview #coding #techhindi #datascience #mysql #postgresql #sqlqueries #dbms #sqlforbeginners #dataanalyst #programming #engineer #hindi #backend #database #datavisualization #sqlfunction #dates #codinglife #softwareengineer #itjobs #interviewprep #analytics #developer",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
