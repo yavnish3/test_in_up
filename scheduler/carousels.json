@@ -1948,5 +1948,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL131": {
+  "caption": "2nd Lowest Price dhoondna hai? 💸\n\nInterview mein jab '2nd' ya 'Nth' pucha jaye, toh samajh jao Window Function ka time aa gaya hai!\n\nIs post mein:\n✅ 2nd Lowest Price query logic\n✅ DENSE_RANK() vs RANK() ka farq\n✅ Ties kaise handle karein\n✅ Common LIMIT/OFFSET wali galti\n\nSQL Series · Part 131\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #learnsql #sqlinhindi #dataanalyst #dataanalytics #coding #datascience #programming #mysql #postgresql #windowfunctions #denserank #database #sqltricks #interviewprep #techhindi #sqlforbeginners #backenddeveloper #dbms #sqlhelp #sqllearning #codinglife #datavisualization #sqlquery #dataengineer #softwareengineering #the30secdev #businessintelligence",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

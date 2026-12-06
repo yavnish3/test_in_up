@@ -1141,3 +1141,29 @@ SQL Series · Part 129
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #programming #datascience #coding #interview #backend #webdev #mysql #postgresql #scalar #subquery #queries #tech #hinglish #sqlqueries #learnsql #developer #engineering #dataanalytics #softwareengineering #genztech #priyastore #dbms #sqltricks #codinglife #techindia #100daysofcode #the30secdev",
+SQL130,Advanced Basics,Temporary Table,,Part 130 | Temporary Table,"Rahul Flipkart ka data clutter kare bina heavy report kaise nikalta hai? Dekho! 🧊
+
+✅ Session-based life: Kaam khatam, table gayab
+✅ Complex logic ko simplify karti hai
+✅ Auto-cleanup: Manual delete ki tension nahi
+✅ Sirf current user ko access hota hai
+
+SQL Series · Part 130
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #coding #interviewtips #mysql #postgresql #temptable #developer #techindia #hindi #hinglish #sqlqueries #datacleaning #codinglife #softwareengineer #internshiptips #dbms #webdevelopment #backenddeveloper #fullstack #engineer #computerscience #30secdev #techtips #productivity #cleanstack #sqlserver",
+SQL131,Interview Prep,2nd Lowest Price,,Part 131 | 2nd Lowest Price,"2nd Lowest Price dhoondna hai? 💸
+
+Interview mein jab tie handle karne ki baat aaye, toh simple LIMIT fail ho jata hai. DENSE_RANK() use karo taaki results ekdum accurate milein!
+
+✅ DENSE_RANK best hai duplicates ke liye
+✅ ASC order saste se start karta hai
+✅ CTE query ko clean rakhta hai
+✅ Ties pe gaps nahi aate
+
+SQL Series · Part 131
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #sqlqueries #interviewprep #coding #datanerd #mysql #postgresql #sqlinterview #backend #developer #techindia #hinglish #denserank #windowfunctions #codinglife #learnsql #dbms #engineering #datastructures #programming #softwareengineer #techreels #2ndlowest #sqlcommands #queries #webdev #datascience #dataanalytics #the30secdev",
