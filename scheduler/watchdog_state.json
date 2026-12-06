@@ -12,8 +12,10 @@
   "SQL097",
   "SQL098"
  ],
- "last_run": "2026-12-07 00:10 IST",
- "notified": [],
+ "last_run": "2026-12-07 04:06 IST",
+ "notified": [
+  "failed runs in the last # h# Reel loop x# (latest #)"
+ ],
  "qa_seen": [
   "SQL082:none",
   "SQL083:05e8c81210fe",
