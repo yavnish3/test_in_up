@@ -131,3 +131,4 @@ SQL129,CTE & Subqueries,Scalar Subquery,"Scalar = Single cell (1x1) result, SELE
 SQL130,Advanced Basics,Temporary Table,"Temporary Table session tak chalti hai, Complex logic ko easy banati hai, Auto-cleanup: Manual delete ki tension nahi, Sirf current user ko access hota hai",
 SQL131,Interview Prep,2nd Lowest Price,"2nd lowest ke liye DENSE_RANK best hai, ORDER BY price ASC zaroori hai, Ties handle karne ke liye gap mat chhodo, CTE ya Subquery se filter lagao",
 SQL132,Functions,DATEDIFF & EXTRACT,"DATEDIFF: Days ka gap nikalta hai, EXTRACT: Year/Month/Day alag karta hai, Syntax DB ke hisaab se badalta hai, Reporting aur logic mein super useful",
+SQL133,Interview Prep,Cancelation Rate,"Rate = Cancelled / Total trips, Banned users ko JOIN + WHERE se hatao, SUM(CASE) count karne ka mast shortcut hai, ROUND(..., 2) decimal fix karne ke liye",

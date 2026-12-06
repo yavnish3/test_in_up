@@ -1978,5 +1978,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL133": {
+  "caption": "Ola/Uber Interview Query? Rate nikalo! 🚕\n\nIs post mein:\n✅ Cancelation Rate logic\n✅ Banned users ko hatana\n✅ SUM(CASE) ka magic\n✅ Group by date logic\n✅ Full Interview Query\n\nSQL Series · Part 133\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #uberinterview #sqlquery #learnsql #dataanalyst #businessanalyst #mysql #postgresql #codinginterview #queries #database #techhindi #sqlcourse #dataanalytics #datascience #problemsolving #programming #interviewprep #sqlforbeginners #uber #ola #cancellationrate #sqltips #backend #dbms #sqlchallenge #the30secdev #hindi #developer",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

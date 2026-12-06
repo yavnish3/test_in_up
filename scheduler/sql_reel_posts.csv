@@ -1179,3 +1179,15 @@ SQL Series · Part 132
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #datediff #extract #datemath #mysql #postgresql #sqlserver #backend #webdev #codingtips #interviewtips #techhindi #hinglish #softwareengineering #dataanalytics #Rahul #Amit #Priya #GenZTech #the30secdev #queries #codinglife #learnsql #dbms #developer #data #codingbootcamp",
+SQL133,Interview Prep,Cancelation Rate,,Part 133 | Cancelation Rate,"Ola/Uber Interview Query? Rate nikalo! 📊
+
+✅ Rate = Cancelled / Total trips
+✅ Banned users ko JOIN + WHERE se hatao
+✅ SUM(CASE) count karne ka mast shortcut hai
+✅ ROUND(..., 2) decimal fix karne ke liye
+
+SQL Series · Part 133
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #uber #interviewprep #coding #hinglish #backend #programming #dataanalytics #mysql #postgresql #leetcode #techindia #womenintech #genztech #sqlqueries #queryoptimization #sqlinterview #datastructures #internship #placement #softwareengineer #coder #dbms #sqlforbeginners #uberinterview #techjobs #development #codinglife #30secdev",
