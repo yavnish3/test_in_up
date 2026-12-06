@@ -127,3 +127,4 @@ SQL125,Modify Data,DELETE with JOIN,"DELETE + JOIN = Cross table cleanup, MySQL:
 SQL126,Interview Prep,Project Deadlines,"Deadline filter: col < 'date', Logic: Late + Not Finished, AND use karo dono conditions ke liye, Status check karna mat bhoolna",
 SQL127,Modify Data,UPSERT,"UPSERT = Insert or Update, MySQL: ON DUPLICATE KEY, Postgres: ON CONFLICT, Requires Unique/Primary Key",
 SQL128,Interview Prep,Project Overlap,"Overlap check: Self JOIN is king 👑, Logic: Start_A <= End_B AND vice-versa, Avoid duplicates with a.id < b.id 🚫, Interview mein dry run karke samjhao",
+SQL129,CTE & Subqueries,Scalar Subquery,"Scalar = Single cell (1x1) result, SELECT aur WHERE mein useful hai, Ties handle karne ke liye Aggregation use karein, Multiple rows return hui toh Query fail hogi",

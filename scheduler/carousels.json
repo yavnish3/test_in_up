@@ -1918,5 +1918,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL129": {
+  "caption": "Query ke andar query? Scalar subquery seekho! 🎯\n\nIs post mein:\n✅ Scalar Subquery kya hai (1x1 result)\n✅ SELECT clause mein example query\n✅ Source vs Result table logic\n✅ Scalar vs Multi-row difference\n✅ Common error: Multiple rows trap\n\nSQL Series · Part 129\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #scalarsubquery #sqlqueries #learnsql #sqltips #sqlinhindi #database #mysql #postgresql #dataanalytics #sqlinterview #coding #programming #backend #datascience #the30secdev #queries #sqlcourse #dbms #sqlforbeginners #sqlcommands #dataviz #techhindi #codewithfun #sqlserver #dataskills #developer #analyst #bigdata #sqlhelp",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

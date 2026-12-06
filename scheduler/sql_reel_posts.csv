@@ -1129,3 +1129,15 @@ SQL Series · Part 128
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #sqlqueries #interviewprep #coding #datanalysis #backend #softwareengineering #projects #overlap #selfjoin #sqltricks #hinglish #genztech #Rahul #P1 #P2 #dates #logic #dbms #codingtips #programmer #sqlcourse #mysql #postgresql #sqlserver #dataskills #techinterview #overlapcheck #the30secdev",
+SQL129,CTE & Subqueries,Scalar Subquery,,Part 129 | Scalar Subquery,"SELECT * se shuru, ek clause at a time, scalar subquery seekho! 🧪
+
+✅ Scalar = Single cell (1x1) result
+✅ SELECT aur WHERE mein useful hai
+✅ Multiple rows return hui toh Query fail hogi
+✅ Aggregation use karke result scalar rakhein
+
+SQL Series · Part 129
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #programming #datascience #coding #interview #backend #webdev #mysql #postgresql #scalar #subquery #queries #tech #hinglish #sqlqueries #learnsql #developer #engineering #dataanalytics #softwareengineering #genztech #priyastore #dbms #sqltricks #codinglife #techindia #100daysofcode #the30secdev",
