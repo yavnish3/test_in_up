@@ -2008,5 +2008,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL135": {
+  "caption": "Multiple columns? Ek Composite index kaafi hai! 🗂️\n\nIs post mein:\n✅ Composite Index kya hai\n✅ CREATE INDEX syntax\n✅ Prefix Rule ka logic\n✅ Single vs Composite Index comparison\n\nSQL Series · Part 135\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #compositeindex #sqlindex #sqlperformance #database #dbms #backend #dataengineering #sqltips #codinglife #learnsql #sqlinhindi #dataanalyst #dbatasks #performanceoptimization #sqlserver #postgresql #mysql #programming #softwareengineer #techhindi #sqlqueries #interviewprep #sqlinterview #indexing #btech #codingbootcamp #developer #computerscience #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

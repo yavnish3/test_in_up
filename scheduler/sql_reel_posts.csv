@@ -1203,3 +1203,15 @@ SQL Series · Part 134
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #indexing #clusteredindex #backend #engineering #dbms #coding #programming #techindia #hinglish #interviewprep #softwaredeveloper #mysql #postgresql #sqlserver #dataengineering #optimization #performance #codinglife #developer #coder #tech #computerscience #studygram #tipsandtricks #30secdev #rahul #priya #amit",
+SQL135,Database Design,Composite Index,,Part 135 | Composite Index,"Multiple columns? Ek Composite index kaafi hai! ⚡
+
+✅ Composite = multiple columns
+✅ Order of columns is king 👑
+✅ Follows Left-to-Right prefix rule
+✅ Leading column missing toh index skip hoga
+
+SQL Series · Part 135
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #indexing #backend #softwareengineering #codinglife #sqltips #dbms #mysql #postgresql #interviewprep #techindia #hinglish #compositeindex #optimization #programming #developer #codingbootcamp #queries #performance #softwaredeveloper #databasemanagement #backenddeveloper #systemdesign #sqlqueries #learntocode #engineering #tech #the30secdev",
