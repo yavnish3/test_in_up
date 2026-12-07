@@ -2038,5 +2038,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL137": {
+  "caption": "Lambi analytics query bar bar run karke system slow ho raha hai? Materialized View bana lo ⚡\n\nIs post mein:\n✅ Materialized View kya hai\n✅ CREATE MATERIALIZED VIEW query\n✅ Disk storage aur performance boost\n✅ REFRESH command ka use\n\nSQL Series · Part 137\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #materializedview #postgres #learnsql #sqlinhindi #dataanalyst #datascience #database #sqlqueries #coding #techhindi #sqldeveloper #backend #performance #sqlinterview #query #analytics #bigdata #dataengineering #sqlserver #mysql #programming #devlife #computerscience #code #softwareengineer #datagrid #dbms #techreels #codekarlo",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
