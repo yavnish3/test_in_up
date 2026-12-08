@@ -1278,3 +1278,17 @@ SQL Series · Part 140
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #dataengineering #backend #coding #programming #sqltips #dbms #grant #revoke #dcl #techtips #hindi #hinglish #interviewtips #sqlqueries #security #datasecurity #internship #developer #womenintech #genztech #learncoding #mysql #postgresql #sqlserver #the30secdev #codinglife #techindia #codewithme",
+SQL141,Interview Prep,Emp without Bonus,,Part 141 | Emp without Bonus,"Bonus nahi mila? LEFT JOIN hai na! 💰
+
+Interview ka sabse common question: find records that don't exist in another table. Iska secret LEFT JOIN aur NULL handling mein hai! 🕵️‍♀️
+
+✅ LEFT JOIN unmatched rows deta hai
+✅ Match na hone pe NULL bharta hai
+✅ Filter ke liye IS NULL use karein
+✅ Interview ka classic pattern hai 🏆
+
+SQL Series · Part 141
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #leftjoin #sqlqueries #datascience #dataanalytics #backend #coding #interviewprep #dbms #sqlserver #postgresql #mysql #hinglish #the30secdev #softwareengineer #techreels #engineering #programming #null #codinglife #learnsql #developer #dataviz #datacleaning #techinterview #careeradvice #sqlshortcuts #tipsandtricks",
