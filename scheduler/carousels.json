@@ -2068,5 +2068,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL139": {
+  "caption": "Function vs Procedure ka asli farq? 🧪 vs 🛠️\n\nInterview mein aksar pucha jata hai, confusion mat rakhna!\n\nIs post mein:\n✅ Function = calculator logic\n✅ Procedure = bulk actions\n✅ SELECT vs CALL ka difference\n✅ Kab kaunsa weapon chuno\n\nSQL Series · Part 139\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlfunction #sqlprocedure #sqltips #learnsql #dataanalyst #dbms #sqlqueries #backend #codinglife #sqlprogramming #storedprocedures #sqlfunctions #datascience #database #itjobs #sqlinterview #devtips #interviewprep #mysql #postgresql #sqlserver #techhindi #coding #programming #softwareengineer #dataanalytics #30secdev #sqlcourse #sqlbasic",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
