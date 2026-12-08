@@ -136,3 +136,4 @@ SQL134,Database Design,Clustered Index,"Clustered = Physical order of data, Only
 SQL135,Database Design,Composite Index,"Composite = multiple columns, Order of columns is king 👑, Follows Left-to-Right prefix rule, WHERE aur ORDER BY dono mein useful",
 SQL136,Interview Prep,Busy Store Days,"Busy day = Sale > Store Avg, AVG() OVER is the hero here, PARTITION BY se store filter, CTE use karo clean code ke liye",
 SQL137,Advanced Basics,Materialized View,"Mat. View = query + data store, Read-heavy dashboards ke liye fast ⚡, Auto-update nahi, REFRESH zaroori, Postgres aur Oracle mein available",
+SQL138,Interview Prep,Department Budget,"JOIN se data ko connect karo, GROUP BY se department groups banao, SUM(salary) se total kharcha nikal lo, HAVING se budget check filter lagao",
