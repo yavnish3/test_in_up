@@ -1292,3 +1292,17 @@ SQL Series · Part 141
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #leftjoin #sqlqueries #datascience #dataanalytics #backend #coding #interviewprep #dbms #sqlserver #postgresql #mysql #hinglish #the30secdev #softwareengineer #techreels #engineering #programming #null #codinglife #learnsql #developer #dataviz #datacleaning #techinterview #careeradvice #sqlshortcuts #tipsandtricks",
+SQL142,Transactions,SAVEPOINT,,Part 142 | SAVEPOINT,"Transaction mein checkpoint chahiye? 📍
+
+SQL mein SAVEPOINT ka use karke poora transaction rollback karne ki zaroorat nahi padti! 
+
+✅ SAVEPOINT = Transaction ka checkpoint
+✅ ROLLBACK TO = Sirf wahan tak selective undo
+✅ RELEASE = Memory se checkpoint hatao
+✅ COMMIT = Sab kuch final save
+
+SQL Series · Part 142
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #coding #interviewtips #mysql #postgresql #savepoint #transaction #dataleaning #techindia #hinglish #softwareengineer #dbms #sqlqueries #codinglife #developer #webdev #interviewprep #dataengineering #the30secdev #computerscience #programmers #learnsql #codingbootcamp #tech #sqlserver #codingtips #genztech",

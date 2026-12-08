@@ -140,3 +140,4 @@ SQL138,Interview Prep,Department Budget,"JOIN se data ko connect karo, GROUP BY 
 SQL139,Database Programming,Function vs Proc,"Function = Value, Proc = Action, Function SELECT mein fit hota hai, Proc DML (Update/Delete) kar sakta hai, Function 1 value, Proc many returns",
 SQL140,Database Security,GRANT & REVOKE,"GRANT: Permission dene ke liye ✅, REVOKE: Access wapas lene ke liye ❌, DCL: Inhe Data Control Language bolte, Security: DB ko safe rakhne ka funda",
 SQL141,Interview Prep,Emp without Bonus,"LEFT JOIN unmatched rows deta hai, Match na hone pe NULL aata hai, Filter ke liye IS NULL use karein, Interview ka classic pattern hai 🏆",
+SQL142,Transactions,SAVEPOINT,"SAVEPOINT = Transaction ka checkpoint, ROLLBACK TO = Sirf wahan tak undo, RELEASE = Checkpoint ko hatao, COMMIT = Sab kuch final save",
