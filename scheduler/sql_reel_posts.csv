@@ -1250,3 +1250,31 @@ SQL Series · Part 138
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #datascience #analytics #sqlqueries #interviewprep #coding #tech #hinglish #backend #programming #dbms #mysql #postgresql #dataanalyst #softwareengineer #the30secdev #budget #salary #grouping #havingclause #joins #codinglife #genztech #learncoding #webdev #datavisualization #sqlmistakes #hiring #sqltricks",
+SQL139,Database Programming,Function vs Proc,,Part 139 | Function vs Proc,"Function vs Procedure ka asli farq? 🧪🛠️
+
+Meri query galat rows de rahi thi, phir seekha ye calculator vs robot logic! 💀
+
+✅ Function = Calculator (Returns 1 Value)
+✅ Procedure = Robot (Performs DML/Actions)
+✅ Function fits in SELECT query
+✅ Procedure runs with CALL keyword
+
+SQL Series · Part 139
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #storedprocedures #sqlfunctions #backend #softwareengineering #codingtips #interviewtips #sqlqueries #dbms #mysql #postgresql #techhindi #hinglish #the30secdev #rahul #amit #gst #programming #developerlife #genztech #nocap #sqlcourse #learnsql #codingbootcamp #techlife #databaseadmin #sqlserver #backenddeveloper #codingdays",
+SQL140,Database Security,GRANT & REVOKE,,Part 140 | GRANT & REVOKE,"Meri query 'Access Denied' de rahi thi, phir maine permission control seekha! 🛡️
+
+Kaun data read karega aur kaun edit, ye control karna seekho! 💻
+
+✅ GRANT: Permission dene ke liye
+❌ REVOKE: Access wapas lene ke liye
+🛡️ DCL: Inhe Data Control Language bolte hain
+🔑 Security: DB ko safe rakhne ka asli funda
+
+SQL Series · Part 140
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataengineering #backend #coding #programming #sqltips #dbms #grant #revoke #dcl #techtips #hindi #hinglish #interviewtips #sqlqueries #security #datasecurity #internship #developer #womenintech #genztech #learncoding #mysql #postgresql #sqlserver #the30secdev #codinglife #techindia #codewithme",
