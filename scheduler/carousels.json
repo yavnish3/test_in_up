@@ -2158,5 +2158,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL145": {
+  "caption": "Database ke do chehre: OLTP vs OLAP 🎭\n\nIs post mein:\n✅ OLTP (Daily transactions)\n✅ OLAP (Data analysis)\n✅ Dono ke beech ka farq\n✅ ETL kya hota hai\n✅ Interview tips for System Design\n\nSQL Series · Part 145\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #oltp #olap #database #databasemanagement #dataanalytics #bi #sqlinterview #learnsql #coding #programming #dataengineering #etl #backend #mysql #postgresql #bigquery #snowflake #datascience #dataanalyst #techhindi #sqltips #developer #dbms #systemdesign #softwareengineering #interviewprep #data #businessintelligence #tech",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
