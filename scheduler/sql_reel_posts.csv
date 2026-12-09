@@ -1306,3 +1306,14 @@ SQL Series · Part 142
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #backend #programming #coding #interviewtips #mysql #postgresql #savepoint #transaction #dataleaning #techindia #hinglish #softwareengineer #dbms #sqlqueries #codinglife #developer #webdev #interviewprep #dataengineering #the30secdev #computerscience #programmers #learnsql #codingbootcamp #tech #sqlserver #codingtips #genztech",
+SQL143,Interview Prep,Top 3 Products,,Part 143 | Top 3 Products,"Top N products per category interview question solved! 🚀
+
+✅ PARTITION BY category-wise groups banata hai
+✅ DENSE_RANK() ties ke baad gaps nahi chhodta (1, 1, 2)
+✅ CTE ya Subquery use karo kyunki Window functions WHERE mein directly allow nahi hote
+✅ Filter karo WHERE rnk <= N se
+
+SQL Series · Part 143
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #denserank #windowfunctions #sqlqueries #dataanalytics #datascience #softwareengineering #learnsql #codingtips #techreels #interviewprep",

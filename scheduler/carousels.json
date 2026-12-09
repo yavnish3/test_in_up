@@ -2128,5 +2128,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL143": {
+  "caption": "Top 3 products? DENSE_RANK use karo 🏆\n\nIs post mein:\n✅ Top N per group problem\n✅ DENSE_RANK logic\n✅ PARTITION BY ka kamaal\n✅ Query breakdown aur result\n\nSQL Series · Part 143\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #dataanalysis #windowfunctions #denserank #learnsql #sqltips #sqltutorial #coding #programming #datascientist #dataanalyst #database #mysql #postgresql #interviewprep #the30secdev #backend #sqlinhindi #techhindi #sqlqueries #topn #analytics #businessintelligence #jobs #career #engineer #software #developer #data",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
