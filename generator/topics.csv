@@ -144,3 +144,4 @@ SQL142,Transactions,SAVEPOINT,"SAVEPOINT = Transaction ka checkpoint, ROLLBACK T
 SQL143,Interview Prep,Top 3 Products,"DENSE_RANK ties handle karta hai, PARTITION BY se groups bante hain, CTE use karke query filter karo, Top N ke liye rnk <= N lagao",
 SQL144,Database Design,SQL vs NoSQL,"SQL = Structured, NoSQL = Flexible 🔄, SQL uses tables, NoSQL uses JSON 📄, SQL = Vertical, NoSQL = Horizontal scaling 📈, ACID (SQL) vs BASE (NoSQL) logic ⚖️",
 SQL145,Database Design,OLTP vs OLAP,"OLTP = Live Data (Fast Writes) ⚡, OLAP = History (Fast Reads) 📈, OLTP simple, OLAP complex queries, ETL inke beech ki kadi hai 🌉",
+SQL146,Interview Prep,Recent Order,"ROW_NUMBER() se rank do, PARTITION BY customer group, ORDER BY date DESC for latest, WHERE rn=1 to filter winner",
