@@ -12,7 +12,7 @@
   "SQL097",
   "SQL098"
  ],
- "last_run": "2026-12-09 21:25 IST",
+ "last_run": "2026-12-09 23:54 IST",
  "notified": [],
  "qa_seen": [
   "SQL082:none",
@@ -82,6 +82,7 @@
   "SQL142:055ec7f7b858",
   "SQL143:59e460679bfb",
   "SQL144:9ff08be3f87d",
-  "SQL145:49385f104cd9"
+  "SQL145:49385f104cd9",
+  "SQL146:ce5da481d508"
  ]
 }
