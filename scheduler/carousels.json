@@ -2143,5 +2143,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL144": {
+  "caption": "SQL ya NoSQL? Confuse mat ho bhai ⚔️\n\nIs post mein:\n✅ SQL vs NoSQL ka main difference\n✅ Schema aur Data format\n✅ Vertical vs Horizontal Scaling\n✅ ACID vs BASE properties\n✅ Kaunsa kab use karein\n\nSQL Series · Part 144\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #nosql #mongodb #mysql #database #postgresql #dbms #backend #coding #sqlinhindi #learnsql #dataanalyst #datascience #programming #softwareengineer #bigdata #techhindi #sqlqueries #fullstack #webdevelopment #datadesign #systemdesign #acidproperties #scalability #json #developer #databasemanagement #interviewprep #dataengineering #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
