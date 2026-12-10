@@ -516,6 +516,8 @@ def main():
         topic = None
         if os.path.exists(prev_file):
             topic = json.load(open(prev_file, encoding="utf-8")).get("next")
+            if "--preview" not in args:
+                topic = fix_promised_next(last, part, topic)
 
         c = make_post(pid, part, topic)
         if "--preview" in args:
@@ -569,6 +571,45 @@ def make_reel_for(c):
 
 
 FIX_QUEUE = os.path.join(SCHED, "fix_queue.json")
+
+
+def fix_promised_next(last, part, topic):
+    """From SQL152 every post is an interview question. If the previous post (made by older code) promised a
+    non-interview "Next", switch it to the planned question: patch its JSON + captions and re-render its slides."""
+    if part < ALL_INTERVIEW_FROM or not topic or topic in PLANNED_NAMES:
+        return topic
+    want = planned_next(part - 1)
+    if not want or want == topic:
+        return topic
+    with open(os.path.join(SCHED, "posted_posts.csv"), encoding="utf-8") as f:
+        if last in {r["id"] for r in csv.DictReader(f)}:
+            return topic  # already on Instagram: keep its promise
+    path = os.path.join(CONTENT, f"{last}.json")
+    c = json.load(open(path, encoding="utf-8"))
+    c["next"] = want
+    c["caption"] = c.get("caption", "").replace(topic, want)
+    json.dump(c, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    data = carousels()
+    if last in data:
+        data[last]["caption"] = data[last]["caption"].replace(topic, want)
+        json.dump(data, open(CAROUSELS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    rows = list(csv.reader(open(REELS_CSV, encoding="utf-8-sig")))
+    for r in rows[1:]:
+        if r and r[0] == last:
+            r[5] = r[5].replace(topic, want)
+    with open(REELS_CSV, "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows(rows)
+    try:
+        q = json.load(open(FIX_QUEUE, encoding="utf-8"))
+    except (OSError, ValueError):
+        q = {}
+    q.setdefault("carousels", [])
+    if last not in q["carousels"]:
+        q["carousels"].append(last)
+    json.dump(q, open(FIX_QUEUE, "w", encoding="utf-8"), indent=1)
+    fix_flagged_carousels()
+    print(f"{last}: 'Next' changed from {topic!r} to the planned interview question {want!r}", flush=True)
+    return want
 
 
 def fix_flagged_carousels():
