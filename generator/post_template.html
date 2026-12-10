@@ -99,6 +99,11 @@ tr.hl td{background:var(--acc,var(--yellow))}
 .ab .fb{position:absolute;left:64px;right:64px;bottom:84px;height:92px;background:var(--ink);color:#fff;border-radius:28px;box-shadow:7px 7px 0 var(--acc,var(--yellow));display:flex;align-items:center;justify-content:center;gap:18px;font:800 46px var(--head)}
 .ab .fb span{color:var(--acc,var(--yellow))}
 .ab .st2{position:absolute;right:60px;top:150px;transform:rotate(8deg);background:var(--pink)}
+#s.ivd .cv .hk,#s.ivd .cv .tp,#s.ivd .hdl{color:#111}
+#s.ivd .cv .hk .mk:after{background:#fff}
+#s.ivd .cv .tp .tn{background:#111;color:#FFD23F}
+#s.ivd .cv .stk{background:#fff!important}
+#s.iv .ivstamp{background:var(--stamp,#FF3B3B)}
 </style></head>
 <body><div id="s"></div>
 <script>
@@ -177,8 +182,25 @@ window.renderSlide = (P, i) => {
   const IV = P.interview || P.module === 'Interview Prep';
   const T = IV ? ['#FF3B3B', '#FFF4EC', '#FFE3E3'] : THEMES[(P.part - 1) % THEMES.length];
   s.style.setProperty('--acc', T[0]);
-  const BG = { cover: IV ? 'linear-gradient(135deg,#6D28D9 0%,#C026D3 55%,#F43F5E 100%)' : T[0], mistake: '#FFE3E3', recap: '#E6FBC4', about: T[2] };
-  if (IV && sl.type === 'cover') s.className = 'iv';
+  // interview covers rotate through Gen Z colours, a new one every post (user 2026-12-10); [background, dark text?, stamp colour]
+  const IVC = [
+    ['linear-gradient(135deg,#6D28D9 0%,#C026D3 55%,#F43F5E 100%)', 0, '#FF3B3B'],
+    ['#FF3B3B', 0, '#111111'],
+    ['#FFD23F', 1, '#FF3B3B'],
+    ['#2F5BFF', 0, '#FF3B3B'],
+    ['linear-gradient(135deg,#FF8A00 0%,#FF2D7A 100%)', 0, '#111111'],
+    ['linear-gradient(135deg,#06B6D4 0%,#3B82F6 100%)', 0, '#FF3B3B'],
+    ['#B8F35A', 1, '#FF3B3B'],
+    ['#FF4FA3', 0, '#111111'],
+    ['linear-gradient(135deg,#10B981 0%,#065F46 100%)', 0, '#FF3B3B'],
+    ['#FF9F45', 1, '#111111'],
+  ];
+  const IC = IVC[P.part % IVC.length];
+  const BG = { cover: IV ? IC[0] : T[0], mistake: '#FFE3E3', recap: '#E6FBC4', about: T[2] };
+  if (IV && sl.type === 'cover') {
+    s.className = IC[1] ? 'iv ivd' : 'iv';
+    s.style.setProperty('--stamp', IC[2]);
+  }
   if (IV) s.classList.add('ivx');
   s.style.background = BG[sl.type] || T[1];
   const pn = String(P.part).padStart(2, '0');
