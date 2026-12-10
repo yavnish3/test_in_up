@@ -147,3 +147,4 @@ SQL145,Database Design,OLTP vs OLAP,"OLTP = Live Data (Fast Writes) ⚡, OLAP = 
 SQL146,Interview Prep,Recent Order,"ROW_NUMBER() se rank do, PARTITION BY customer group, ORDER BY date DESC for latest, WHERE rn=1 to filter winner",
 SQL147,Advanced Basics,CASE statement,"CASE = SQL ka IF-ELSE logic, WHEN/THEN/ELSE/END structure, New column banane ke kaam aata, ELSE na ho toh NULL return",
 SQL148,Interview Prep,Salary Hikes,"LAG() se pichli row ki value milti hai, PARTITION BY se har employee alag hua, Hike formula: (curr - prev) * 100.0 / prev, IS NOT NULL se pehla base year hatao",
+SQL149,Introduction,CHAR vs VARCHAR,"CHAR fixed, VARCHAR variable, CHAR speed, VARCHAR storage, Fixed data? Use CHAR ✅, Flexible data? Use VARCHAR ✅",

@@ -2218,5 +2218,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL149": {
+  "caption": "CHAR vs VARCHAR: [[Length]] ka chakkar, babu bhaiya 📏\n\nIs post mein:\n✅ CHAR fixed length storage\n✅ VARCHAR flexible storage\n✅ Memory mein storage ka farq\n✅ Kab kaunsa use karna hai\n\nSQL Series · Part 149\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlchar #sqlvarchar #sqldatatypes #sqlinhindi #learnsql #dataanalyst #datascience #coding #sqlforbeginners #programming #database #mysql #postgresql #sqlserver #techhindi #codewithhindi #dbms #sqlinterview #backend #developer #dataskills #storage #efficiency #interviewprep #softwareengineer #codinglife #sqlqueries #fullstack #dataengineer",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
