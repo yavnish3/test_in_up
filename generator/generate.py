@@ -274,7 +274,8 @@ QTYPE_TEXT = {
     "difference": ('an INTERVIEW DIFFERENCE QUESTION ("A vs B"): what the interviewer asks, a side-by-side'
                    ' "compare" slide, the key differences point by point, one small query / table example showing'
                    ' each side, when to use which, and a 2-line answer to say in the interview.'),
-    "definition": ('an INTERVIEW DEFINITION QUESTION ("What is X?"): a crisp one-line definition, a simple real'
+    "definition": ('an INTERVIEW DEFINITION QUESTION ("What is X?"): the FIRST slide after the cover gives the crisp'
+                   ' one-line definition (never later), then a simple real'
                    ' example with a small table or query, the types / rules if any, a common wrong answer, and a'
                    ' 2-line answer to say in the interview.'),
 }

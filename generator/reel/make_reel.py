@@ -88,8 +88,8 @@ Language: simple, clear Hinglish, the voice is a young FEMALE creator (feminine 
 
 INTERVIEW "qtype" (in the post): "difference" = an "A vs B" interview question -> one of b2-b4 is a "compare"
   of both sides and a "demo" / "code" shows each side on real rows, end with the 2-line interview answer;
-  "definition" = a "What is X?" interview question -> b1 gives the crisp definition (no need for a define card if
-  the voice says it), then a real example ("demo" / "code" / "flow"), then the 2-line interview answer.
+  "definition" = a "What is X?" interview question -> b1 STARTS with the crisp definition in its first sentence
+  ("<X> matlab ...") and shows it on a "define" card right then, then a real example ("demo" / "code" / "flow"), then the 2-line interview answer.
 INTERVIEW QUERY REELS (the post has "interview": true and qtype "query" or no qtype): the QUERY is the hero - one of b2-b4 must WRITE the full
   query line by line ("query", what + why of every clause), and a live "demo" dry run usually makes it click.
 QUERY TOPICS: if the topic is an interview question / a query to write, the query is the hero.
@@ -107,7 +107,7 @@ Use your OWN fresh example (new table / story / numbers), but the reel MUST TEAC
 e.g. for SQL injection show the attacker's input, the query it turns into, and why that returns
 every row. A viewer who only watches the reel must understand as much as the carousel reader.
 DEFINITION (only when it helps): if the topic is a term the viewer may not know (a concept / jargon like
-"Covering Index", "ACID", "UPSERT"), b1 defines it in one simple line ("<topic> matlab ...") with the "define"
+"Covering Index", "ACID", "UPSERT"), b1 defines it in its FIRST sentence ("<topic> matlab ...") with the "define"
 visual. If the topic explains itself (an interview question, a familiar command, a "vs" comparison), SKIP the
 definition card: b1 goes straight into the problem / story with the visual that fits best.
 
@@ -443,6 +443,25 @@ def auto_cues(b, i):
         used.add(key)
 
 
+def fix_define(b):
+    """A definition card shows up when the definition is SPOKEN (user 2026-12-10): the term on the word before
+    "matlab"/"yaani" (or where the term is said), the meaning right after it - never late in the beat."""
+    v = b.get("visual") or {}
+    if v.get("type") != "define":
+        return
+    raw = b["cap"].split()
+    if not raw:
+        return
+    n = [re.sub(r"[^a-z0-9]", "", w.lower()) for w in raw]
+    k = next((i for i, w in enumerate(n) if w in ("matlab", "yaani", "yani", "means", "definition")), None)
+    if k is None:
+        term = [re.sub(r"[^a-z0-9]", "", w.lower()) for w in str(v.get("term", "")).split()]
+        k = next((i for i, w in enumerate(n) if term and w == term[0]), 0)
+        v["at"], v["meaning_at"] = raw[k], raw[min(k + 2, len(raw) - 1)]
+    else:
+        v["at"], v["meaning_at"] = raw[max(0, k - 1)], raw[min(k + 1, len(raw) - 1)]
+
+
 def fix_demo(b):
     """Make a beat's demo watchable without another AI round: a b2 'table' becomes a live demo (rows appear
     one by one), 2-step demos get a closing highlight, and step words follow the order they are spoken."""
@@ -639,6 +658,8 @@ def check_script(sc, post):
         b1["visual"] = {"type": "define", "term": post.get("topic", "")[:24],
                         "meaning": " ".join(words[:14])[:80], "at": words[0] if words else "",
                         "meaning_at": words[min(3, len(words) - 1)] if words else ""}
+    for b in beats:
+        fix_define(b)
     keys = r"\b(matlab|yaani|yani|means|kehte|definition|ka matlab)\b"
     if post.get("interview"):
         keys = keys[:-3] + r"|nikalna|nikalo|nikaalna|dhundhna|dhundho|find|chahiye|sawaal|problem|question)\b"
