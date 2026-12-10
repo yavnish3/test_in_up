@@ -1367,3 +1367,17 @@ SQL Series · Part 147
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #casestatements #sqlqueries #backend #codingtips #programming #interviewprep #datacleaning #sqltutorial #hinglish #sqlforbeginners #dbms #mysql #postgresql #Rohit #Amit #Sneha #the30secdev #techtips #genztech #logic #codinglife #softwareengineer #dataanalytics #sqlserver #codingbootcamp #learntocode #itjobs #techindia",
+SQL148,Interview Prep,Salary Hikes,,Part 148 | Salary Hikes,"Kisko mila sabse zyada hike? 💼
+
+Appraisal season ke interview sawaal ka best solution: SQL LAG() function! ⚡
+
+✅ LAG() se pichli row ki value milti hai
+✅ PARTITION BY se har employee alag hua
+✅ Hike formula: (curr - prev) * 100.0 / prev
+✅ IS NOT NULL se pehla base year hatao
+
+SQL Series · Part 148
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #interviewtips #sqlqueries #dataanalytics #backend #codinglife #techindia #hinglish #windowfunctions #career #jobs #developer #mysql #postgresql",
