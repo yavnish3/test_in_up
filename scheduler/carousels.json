@@ -2248,5 +2248,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL151": {
+  "caption": "Monthly revenue report nikalna hai? 💰\n\nIs post mein:\n✅ Date se month extract karna\n✅ SUM() aggregate ka use\n✅ GROUP BY month logic\n✅ Real data dry run\n✅ Interview ready answer\n\nSQL Series · Part 151\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #monthlyrevenue #learnsql #sqltutorial #dataanalytics #sqlinterview #mysql #postgresql #coding #dataanalyst #datascience #businessintelligence #reportingsql #database #sqlforbeginners #sqltips #backend #programming #hindi #hinglish #dataengineering #interviewprep #sqlskills #query #groupbysql #datesql #sumsql #the30secdev #sqlcoding",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

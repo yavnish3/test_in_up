@@ -1405,3 +1405,17 @@ SQL Series · Part 150
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #SQL #Database #MySQL #PostgreSQL #DataScience #DataAnalytics #Backend #WebDev #Coding #LearnSQL #IndiaTech #GenZCode #NoCap #SqlTips #DateTime #SQLQuery",
+SQL151,Interview Prep,Monthly Revenue,,Part 151 | Monthly Revenue,"Monthly Revenue report? [[SUM + GROUP BY]] 💰
+
+Interviews mein aksar pucha jata hai aggregation ka logic. Date se month extract karna mat bhoolna warna report bigad jayegi! 🗓️
+
+✅ DATE_FORMAT(date, '%Y-%m') se month nikalo
+✅ SUM(amount) se total kamai
+✅ GROUP BY month se bundles banao
+✅ ORDER BY se sequence set karo
+
+SQL Series · Part 151
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #mysql #postgresql #coding #softwareengineering #backend #interviewprep #monthlyrevenue #groupby #sqlqueries #techindia #hindi #hinglish #30secdev",
