@@ -69,7 +69,7 @@ tr.hl td{background:var(--acc,var(--yellow))}
 #s.iv .cv .hk,#s.iv .cv .tp{color:#fff}
 #s.iv .cv .hk{top:262px}
 #s.iv .cv .stk{bottom:300px!important}
-#s.iv .cv .hk .mk:after{background:#FF3B3B}
+#s.iv .cv .hk .mk:after{background:#111}
 #s.iv .cv .tp .tn{background:#FFD23F;color:#111}
 .ivstamp{position:absolute;left:64px;top:140px;font:800 34px var(--head);color:#fff;background:#FF3B3B;border:5px solid #fff;padding:12px 26px;border-radius:16px;transform:rotate(-3deg);box-shadow:8px 8px 0 #FFD23F;letter-spacing:.02em}
 .cv .tp .tn{font:800 40px var(--head);background:var(--ink);color:var(--yellow);padding:12px 26px;border-radius:18px;transform:rotate(-1.5deg)}
@@ -177,7 +177,7 @@ window.renderSlide = (P, i) => {
   const IV = P.interview || P.module === 'Interview Prep';
   const T = IV ? ['#FF3B3B', '#FFF4EC', '#FFE3E3'] : THEMES[(P.part - 1) % THEMES.length];
   s.style.setProperty('--acc', T[0]);
-  const BG = { cover: IV ? '#111111' : T[0], mistake: '#FFE3E3', recap: '#E6FBC4', about: T[2] };
+  const BG = { cover: IV ? 'linear-gradient(135deg,#6D28D9 0%,#C026D3 55%,#F43F5E 100%)' : T[0], mistake: '#FFE3E3', recap: '#E6FBC4', about: T[2] };
   if (IV && sl.type === 'cover') s.className = 'iv';
   if (IV) s.classList.add('ivx');
   s.style.background = BG[sl.type] || T[1];
