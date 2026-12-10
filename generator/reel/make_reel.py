@@ -86,7 +86,11 @@ Language: simple, clear Hinglish, the voice is a young FEMALE creator (feminine 
 "batati hoon", "samjhati hoon"). Friendly and modern, but at most ONE light word like
 "yaar" or "bhai" in the whole beat; no slang like "no cap", "fr", "bestie", "it's giving".
 
-INTERVIEW QUERY REELS (the post has "interview": true): the QUERY is the hero - one of b2-b4 must WRITE the full
+INTERVIEW "qtype" (in the post): "difference" = an "A vs B" interview question -> one of b2-b4 is a "compare"
+  of both sides and a "demo" / "code" shows each side on real rows, end with the 2-line interview answer;
+  "definition" = a "What is X?" interview question -> b1 gives the crisp definition (no need for a define card if
+  the voice says it), then a real example ("demo" / "code" / "flow"), then the 2-line interview answer.
+INTERVIEW QUERY REELS (the post has "interview": true and qtype "query" or no qtype): the QUERY is the hero - one of b2-b4 must WRITE the full
   query line by line ("query", what + why of every clause), and a live "demo" dry run usually makes it click.
 QUERY TOPICS: if the topic is an interview question / a query to write, the query is the hero.
 Use this plan: b1 = the sample data ("table") and what we must find; b2 = ONE "query" walkthrough with
@@ -391,6 +395,7 @@ def ask_script(post, feedback=None, previous=None, attempt=1):
     prompt = (style() + "\nThe post (carousel content) this reel is about:\n"
               + json.dumps({"part": post["part"], "topic": post["topic"], "hook": post["hook"],
                             "next": post.get("next"), "interview": bool(post.get("interview")),
+                            "qtype": post.get("qtype") or ("query" if post.get("interview") else None),
                             "must_teach": must_teach(post), "slides": slides,
                             "mistake": {**post["slides"][6], "targets": targets(post["slides"][6])},
                             "recap": {**post["slides"][7], "targets": targets(post["slides"][7])}},
@@ -657,7 +662,10 @@ def check_script(sc, post):
     if not practical:
         raise ValueError('make it practical: at least one of b2-b4 must show real SQL working - a live "demo", '
                          'a typed "query" walkthrough, or "code" with its real output')
-    if post.get("interview") and "query" not in kinds[1:4]:
+    qt = post.get("qtype") or "query"
+    if post.get("interview") and qt == "difference" and "compare" not in kinds[1:4]:
+        raise ValueError('difference interview reel: one of b2-b4 must be a "compare" of both sides')
+    if post.get("interview") and qt == "query" and "query" not in kinds[1:4]:
         raise ValueError('interview reel: one of b2-b4 must be the "query" walkthrough (write the full query line by line)')
     for b in beats[2:5]:
         if b.get("visual", {}).get("type") == "query" and len(b["cap"].split()) < 28:

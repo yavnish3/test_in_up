@@ -239,6 +239,9 @@ def ask_gemini(prompt):
 
 
 INTERVIEW_SLOTS = {1, 3}  # part % 5: 2 of every 5 topics (about 2 a day) are interview query questions
+# user 2026-12-10: from SQL152 EVERY post is an interview question, cycle per 5 parts: 3 query, 1 difference, 1 definition
+ALL_INTERVIEW_FROM = 152
+QTYPE_CYCLE = ["query", "query", "difference", "query", "definition"]  # index = (part - 151) % 5
 
 
 # Planned topics (user's list, 2026-11-29): important beginner/intermediate topics, taken in order.
@@ -252,6 +255,34 @@ PLANNED_CONCEPTS = ["COUNT(*) vs COUNT", "NULL in Aggregates", "ORDER BY 2 Colum
 PLANNED_INTERVIEW = ["No-Order Customers", "Above Dept Average", "Dept Count with 0", "Customer 1st Order",
                      "YoY Growth %", "Find Missing IDs", "Median Salary", "Odd / Even Rows", "Swap Gender",
                      "Pass All Subjects"]
+# most-asked interview questions not covered yet (user 2026-12-10), in order; type must match the slot
+PLANNED_QUESTIONS = [
+    ("query", "2nd Highest per Dept"), ("difference", "Primary vs Foreign Key"), ("query", "Products Never Sold"),
+    ("definition", "What is Deadlock"), ("query", "Managers with 5+ Reports"), ("query", "Bought All Products"),
+    ("difference", "JOIN vs Subquery"), ("query", "Rising Temperature"), ("definition", "Candidate & Super Key"),
+    ("query", "Highest Avg Salary Dept"), ("query", "Repeat Customers"), ("difference", "CTE vs Temp Table"),
+    ("query", "Same Salary Employees"), ("definition", "Isolation Levels"), ("query", "Request Accept Rate"),
+    ("query", "Top Category per Month"), ("difference", "Clustered vs Non-Clust."), ("query", "Students & Exams"),
+    ("definition", "What is a Cursor"), ("query", "Last Person in Bus"), ("query", "Price on a Date"),
+    ("difference", "ISNULL vs COALESCE"), ("query", "Biggest Single Number"), ("definition", "Dirty Read"),
+    ("query", "Tree Node Type"), ("query", "Employee Hierarchy"), ("difference", "View vs Table"),
+    ("query", "Exchange Seats"), ("definition", "Types of Constraints")]
+PLANNED_NAMES = [n for _, n in PLANNED_QUESTIONS]
+QTYPE_TEXT = {
+    "query": ('an INTERVIEW QUERY QUESTION ("write a query"): one real SQL interview problem - the sample table(s),'
+              ' what we must find, the FULL query, a clause-by-clause breakdown and the exact result rows.'),
+    "difference": ('an INTERVIEW DIFFERENCE QUESTION ("A vs B"): what the interviewer asks, a side-by-side'
+                   ' "compare" slide, the key differences point by point, one small query / table example showing'
+                   ' each side, when to use which, and a 2-line answer to say in the interview.'),
+    "definition": ('an INTERVIEW DEFINITION QUESTION ("What is X?"): a crisp one-line definition, a simple real'
+                   ' example with a small table or query, the types / rules if any, a common wrong answer, and a'
+                   ' 2-line answer to say in the interview.'),
+}
+QTYPE_NEXT = {
+    "query": 'a real SQL interview "write a query" question (e.g. "Duplicate Emails", "Dept Top Earner")',
+    "difference": 'a classic SQL interview "A vs B" difference question (e.g. "DELETE vs TRUNCATE")',
+    "definition": 'a classic SQL interview "What is X?" definition question (e.g. "What is a Cursor")',
+}
 
 
 def planned_next(part, current_topic=""):
@@ -265,12 +296,20 @@ def planned_next(part, current_topic=""):
                 done.add(base(json.load(open(os.path.join(CONTENT, name), encoding="utf-8")).get("next")))
             except (OSError, ValueError):
                 pass
+    if part + 1 >= ALL_INTERVIEW_FROM:  # a skipped (already covered) planned question is simply passed over
+        want = qtype(part + 1)
+        return next((n for t, n in PLANNED_QUESTIONS if t == want and base(n) not in done), None)
     pool = PLANNED_INTERVIEW if is_interview(part + 1) else PLANNED_CONCEPTS
     return next((t for t in pool if base(t) not in done), None)
 
 
 def is_interview(part):
-    return part % 5 in INTERVIEW_SLOTS
+    return part >= ALL_INTERVIEW_FROM or part % 5 in INTERVIEW_SLOTS
+
+
+def qtype(part):
+    """query / difference / definition for an interview post (always "query" before SQL152)."""
+    return QTYPE_CYCLE[(part - 151) % 5] if part >= ALL_INTERVIEW_FROM else "query"
 
 
 def build_prompt(pid, part, topic, feedback=None, previous=None):
@@ -285,12 +324,14 @@ def build_prompt(pid, part, topic, feedback=None, previous=None):
             f'so keep EXACTLY this topic name).' if topic
             else "Choose the best next topic yourself (not in the covered list).")
     if is_interview(part):
-        want += (" This is an INTERVIEW QUERY QUESTION post (module \"Interview Prep\"): one real SQL interview"
-                 " problem - the sample table(s), what we must find, the FULL query, a clause-by-clause breakdown"
-                 " and the exact result rows.")
+        want += f' This is {QTYPE_TEXT[qtype(part)]} (module "Interview Prep").'
     planned = planned_next(part, topic or "")
     if planned:
         want += f' "next" MUST be exactly "{planned}".'
+    elif part + 1 >= ALL_INTERVIEW_FROM:
+        want += (f' "next" MUST be {QTYPE_NEXT[qtype(part + 1)]}, <= 22 chars, one that is asked OFTEN in interviews'
+                 ' and NOT covered yet. Only if no popular new one is left: a harder follow-up of a covered'
+                 ' interview question with its own new name (it becomes a revisit, deeper material only).')
     elif is_interview(part + 1):
         want += (' "next" MUST be the title of a real SQL INTERVIEW QUERY question (<= 18 chars, e.g. "Duplicate'
                  ' Emails", "Consecutive Logins", "Dept Top Earner"), not covered yet.')
@@ -339,6 +380,7 @@ def validate(c, pid, part, promised=None):
     if is_interview(part):
         c["interview"] = True
         c["module"] = "Interview Prep"
+        c["qtype"] = qtype(part)
     if part > 81 and c.get("caption"):
         c["caption"] = re.sub(r"(Part\s*\d+)\s*/\s*81\b", r"\1", c["caption"])
     c["id"], c["part"] = pid, part
@@ -375,7 +417,7 @@ def validate(c, pid, part, promised=None):
         raise ValueError(f"unknown slide types {bad}")
     rows = topics()
     rv = c.get("revisit_of") or None
-    if promised and promised in PLANNED_CONCEPTS + PLANNED_INTERVIEW:  # a planned topic keeps its exact name
+    if promised and promised in PLANNED_CONCEPTS + PLANNED_INTERVIEW + PLANNED_NAMES:  # a planned topic keeps its exact name
         c["topic"], c["revisit_of"] = promised, None
         return c
     if promised:
