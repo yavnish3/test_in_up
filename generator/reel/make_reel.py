@@ -1049,11 +1049,18 @@ async def capture(scene, out_mp4, cover_jpg, dur):
 OUTRO = 2.2
 
 
+TAIL = 0.6
+
+
 def add_outro(tl):
-    """Extra seconds after the voice: a 'screenshot le lo' cheat sheet, then a cut back to the hook (loop)."""
-    if "outro" not in tl:
-        tl["outro"] = round(tl["duration"], 3)
-        tl["duration"] = round(tl["duration"] + OUTRO, 3)
+    """No outro any more (user 2026-12-10: no 'screenshot le lo' sheet, no cut back to the hook frame).
+    The reel ends on the recap with a short tail after the last word; an old outro is removed on --rerender."""
+    if "outro" in tl:
+        tl["duration"] = round(tl.pop("outro") + TAIL, 3)
+        tl["tail"] = True
+    elif not tl.get("tail"):
+        tl["duration"] = round(tl["duration"] + TAIL, 3)
+        tl["tail"] = True
     return tl
 
 
