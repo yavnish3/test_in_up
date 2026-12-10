@@ -25,13 +25,18 @@ async def _render(c, out_root):
     warn = []
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        pg = await b.new_page(viewport={"width": 1080, "height": 1080})
+        pg = await b.new_page(viewport={"width": 1080, "height": 1350})
         await pg.goto("file://" + TEMPLATE)
         await pg.evaluate("document.fonts.ready.then(() => true)")
         await pg.wait_for_timeout(600)
         for i in range(10):
             r = await pg.evaluate("([P,i]) => window.renderSlide(P,i)", [c, i])
             issues = await pg.evaluate("() => window.checkLayout()")
+            if i == 0 and any(".emo" in x and ".hk" in x for x in issues):  # cover emoji touches the hook: drop it
+                c["slides"][0].pop("sticker", None)
+                r = await pg.evaluate("([P,i]) => window.renderSlide(P,i)", [c, i])
+                issues = await pg.evaluate("() => window.checkLayout()")
+                print("  cover: emoji removed (it touched the hook)", flush=True)
             if i == 0 and any(".stk" in x for x in issues):  # cover sticker hits the hook: drop the sticker
                 c["slides"][0]["nostk"] = True
                 r = await pg.evaluate("([P,i]) => window.renderSlide(P,i)", [c, i])

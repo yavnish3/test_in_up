@@ -137,8 +137,8 @@ Rules:
 - "who" labels: SIMPLE BHASHA MEIN, BHAI TIP 💡, PRO MOVE, FUN FACT, INTERVIEW TIP, DHYAAN DO.
 - Formatting: [[word]] = highlighted words in titles/hook (1 per title),
   **bold** for key words in points/notes. Max 1 emoji per point.
-- KEEP IT SHORT so it fits 1080x1080 slides:
-  hook <= 45 chars with SHORT words (big cover font) and [[only 1-2 short words]],
+- KEEP IT SHORT so it fits 1080x1350 slides:
+  hook <= 40 chars, MAX 3 short lines on the cover, SHORT words (big cover font) and [[only 1-2 short words]],
   topic <= 22 chars, title <= 28 chars, each point <= 48 chars, note <= 80 chars,
   code <= 9 lines and <= 32 chars per line, table <= 4 columns and <= 4 rows,
   cell <= 12 chars, compare points <= 22 chars, mistake wrong/right <= 70 chars.
