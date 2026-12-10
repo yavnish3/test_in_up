@@ -2263,5 +2263,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL152": {
+  "caption": "Har dept ka [[2nd]] ameer banda dhoondo! 💸\n\nIs post mein:\n✅ 2nd highest salary per dept query\n✅ DENSE_RANK() ka real magic\n✅ Ties handle karne ka logic\n✅ Dry run with sample table\n✅ Interview tips for ranking queries\n\nSQL Series · Part 152\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #2ndhighestsalary #learnsql #sqlinhindi #dataanalytics #sqlqueries #mysql #postgresql #windowfunctions #denserank #interviewprep #coding #the30secdev #sqlforbeginners #dataengineer #sqlquery #sqltricks #dbms #backend #datascience #dataanalyst #programming #techindia #sqlserver #database #query #sqlquestions #sqlchallenge #sqlpro",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

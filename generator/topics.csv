@@ -150,3 +150,4 @@ SQL148,Interview Prep,Salary Hikes,"LAG() se pichli row ki value milti hai, PART
 SQL149,Introduction,CHAR vs VARCHAR,"CHAR fixed, VARCHAR variable, CHAR speed, VARCHAR storage, Fixed data? Use CHAR ✅, Flexible data? Use VARCHAR ✅",
 SQL150,Introduction,DATE vs DATETIME,"DATE = Sirf din, DATETIME = Din + Time, Storage ka dhyan rakho, CURRENT_DATE & NOW()",
 SQL151,Interview Prep,Monthly Revenue,"Date se month extract karna zaroori hai, SUM(amount) se total kamai nikalti hai, GROUP BY month bundles banata hai, ORDER BY report ko sequence mein rakhta hai",
+SQL152,Interview Prep,2nd Highest per Dept,"DENSE_RANK() ties ke liye best hai, PARTITION BY se groups split karo, ORDER BY DESC se highest salary 1st, WHERE rnk = 2 se runner-up nikalenge",

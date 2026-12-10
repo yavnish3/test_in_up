@@ -1419,3 +1419,16 @@ SQL Series · Part 151
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #dataanalytics #mysql #postgresql #coding #softwareengineering #backend #interviewprep #monthlyrevenue #groupby #sqlqueries #techindia #hindi #hinglish #30secdev",
+SQL152,Interview Prep,2nd Highest per Dept,,Part 152 | 2nd Highest per Dept,"Har dept ka 2nd ameer banda dhoondo! 💰
+
+Interview mein ye query bohot puchte hain. Ties handle karne ke liye DENSE_RANK() use karna seekho bro!
+
+✅ DENSE_RANK() ties handle karta hai
+✅ PARTITION BY groups banata hai
+✅ WHERE filter ke liye CTE use karo
+
+SQL Series · Part 152
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datascience #coding #programming #interviewtips #techhindi #sqlqueries #backend #developer #internship #placement #the30secdev #mysql #postgresql #windowfunctions #analytics",
