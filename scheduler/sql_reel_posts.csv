@@ -1381,3 +1381,27 @@ SQL Series · Part 148
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #interviewtips #sqlqueries #dataanalytics #backend #codinglife #techindia #hinglish #windowfunctions #career #jobs #developer #mysql #postgresql",
+SQL149,Introduction,CHAR vs VARCHAR,,Part 149 | CHAR vs VARCHAR,"CHAR vs VARCHAR: Length ka chakkar hamesha phansata hai! 🔒🎈
+
+Kaunsa kab use karein?
+✅ CHAR: Jab data ki length fixed ho (Pincodes, Gender, ISO Codes)
+✅ VARCHAR: Jab data ki length badalti ho (Names, Emails, Addresses)
+✅ Storage: VARCHAR space save karta hai, CHAR padding se waste karta hai
+
+SQL Series · Part 149
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #webdevelopment #codingtips #interviewtips #mysql #postgresql #charvsvarchar #softwareengineering #dbms #sqlqueries #fullstack #internshiptips #datastructures #codingbootcamp #genztech #hinglish #the30secdev #rahul #amit #priya #storage #performance",
+SQL150,Introduction,DATE vs DATETIME,,Part 150 | DATE vs DATETIME,"Swiggy tumhara order kab nikala, ye data SQL mein kaise store hota hai? 👀
+
+✅ DATE = Sirf din (3 bytes only)
+✅ DATETIME = Din + Time (Detailed)
+✅ Optimization: Use based on need
+✅ CURRENT_DATE vs NOW()
+
+SQL Series · Part 150
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#SQL #Database #MySQL #PostgreSQL #DataScience #DataAnalytics #Backend #WebDev #Coding #LearnSQL #IndiaTech #GenZCode #NoCap #SqlTips #DateTime #SQLQuery",
