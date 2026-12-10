@@ -91,9 +91,34 @@ You write Instagram carousel posts for "The 30 sec developers" (@the30secdev), a
 Language: friendly desi Hinglish (Roman script), like a dost explaining. Words like
 "bole toh", "yaar", "bhai", "simple funda", desi analogies (chai, Swiggy, cricket,
 UPI, Aadhaar...). Technical terms stay in English. Accurate SQL only.
-Query topics (interview questions / "write a query"): the query is the hero. Show the sample
-table, the FULL query on a code slide, then a breakdown slide that explains it clause by clause
-(SELECT / FROM / JOIN / ON / WHERE / GROUP BY ...), then the result table.
+TEACH SO A BEGINNER UNDERSTANDS (user 2026-12-10): never jump from the table straight to a long query.
+Every slide must teach something; a note explains WHY using the real values of the example table
+(e.g. "101 ki 2024 row: pichli salary 50000, isliye hike 20%"). No filler notes ("interview mein super hit",
+"real life problem", "pro move") - if a note teaches nothing, leave it out.
+SLIDE PLAN for a "write a query" question (slides 1-6):
+  1 concept "Sawaal" - what we must find, then "Socho:" 2-3 points = the logic in plain words, step by step
+  2 table - the sample data
+  3 code - the FULL query
+  4 concept "Breakdown" - each point = one clause + what it does WITH real values from the table
+  5 table "Dry run" - the in-between table after the key step (show the new column, e.g. prev_salary)
+  6 table "Result" - the exact answer to the hook's question (highlight the answer row); if the hook asks
+    for the top / one person, the query must return only that (LIMIT / RANK = 1), not everyone
+SLIDE PLAN for an "A vs B" difference question (slides 1-6):
+  1 concept - the question + one line for A and one line for B
+  2 table - one small example table used for both
+  3 code - A on that table + what it returns (in the note)
+  4 code - B on the same table + what it returns (in the note)
+  5 compare - A vs B key differences
+  6 concept - "Kab kya use karein" + the 2-line interview answer
+SLIDE PLAN for a "What is X?" definition question (slides 1-6):
+  1 concept - point 1 = the crisp one-line definition, then 1-2 simple points
+  2 table or code - a small real example
+  3 concept "Kaise kaam karta hai" - step by step on that example
+  4 table or code - the result / effect on the rows
+  5 concept or compare - types / rules / what it is NOT
+  6 concept - the 2-line interview answer
+Other (concept) topics: definition first, then a small example, how it works step by step on that example,
+the result, and one deeper point - same "teach with real values" rule.
 Accuracy: example tables, query and result must match each other exactly. No speed claims
 unless generally true for MySQL and PostgreSQL; prefer correctness reasons (NULL-safe, readable).
 
@@ -326,6 +351,7 @@ def build_prompt(pid, part, topic, feedback=None, previous=None):
             else "Choose the best next topic yourself (not in the covered list).")
     if is_interview(part):
         want += f' This is {QTYPE_TEXT[qtype(part)]} (module "Interview Prep").'
+        want += " Follow the SLIDE PLAN for this question type exactly."
     planned = planned_next(part, topic or "")
     if planned:
         want += f' "next" MUST be exactly "{planned}".'
@@ -377,6 +403,37 @@ def similar_topic(topic):
     return None
 
 
+FILLER = re.compile(r"super hit|real (life )?problem|interview mein (aata|pucha|poocha)|bahut (important|common)"
+                    r"|must know|game changer|life saver", re.I)
+
+
+def check_teaching(c, part):
+    """Slide plan + 'teach with real values' rules (user 2026-12-10), for the interview posts from SQL152."""
+    if part < ALL_INTERVIEW_FROM:
+        return
+    s = c["slides"]
+    for i, sl in enumerate(s[:6]):
+        if sl.get("note") and FILLER.search(sl["note"]):
+            sl.pop("note", None)  # a note that teaches nothing is dropped
+            sl.pop("who", None)
+    t = [x.get("type") for x in s[:6]]
+    qt = qtype(part)
+    if qt == "query":
+        if t[1] != "table" or t[2] != "code" or t[4] != "table" or t[5] != "table":
+            raise ValueError("query question: follow the SLIDE PLAN - 2 table (sample), 3 code (full query), "
+                             f"5 table (dry run), 6 table (result); you sent {t}")
+        hook = re.sub(r"\[\[|\]\]", "", c["hook"]).lower()
+        res = s[5]
+        if (re.search(r"sabse|\btop\b|highest|lowest|kis(ko|ne|ka)\b|kaun", hook)
+                and len(res.get("rows") or []) > 1 and not res.get("highlight")):
+            raise ValueError("the hook asks for a specific answer: the result slide must show only that answer "
+                             "(or highlight the answer row)")
+    elif qt == "difference" and "compare" not in t:
+        raise ValueError(f'difference question: one of slides 1-6 must be a "compare"; you sent {t}')
+    elif qt == "definition" and t[0] != "concept":
+        raise ValueError("definition question: slide 1 must be a concept slide that starts with the definition")
+
+
 def validate(c, pid, part, promised=None):
     if is_interview(part):
         c["interview"] = True
@@ -416,6 +473,7 @@ def validate(c, pid, part, promised=None):
     bad = [x.get("type") for x in s if x.get("type") not in SLIDE_TYPES]
     if bad:
         raise ValueError(f"unknown slide types {bad}")
+    check_teaching(c, part)
     rows = topics()
     rv = c.get("revisit_of") or None
     if promised and promised in PLANNED_CONCEPTS + PLANNED_INTERVIEW + PLANNED_NAMES:  # a planned topic keeps its exact name
