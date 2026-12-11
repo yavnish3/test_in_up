@@ -1432,3 +1432,15 @@ SQL Series · Part 152
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #datascience #coding #programming #interviewtips #techhindi #sqlqueries #backend #developer #internship #placement #the30secdev #mysql #postgresql #windowfunctions #analytics",
+SQL153,Interview Prep,Primary vs Foreign Key,,Part 153 | Primary vs Foreign Key,"PK vs FK? Interviewer ko aise samjhao 🔑
+
+✅ PK: Unique + NOT NULL + 1 per table
+✅ FK: Duplicate OK + NULL OK + Multiple OK
+✅ PK identity banata hai, FK rishta 🤝
+✅ FK hamesha doosri table ki PK ko point karta hai
+
+SQL Series · Part 153
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #primarykey #foreignkey #backend #codingtips #interviewtips #sqlqueries #programming #developer #techindia #hinglish #softwareengineering #dbms #mysql #postgresql #rdbms #schema #webdev #dataintegrity #relationaldatabase #codinglife #genztech #the30secdev #rahul #sqltutorial #learnsql #codinginterview #databasebasics #coding",

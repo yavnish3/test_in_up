@@ -2278,5 +2278,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL153": {
+  "caption": "PK vs FK? Interviewer ko aise samjhao 🔑🤝\n\nIs post mein:\n✅ PK aur FK ka asan matlab\n✅ Table example se comparison\n✅ SQL Syntax for both\n✅ Interview mein kya bole\n\nSQL Series · Part 153\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #primarykey #foreignkey #learnsql #sqlinhindi #database #dbms #coding #dataanalyst #softwareengineering #backend #mysql #postgresql #sqlserver #dataanalytics #datascience #programming #sqlqueries #interviewprep #webdevelopment #techhindi #sqlcommands #datarelationships #sqlforbeginners #dataskills #computer science #developer #codinglife #sqltricks",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
