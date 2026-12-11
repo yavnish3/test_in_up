@@ -1,0 +1,135 @@
+{
+ "id": "SQL157",
+ "part": 157,
+ "module": "Interview Prep",
+ "topic": "Bought All Products",
+ "next": "JOIN vs Subquery",
+ "hook": "[[Sab kuch]] kharida? Interview query",
+ "cover_sticker": "🛍️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Sawaal]]: Sab kharida?",
+   "sticker": "🛍️",
+   "points": [
+    "**Sawaal**: Woh customer dhoondo jisne catalog ka **har product** liya.",
+    "**Socho**: 1. Total products gino.",
+    "2. Customer ke unique items gino.",
+    "3. Jahan dono **barabar**, wahi winner! 🏆"
+   ],
+   "note": "Isse Relational Division kehte hain, FAANG interview favourite hai!",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "[[Table]] ka data",
+   "sticker": "📊",
+   "columns": [
+    "CID",
+    "PID",
+    "PROD_NAME"
+   ],
+   "rows": [
+    [
+     "1",
+     "10",
+     "Chai"
+    ],
+    [
+     "1",
+     "20",
+     "Rusk"
+    ],
+    [
+     "2",
+     "10",
+     "Chai"
+    ]
+   ],
+   "note": "Yahan total **2 products** (Chai, Rusk) hain catalog mein.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Full [[Query]]",
+   "sticker": "💻",
+   "file": "all_products.sql",
+   "code": "SELECT customer_id\nFROM orders\nGROUP BY customer_id\nHAVING COUNT(DISTINCT product_id) = \n  (SELECT COUNT(*) FROM products);",
+   "note": "Subquery ne total 2 items return kiye, ab bus match karna hai.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Logic [[Breakdown]]",
+   "sticker": "🧩",
+   "points": [
+    "**GROUP BY**: Har customer ka shopping bundle banaya.",
+    "**Subquery**: Poore catalog mein **2 items** hain (10, 20).",
+    "**HAVING**: Check kiya kis customer ke unique items **2** hain."
+   ],
+   "note": "Bole toh: Jiska score = full marks, wohi top karega! 💯",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "[[Dry Run]] result",
+   "sticker": "⚙️",
+   "columns": [
+    "CID",
+    "BOUGHT",
+    "TOTAL"
+   ],
+   "rows": [
+    [
+     "1",
+     "2",
+     "2"
+    ],
+    [
+     "2",
+     "1",
+     "2"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "note": "C1 ne items 10 aur 20 liye (count 2), jo total 2 ke barabar hai.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "customer_id"
+   ],
+   "rows": [
+    [
+     "1"
+    ]
+   ],
+   "note": "C1 ne dono (Chai, Rusk) liye, isliye wahi answer row hai.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "COUNT(*) = (SELECT COUNT(*) FROM products)",
+   "right": "COUNT(DISTINCT product_id) = (SELECT...)",
+   "why": "Agar C1 ne 'Chai' 2 baar li, toh bina DISTINCT ke count 2 dikhega par item 1 hi hai 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Isse **Relational Division** kehte hain",
+    "**GROUP BY** se customer bundle karo",
+    "**HAVING** mein count check karo",
+    "**Subquery** se total catalog count laao"
+   ]
+  }
+ ],
+ "caption": "Sab kuch kharidne wala customer? 🛍️ Interview query\n\nIs post mein:\n✅ Interview query: Bought all products\n✅ COUNT(DISTINCT) ka logic\n✅ Subquery with HAVING\n✅ Dry run with real values\n✅ Common mistake to avoid\n\nSQL Series · Part 157\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlqueries #learnsql #sqltips #sqltraining #database #mysql #postgresql #dataanalytics #dataanalyst #datascience #coding #programming #interviewprep #sqlskills #sqlforbeginners #techhindi #codinghindi #dataanalysis #backend #softwareengineering #dbms #sqlcommands #sqlpractice #sqltutorial #datavisualization #analytics #itjobs #the30secdev",
+ "revisit_of": null,
+ "interview": true,
+ "qtype": "query"
+}
