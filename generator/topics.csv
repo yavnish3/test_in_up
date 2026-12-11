@@ -152,3 +152,4 @@ SQL150,Introduction,DATE vs DATETIME,"DATE = Sirf din, DATETIME = Din + Time, St
 SQL151,Interview Prep,Monthly Revenue,"Date se month extract karna zaroori hai, SUM(amount) se total kamai nikalti hai, GROUP BY month bundles banata hai, ORDER BY report ko sequence mein rakhta hai",
 SQL152,Interview Prep,2nd Highest per Dept,"DENSE_RANK() ties ke liye best hai, PARTITION BY se groups split karo, ORDER BY DESC se highest salary 1st, WHERE rnk = 2 se runner-up nikalenge",
 SQL153,Interview Prep,Primary vs Foreign Key,"PK: Unique + NOT NULL + 1 per table, FK: Duplicate OK + NULL OK + Multiple OK, PK identity banata hai, FK rishta 🤝, FK hamesha doosri table ki PK ko point karta hai",
+SQL154,Interview Prep,Products Never Sold,"Unsold items = LEFT JOIN + IS NULL pattern, Left table ke saare rows safe rehte hain, Match na hone par right side NULL banti hai, Interview alternative: NOT EXISTS query",

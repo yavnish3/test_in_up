@@ -1444,3 +1444,18 @@ SQL Series · Part 153
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #primarykey #foreignkey #backend #codingtips #interviewtips #sqlqueries #programming #developer #techindia #hinglish #softwareengineering #dbms #mysql #postgresql #rdbms #schema #webdev #dataintegrity #relationaldatabase #codinglife #genztech #the30secdev #rahul #sqltutorial #learnsql #codinginterview #databasebasics #coding",
+SQL154,Interview Prep,Products Never Sold,,Part 154 | Products Never Sold,"Unsold items kaise dhoondein? 🛒
+
+Ye interview question baar baar poocha jata hai! Jab humein wo data nikalna ho jo dusri table mein nahi hai, toh LEFT JOIN + IS NULL pattern kaam aata hai.
+
+✅ Unsold items = LEFT JOIN + IS NULL pattern
+✅ Left table ke saare rows safe rehte hain
+✅ Match na hone par right side NULL banti hai
+✅ Interview alternative: NOT EXISTS query
+✅ Galti mat karna: Always use IS NULL, not = NULL!
+
+SQL Series · Part 154
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #sqlqueries #datascience #dataanalytics #backend #coding #interviewtips #softwareengineering #mysql #postgresql #the30secdev #hinglish #sqlforbeginners #dataengineer #unsolditems #leftjoin #null #queries",
