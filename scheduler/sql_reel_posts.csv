@@ -1459,3 +1459,28 @@ SQL Series · Part 154
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #sqlqueries #datascience #dataanalytics #backend #coding #interviewtips #softwareengineering #mysql #postgresql #the30secdev #hinglish #sqlforbeginners #dataengineer #unsolditems #leftjoin #null #queries",
+SQL155,Interview Prep,What is Deadlock,,Part 155 | What is Deadlock,"Deadlock bole toh query ka jaam! 🛑
+
+Ever wondered why your SQL query suddenly dies with a 'Deadlock found' error? It's not a slow server, it's a circular dependency loop where two queries are waiting for each other forever!
+
+✅ Deadlock is a logical loop of locks
+✅ DB engine kills one query to break the jam
+✅ Prevention: Always lock rows in the same order
+✅ Solution: Keep transactions short & use indexes
+
+SQL Series · Part 155
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #deadlock #backend #developer #coding #interviewtips #mysql #postgresql #databasemanagement #softwareengineering #techindia #hinglish #sqlqueries #programminglife #systemdesign #codingtips #computerscience #dbms #backenddeveloper #indianengineers #genztech #RahulSimran #transactions #acid #codingbootcamp #learntocode #databaseadmin #sqlserver",
+SQL156,Interview Prep,Managers with 5+ Reports,,Part 156 | Managers with 5+ Reports,"[[5+ Reports]]? Query likho boss 💼
+
+Kaise dhoonde un managers ko jinke under puri team hai? Simple!
+✅ Manager ID par grouping zaroori hai
+✅ HAVING COUNT(*) se aggregate filter lagao
+✅ Subquery use karke names fetch karo
+
+SQL Series · Part 156
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datascience #analytics #interviewquestions #sqlqueries #backend #engineering #codinglife #techindia #hinglish #sqlgrouping #havingclause #dbms #mysql #postgresql",
