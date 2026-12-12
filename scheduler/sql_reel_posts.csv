@@ -1511,3 +1511,15 @@ SQL Series · Part 158
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #dataanalytics #backend #interviewtips #mysql #postgresql #codinghindi #engineering #joinvssubquery #techindia #the30secdev",
+SQL159,Interview Prep,Rising Temperature,,Part 159 | Rising Temperature,"Kal se garmi zyada? SQL se batao 🌡️
+
+Is interview question mein aksar log ID + 1 ki galti karte hain, par real world mein dates hamesha sequence mein nahi hoti. 
+
+✅ Self JOIN se data compare karo
+✅ DATEDIFF use karo for accuracy
+✅ IDs skip ho toh bhi code nahi phatega
+
+SQL Series · Part 159
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datascience #leetcode #sqlqueries #interviewprep #coding #weather #techhindi #programming #mysql #postgresql #datediff #selfjoin #backend #risingtemperature",
