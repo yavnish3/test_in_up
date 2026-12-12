@@ -1537,3 +1537,16 @@ SQL Series · Part 160
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #dbms #sqlqueries #interviewprep #codingindia #techhindi #sqltips #databasemanagement #backenddeveloper #programming #softwareengineer #sqlserver #postgresql #mysql #datainterview #candidatekey #superkey #primarykey #relationaldatabase #engineering #csestudents #hinglish #sqlforbeginners #the30secdev #techtips #dbmsinterview #developerlife #codingbootcamp #techshorts",
+SQL161,Interview Prep,Highest Avg Salary Dept,,Part 161 | Highest Avg Salary Dept,"Kis department ki average salary highest hai? 💰
+
+Interview mein aksar pooche jaane wala ranking query! Nested aggregation ke chakkar mein mat phasna, direct sorting logic use karo.
+
+✅ GROUP BY se category bundles banao
+✅ AVG() se mean value nikalo
+✅ ORDER BY DESC + LIMIT 1 se winner pick karo
+
+SQL Series · Part 161
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #interviewtips #sqlqueries #backend #codinglife #techindia #hinglish #softwareengineer #mysql #postgresql #sqlserver #dataengineering #the30secdev",
