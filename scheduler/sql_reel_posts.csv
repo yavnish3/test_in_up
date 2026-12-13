@@ -1592,3 +1592,31 @@ SQL Series · Part 164
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #interviewtips #coding #backend #dataanalytics #mysql #postgresql #the30secdev #hinglish #techhindi #programming #developer #softwareengineering #dataviz #subquery #groupby #sqlquery #dbms #webdev #interviewprep #desitech #codinglife #learnsql #sqlqueries #datajobs #datascience #engineering #salary #techcontent",
+SQL165,Interview Prep,Isolation Levels,,Part 165 | Isolation Levels,"Data clash? Isolation levels samjho bhai, no cap! 🛑
+
+✅ Isolation defines data visibility across transactions
+✅ Standard levels balance speed and data accuracy
+✅ Serializable is safest but can make DB slow
+✅ Read Committed is the go-to for most apps
+
+💬 Comment karo: Rahul ka commit hone se pehle Amit ko data dikha toh use kya kehte hain?
+
+SQL Series · Part 165
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #interviewtips",
+SQL166,Interview Prep,Request Accept Rate,,Part 166 | Request Accept Rate,"Interviewer ye LinkedIn accept rate pakka poochega! 💼
+
+Friend request accept rate calculate karte waqt 90% log DISTINCT lagana bhool jaate hain:
+✅ Formula = Unique Accepts / Unique Requests
+✅ COUNT(DISTINCT) se duplicate pairs ignore hote hain
+✅ IFNULL lagane se division by zero error nahi aata
+✅ ROUND(..., 2) se clean decimal output milta hai
+
+💬 Comment karo: Agar requests table empty ho toh output kya aana chahiye?
+
+SQL Series · Part 166
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #dataanalytics #database #interviewprep #datascience",
