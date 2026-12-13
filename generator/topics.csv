@@ -163,3 +163,4 @@ SQL161,Interview Prep,Highest Avg Salary Dept,"GROUP BY se category bundles bana
 SQL162,Interview Prep,Repeat Customers,"GROUP BY customer groups, DISTINCT dates dhoondo, HAVING count >= 2 lagao, Interview mein dry run zaroori",
 SQL163,Interview Prep,CTE vs Temp Table,"CTE = Short-lived (Single query), Temp Table = Long-lived (Session), CTE recursion mein king hai 👑, Temp Table indexing support karta hai",
 SQL164,Interview Prep,Same Salary Employees,"Pehle repeating salaries dhoondo, GROUP BY + HAVING COUNT > 1 use karo, Subquery se main table filter karo, Unique values apne aap bahar ho jayengi",
+SQL165,Interview Prep,Isolation Levels,"Isolation = Transaction visibility rules, 4 types: Loose (fast) to Strict (safe), Read Committed sabse zyada use hota hai, Strictness badhne se speed kam ho sakti hai",

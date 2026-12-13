@@ -2458,5 +2458,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL165": {
+  "caption": "Data clash? Isolation Levels samjho bhai ⚖️\n\nIs post mein:\n✅ Isolation Level kya hai\n✅ Dirty Read ka simple example\n✅ 4 main levels aur unka asar\n✅ Performance vs Safety trade-off\n✅ Interview mein kya bole\n\nSQL Series · Part 165\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqltips #isolationlevels #sqlinterview #learnsql #sqlinhindi #dbms #acidproperties #database #dataanalyst #backend #softwareengineering #programming #coding #mysql #postgresql #sqlserver #dataintegrity #techhindi #dataengineering #computerengineering #interviewtips #the30secdev #dbdesign #databaseperformance #backenddeveloper #codingbasics #datascience #codingbootcamp #developerlife",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
