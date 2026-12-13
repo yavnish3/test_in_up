@@ -113,6 +113,12 @@ tr.hl td{background:var(--acc,var(--yellow))}
 .cvc .win,.cvc table{box-shadow:10px 10px 0 rgba(0,0,0,.35)}
 .cvc .code{font-size:32px;padding:22px 30px}
 .cvc td{font-size:30px;padding:12px 22px}.cvc th{font-size:20px;padding:12px 22px}
+.fu{background:#FFF6CC;border:4px solid var(--ink);border-radius:24px;box-shadow:var(--sh);padding:20px 26px;transform:rotate(-.6deg)}
+.fu .fh{display:inline-block;font:800 22px var(--mono);letter-spacing:.05em;background:var(--ink);color:#FFD23F;padding:6px 14px;border-radius:10px;margin-bottom:12px}
+.fu .fq{font:800 34px/1.25 var(--head);margin-bottom:10px}
+.fu .fa{font:700 29px/1.35 var(--text)}
+.fu .fa span{font-weight:800;color:#1E9E5A}
+.fu b{background:linear-gradient(transparent 58%,#FFD23F 58%)}
 </style></head>
 <body><div id="s"></div>
 <script>
@@ -136,7 +142,7 @@ function fit(el, min) {
 }
 function fitBody(body) {
   let scale = 1;
-  const els = [...body.querySelectorAll('.pt,.bub,.code,td,th,.col h3,.col p,.box,.chk,.nxt')];
+  const els = [...body.querySelectorAll('.pt,.bub,.code,td,th,.col h3,.col p,.box,.chk,.nxt,.fq,.fa,.fh')];
   const base = els.map(e => parseFloat(getComputedStyle(e).fontSize));
   const bad = () => body.scrollHeight > body.clientHeight + 1 || [...body.querySelectorAll('.code')].some(c => c.scrollWidth > c.clientWidth + 1);
   while (bad() && scale > 0.55) { scale -= 0.03; els.forEach((e, i) => e.style.fontSize = (base[i] * scale) + 'px'); }
@@ -179,7 +185,7 @@ window.checkLayout = () => {  // overlapping / cut-off / outside-the-slide text 
     if (blocks[a].contains(blocks[b]) || blocks[b].contains(blocks[a])) continue;
     if (inter(R(blocks[a]), R(blocks[b])) > 400) out.push(`${nm(blocks[a])} overlaps ${nm(blocks[b])}`);
   }
-  q('.code, .pt, .bub, .chk, .box, .col, .cv .hk, .title').forEach(el => {
+  q('.code, .pt, .bub, .chk, .box, .col, .cv .hk, .title, .fu').forEach(el => {
     if (el.scrollHeight > el.clientHeight + 3 || el.scrollWidth > el.clientWidth + 3) out.push(`${nm(el)} text is cut off`);
   });
   blocks.forEach(el => { const r = R(el); if (r.right > 1082 || r.bottom > 1352 || r.left < -2 || r.top < -2) out.push(`${nm(el)} goes outside the slide`); });
@@ -253,7 +259,9 @@ window.renderSlide = (P, i) => {
       <div class="fb">Follow karo <span>🔔</span></div>${dots}</div>`;
   } else {
     let body = '';
-    const bub = sl.note ? `<div class="bub"><span class="who">${esc(sl.who || 'BHAI TIP 💡')}</span>${md(sl.note)}</div>` : '';
+    const bub = sl.followup && sl.followup.q  // interviewer follow-up card replaces the note (user 2026-12-13)
+      ? `<div class="fu"><div class="fh">🎯 INTERVIEWER FOLLOW-UP</div><div class="fq">"${md(sl.followup.q)}"</div><div class="fa"><span>Jawab:</span> ${md(sl.followup.a || '')}</div></div>`
+      : sl.note ? `<div class="bub"><span class="who">${esc(sl.who || 'BHAI TIP 💡')}</span>${md(sl.note)}</div>` : '';
     if (sl.type === 'concept') {
       body = (sl.points || []).map((p, k) => `<div class="pt"><span class="n" style="background:${COLS[k % COLS.length]}">${k + 1}</span><span>${md(p)}</span></div>`).join('') + bub;
     } else if (sl.type === 'code') {

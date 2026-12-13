@@ -118,6 +118,10 @@ SLIDE PLAN for a "What is X?" definition question (slides 1-6):
   4 table or code - the result / effect on the rows
   5 concept or compare - types / rules / what it is NOT
   6 concept - the 2-line interview answer
+INTERVIEWER FOLLOW-UP (user 2026-12-13): slide 6 has NO note; instead it has
+  "followup": {"q": "the next question a real interviewer asks about this answer (<= 60 chars, Hinglish)",
+               "a": "the 1-line answer with the key SQL word in **bold** (<= 110 chars)"}
+  e.g. {"q": "Agar do log ki salary same ho to?", "a": "**DENSE_RANK** lagao, ROW_NUMBER nahi - same salary ko same rank milegi."}
 Other (concept) topics: definition first, then a small example, how it works step by step on that example,
 the result, and one deeper point - same "teach with real values" rule.
 Accuracy: example tables, query and result must match each other exactly. No speed claims
@@ -430,6 +434,14 @@ def check_teaching(c, part):
     if part < ALL_INTERVIEW_FROM:
         return
     s = c["slides"]
+    if part >= COMMENT_FROM:  # interviewer follow-up card on slide 6 (user 2026-12-13)
+        fu = s[5].get("followup") if len(s) > 5 else None
+        if not (isinstance(fu, dict) and str(fu.get("q", "")).strip() and str(fu.get("a", "")).strip()):
+            raise ValueError('slide 6 needs "followup": {"q": interviewer\'s next question, "a": 1-line answer}')
+        if len(re.sub(r"\*\*", "", fu["q"])) > 70 or len(re.sub(r"\*\*", "", fu["a"])) > 130:
+            raise ValueError("followup too long: q <= 60 chars, a <= 110 chars")
+        s[5].pop("note", None)
+        s[5].pop("who", None)
     for i, sl in enumerate(s[:6]):
         if sl.get("note") and FILLER.search(sl["note"]):
             sl.pop("note", None)  # a note that teaches nothing is dropped
