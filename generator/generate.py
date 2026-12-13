@@ -6,6 +6,7 @@ import json
 import os
 import re
 import sys
+import subprocess
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -504,6 +505,19 @@ def validate(c, pid, part, promised=None):
     return c
 
 
+def upload_slide(png, pid):
+    """Slides go up as JPG (user 2026-12-13): Instagram fetches .jpg, so a JPG original needs no Cloudinary
+    transformation, and the grainy covers are ~6x smaller than PNG."""
+    jpg = png[:-4] + ".jpg"
+    try:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", png, "-q:v", "3", jpg], check=True, timeout=120)
+    except (OSError, subprocess.SubprocessError) as e:
+        print(f"  jpg conversion failed ({e}); uploading the PNG", flush=True)
+        jpg = png
+    name = os.path.basename(png)[:-4]
+    upload(jpg, f"insta/post/{pid}/{name}", f"insta/post/{pid}", "image")
+
+
 def upload(path, public_id, folder, kind):
     import requests
     cloud = os.environ["MEDIA_BASE_URL"].rstrip("/").rsplit("/", 1)[-1]
@@ -586,7 +600,7 @@ def main():
         folder = os.path.join(OUT, pid)
         slides = sorted(f for f in os.listdir(folder) if f.endswith(".png"))
         for s in slides:
-            upload(os.path.join(folder, s), f"insta/post/{pid}/{s[:-4]}", f"insta/post/{pid}", "image")
+            upload_slide(os.path.join(folder, s), pid)
         upload(os.path.join(folder, "caption.txt"), f"insta/post/{pid}/caption.txt",
                f"insta/post/{pid}", "raw")
 
@@ -690,7 +704,7 @@ def fix_flagged_carousels():
             warn = render(c, OUT)
             folder = os.path.join(OUT, pid)
             for s in sorted(f for f in os.listdir(folder) if f.endswith(".png")):
-                upload(os.path.join(folder, s), f"insta/post/{pid}/{s[:-4]}", f"insta/post/{pid}", "image")
+                upload_slide(os.path.join(folder, s), pid)
             print(f"{pid}: carousel re-rendered and re-uploaded (watchdog fix){' - ' + warn if warn else ''}", flush=True)
         except Exception as e:  # noqa: BLE001
             print(f"{pid}: carousel fix failed ({e})", flush=True)

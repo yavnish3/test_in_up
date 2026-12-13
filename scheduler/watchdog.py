@@ -218,8 +218,7 @@ def check_queues():
     cposted = {r["id"] for r in read_csv(os.path.join(HERE, "posted_posts.csv"))}
     ctodo = [p for p in sorted(car) if p not in cposted]
     cmiss = [p for p in ctodo[:3]
-             if not head(f"{base}/image/upload/insta/post/{p}/{os.path.splitext(car[p]['slides'][0])[0]}.png")
-             and not head(f"{base}/image/upload/insta/post/{p}/{car[p]['slides'][0]}")]
+             if not head(f"{base}/image/upload/insta/post/{p}/{car[p]['slides'][0]}")]
     if cmiss:
         bad(f"next carousels have no slides on Cloudinary: {cmiss}")
     else:
@@ -432,7 +431,7 @@ def settled_times(pid):
 
 def check_visuals(base, pid, n_slides, reel_len, carousel_posted, reel_posted):
     """Carousel slides + reel frames: layout defects confirmed by two looks -> queue a re-render / rebuild."""
-    slides = [small_jpg(fetch(f"{base}/image/upload/insta/post/{pid}/{k:02d}.png")) for k in range(1, n_slides + 1)]
+    slides = [small_jpg(fetch(f"{base}/image/upload/insta/post/{pid}/{k:02d}.jpg")) for k in range(1, n_slides + 1)]
     slides = [s for s in slides if s]
     if len(slides) == n_slides:
         first = vision_bad(slides, "the 10 slides of an Instagram carousel post")
@@ -568,7 +567,7 @@ def qa_posts(state):
             issues.append("more than 30 hashtags")
         if c.get("next") and c["next"].strip().lower() == c.get("topic", "").strip().lower():
             issues.append("next topic equals this topic")
-        slides_ok = head(f"{base}/image/upload/insta/post/{pid}/01.png") and head(f"{base}/image/upload/insta/post/{pid}/10.png")
+        slides_ok = head(f"{base}/image/upload/insta/post/{pid}/01.jpg") and head(f"{base}/image/upload/insta/post/{pid}/10.jpg")
         if not slides_ok:
             issues.append("carousel slides missing on Cloudinary")
         if pid not in queued:
