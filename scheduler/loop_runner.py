@@ -14,6 +14,7 @@ REPO_ROOT = os.path.dirname(HERE)
 # user 2026-12-13: 3 fixed peak times a day (IST 13:00, 18:00, 21:00), reel + its carousel together.
 # A run waits at most BUDGET, then hands over to the next run (2-3 runs between slots); posting happens only at a slot.
 TIMES = {"reel": [(7, 30), (12, 30), (15, 30)]}
+MIN_SLOT_GAP = timedelta(hours=2, minutes=30)
 EVERY = {}
 POLL = 300
 CSV = {"reel": "posted.csv", "carousel": "posted_posts.csv"}
@@ -74,10 +75,12 @@ def next_slot(now, kind):
         last = last_posted_at(kind)
         return max(last + EVERY[kind], now) if last else now
     slots = []
-    for day in (0, 1):
+    for day in (0, 1, 2):
         d = (now + timedelta(days=day)).replace(second=0, microsecond=0)
         slots += [d.replace(hour=h, minute=m) for h, m in TIMES[kind]]
-    return min(s for s in slots if s > now)
+    last = last_posted_at(kind)  # never two posts close together (e.g. when the schedule changes)
+    gap = last + MIN_SLOT_GAP if last else now
+    return min(s for s in slots if s > now and s >= gap)
 
 
 def git(*args, check=True):
