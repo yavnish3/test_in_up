@@ -2443,5 +2443,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL164": {
+  "caption": "Salary same, par kaam alag? query likho 💰\n\nIs post mein:\n✅ Same salary employees dhoondna\n✅ Subquery ka logic\n✅ GROUP BY + HAVING ka combo\n✅ Intermediate table dry run\n\nSQL Series · Part 164\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming #database #mysql #postgresql #sqlserver #techhindi #interviewprep #samesalary #subqueries #groupby #sqltricks #backenddevelopment #dataskills #hindi #softwareengineering #codinglife #dbms #sqlquestions #careeradvice #dataanalysis",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

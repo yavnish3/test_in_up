@@ -162,3 +162,4 @@ SQL160,Interview Prep,Candidate & Super Key,"Super Key = Unique ID (Extra OK), C
 SQL161,Interview Prep,Highest Avg Salary Dept,"GROUP BY se category bundles banao, AVG() se mean value nikalo, ORDER BY DESC se highest top pe laao, LIMIT 1 se winner pick karo",
 SQL162,Interview Prep,Repeat Customers,"GROUP BY customer groups, DISTINCT dates dhoondo, HAVING count >= 2 lagao, Interview mein dry run zaroori",
 SQL163,Interview Prep,CTE vs Temp Table,"CTE = Short-lived (Single query), Temp Table = Long-lived (Session), CTE recursion mein king hai 👑, Temp Table indexing support karta hai",
+SQL164,Interview Prep,Same Salary Employees,"Pehle repeating salaries dhoondo, GROUP BY + HAVING COUNT > 1 use karo, Subquery se main table filter karo, Unique values apne aap bahar ho jayengi",

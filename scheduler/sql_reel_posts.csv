@@ -1578,3 +1578,17 @@ SQL Series · Part 163
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #sqlqueries #dataanalytics #backend #interviewtips #coding #programming #mysql #postgresql #sqlserver #the30secdev #hinglish #techindia #genzcoding #dbms",
+SQL164,Interview Prep,Same Salary Employees,,Part 164 | Same Salary Employees,"Salary same, par kaam alag? query likho 📊
+
+Kaise dhoondein un employees ko jinki salary matching hai? GROUP BY akela kaafi nahi hai!
+
+✅ Pehle repeating salaries dhoondo
+✅ GROUP BY + HAVING COUNT > 1 use karo
+✅ Subquery se main table filter karo
+✅ Unique values apne aap bahar ho jayengi
+
+SQL Series · Part 164
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #interviewtips #coding #backend #dataanalytics #mysql #postgresql #the30secdev #hinglish #techhindi #programming #developer #softwareengineering #dataviz #subquery #groupby #sqlquery #dbms #webdev #interviewprep #desitech #codinglife #learnsql #sqlqueries #datajobs #datascience #engineering #salary #techcontent",
