@@ -2428,5 +2428,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL163": {
+  "caption": "CTE ya Temp Table? Confused mat ho 📄 vs 🗄️\n\nIs post mein:\n✅ CTE aur Temp Table mein asli farq\n✅ Scope aur Lifespan ka desi funda\n✅ Kab kaunsa use karein\n✅ Interview ka perfect answer\n✅ Code example se live dry run\n\nSQL Series · Part 163\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #cte #temptable #learnsql #sqlinhindi #database #dataanalytics #datascience #coding #programming #mysql #postgresql #sqlserver #backend #webdevelopment #databasemanagement #dbms #sqlqueries #softwareengineering #techhindi #codinglife #datavisualization #bigdata #analytics #interviewprep #sqlquestions #the30secdev #cseducation #developer",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

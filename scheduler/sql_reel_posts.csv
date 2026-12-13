@@ -1564,3 +1564,17 @@ SQL Series · Part 162
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #datascience #analytics #mysql #postgresql #interviewtips #sqlqueries #dataengineering #techindia #the30secdev #hinglish #codinglife #backend #repeatcustomers",
+SQL163,Interview Prep,CTE vs Temp Table,,Part 163 | CTE vs Temp Table,"CTE ya Temp Table? Confused mat ho 📄 vs 🗄️
+
+Interviewer ka favourite sawaal solve kar diya! 
+
+✅ CTE = Short-lived, query level scope
+✅ Temp Table = Long-lived, session level scope
+✅ Recursion ke liye CTE king hai 👑
+✅ Indexing chahiye toh Temp Table use karo
+
+SQL Series · Part 163
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #sqlqueries #dataanalytics #backend #interviewtips #coding #programming #mysql #postgresql #sqlserver #the30secdev #hinglish #techindia #genzcoding #dbms",
