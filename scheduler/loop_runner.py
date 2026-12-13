@@ -11,8 +11,10 @@ REPO_ROOT = os.path.dirname(HERE)
 
 # user 2026-12-04: a reel every 5 h exactly; the carousel goes up right after each reel
 # (one carousel per reel, never ahead of the reels)
-TIMES = {}
-EVERY = {"reel": timedelta(hours=5)}
+# user 2026-12-13: 3 fixed peak times a day (IST 13:00, 18:00, 21:00), reel + its carousel together.
+# A run waits at most BUDGET, then hands over to the next run (2-3 runs between slots); posting happens only at a slot.
+TIMES = {"reel": [(7, 30), (12, 30), (15, 30)]}
+EVERY = {}
 POLL = 300
 CSV = {"reel": "posted.csv", "carousel": "posted_posts.csv"}
 BUDGET = 5 * 3600 + 30 * 60

@@ -146,8 +146,10 @@ Rules:
 - "next": the topic of the following post (short, <= 18 chars), a natural next step that is a NEW topic
   (NOT in the covered list below and not this post's topic).
 - "caption": hook line + emoji, blank line, "Is post mein:" + 4-5 "✅ ..." lines,
-  blank line, "SQL Series · Part {part}", "Save karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!",
-  blank line, exactly 30 hashtags (Instagram max) starting with #sql: topic-specific ones first,
+  blank line, "💬 Comment karo: <one short question about this post with a one-word / one-number answer,
+  e.g. 'Is query ka output kitni rows dega?'>", blank line,
+  "SQL Series · Part {part}", "Save karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!",
+  blank line, exactly 5 hashtags starting with #sql: the most topic-specific ones (user 2026-12-13: 4-5 focused tags, not 30),
   then broad ones (#sqlinhindi #learnsql #dataanalyst #datascience #coding ...). No duplicates.
 - Prefer a NEW topic. Each covered topic below shows what that post explained.
   You MAY continue a covered topic with another part when it needs more detail

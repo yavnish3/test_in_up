@@ -136,6 +136,9 @@ b2-b4 shows real SQL working (a live "demo", a typed "query", or "code" with its
   - interview patterns (top-N per group, nth highest, gaps & islands, YoY growth) -> typed "query" + "demo" dry run
 STORY FORMAT - choose the one that fits THIS topic best (a format may repeat across reels; the topic decides);
 put its name in "format" and say why in "plan".
+SCROLL-STOPPING HOOK (user 2026-12-13): the FIRST sentence is <= 8 words and stops the scroll in 1.5 s -
+a challenge, a bold claim or a "you are doing it wrong" (e.g. "90% log ye query galat likhte hain",
+"Interview mein ye sawaal pakka aayega"), never a slow intro like "SELECT * se shuru...".
 The HOOK line follows the format's hook pattern (Hinglish, a question or a bold line):
   - BUG HUNT: "Ye query galat rows de rahi hai, bug dhoondo 👀" -> wrong rows -> find the bug -> fix -> right rows
   - BEFORE / AFTER: "Meri query pehle vs ab" (no made-up timings: show the difference in rows read / steps) -> the slow / wrong way, then the right way, side by side
@@ -218,7 +221,8 @@ __SAYCAP__
      "zoom"    -> punch-in on visual element number <target> (1 = first element)
      "shake"   -> shake element <target> (wrong / slow / error)
 caption: reel caption like the carousel's (hook line + emoji, 3-4 "✅" lines,
-"SQL Series · Part N", "Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!", 30 hashtags).
+"💬 Comment karo: <short question with a one-word answer>", "SQL Series · Part N",
+"Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!", exactly 5 focused hashtags).
 """
 
 
@@ -233,10 +237,10 @@ Total words of all "say" must be 135-155 (about 50-70 seconds of speech).""",
   "cap": the sentence in natural Roman Hinglish (it is spoken by the voice AND shown as captions),
          e.g. "EXPLAIN lagao aur plan dekho, no cap!". SQL keywords stay English.
   "say": same text as "cap".
-Total words of all beats must be __TOTAL__ (about 55-70 seconds of speech).""",
+Total words of all beats must be __TOTAL__ (about 30-45 seconds of speech: short reels get watched to the end).""",
 }
 WORDS = {"edge": ("10-14", "24-30", "18-24", "14-20", "135-155"),
-         "gemini": ("10-14", "30-40", "16-20", "12-16", "150-175")}
+         "gemini": ("8-11", "18-26", "10-14", "8-12", "90-110")}  # user 2026-12-13: 30-45 s reels
 
 
 def style():
@@ -676,8 +680,8 @@ def check_script(sc, post):
     if "quiz" in kinds:
         raise ValueError('no quiz: use that beat to SHOW the query working on the rows (a live "demo")')
     total = sum(len(b["cap"].split()) for b in beats)
-    if ENGINE == "gemini" and total < 110:
-        raise ValueError(f"the script is only {total} words (~{total // 3} s); write 150-175 words - give the practical "
+    if ENGINE == "gemini" and total < 80:
+        raise ValueError(f"the script is only {total} words (~{total // 3} s); write 90-110 words - give the practical "
                          "beats (demo / query / code) more explanation of what happens and why")
     practical = [k for k in kinds[1:4] if k in ("demo", "query", "code")]
     if not practical:
@@ -689,8 +693,8 @@ def check_script(sc, post):
     if post.get("interview") and qt == "query" and "query" not in kinds[1:4]:
         raise ValueError('interview reel: one of b2-b4 must be the "query" walkthrough (write the full query line by line)')
     for b in beats[2:5]:
-        if b.get("visual", {}).get("type") == "query" and len(b["cap"].split()) < 28:
-            raise ValueError(f"{b['id']}: explain every line of the query (what + why), 35-60 words")
+        if b.get("visual", {}).get("type") == "query" and len(b["cap"].split()) < 20:
+            raise ValueError(f"{b['id']}: explain every line of the query (what + why), 20-30 words")
     demo_beats = [b for b in beats[2:5] if b.get("visual", {}).get("type") == "demo"]
     for b in demo_beats:
         if len(b["visual"].get("steps") or []) < 2:

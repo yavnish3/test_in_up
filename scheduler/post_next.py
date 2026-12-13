@@ -25,16 +25,21 @@ TAG_POOL = """#sql #learnsql #sqlinhindi #sqltutorial #sqlforbeginners #sqlqueri
 #careerintech #businessintelligence #powerbi #excel #python""".split()
 
 
-def trim_hashtags(caption):
+FEW_TAGS_FROM, FEW_TAGS = 166, 5  # user 2026-12-13: new posts use 4-5 focused hashtags, not 30
+
+
+def trim_hashtags(caption, limit=MAX_TAGS):
     """Instagram rejects captions with more than 30 hashtags: drop the extra ones from the end."""
     tags = re.findall(r"#\w+", caption)
-    for tag in reversed(tags[MAX_TAGS:]):
+    for tag in reversed(tags[limit:]):
         i = caption.rfind(tag)
         caption = caption[:i].rstrip(" ") + caption[i + len(tag):]
     return caption.rstrip()
 
 
-def fill_hashtags(caption):
+def fill_hashtags(caption, post_id=""):
+    if post_id[3:].isdigit() and int(post_id[3:]) >= FEW_TAGS_FROM:
+        return trim_hashtags(caption, FEW_TAGS)
     caption = trim_hashtags(caption)
     have = re.findall(r"#\w+", caption)
     seen = {t.lower() for t in have}
@@ -136,7 +141,7 @@ def main():
     post_id = todo[0]
     item = queue[post_id]
     original = item
-    item = fill_hashtags(item) if kind == "reel" else {**item, "caption": fill_hashtags(item["caption"])}
+    item = fill_hashtags(item, post_id) if kind == "reel" else {**item, "caption": fill_hashtags(item["caption"], post_id)}
     print(f"=== {kind} {post_id} ({len(todo)} left) ===")
     print(item if kind == "reel" else item["caption"])
     if dry_run:
