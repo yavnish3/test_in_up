@@ -284,12 +284,21 @@ def voice_problem(heard, script_words):
     return None
 
 
-def transcribe(mp3_url, skip=0):
-    try:
-        audio = requests.get(mp3_url, timeout=120)
-        audio.raise_for_status()
-    except requests.RequestException:
-        return None
+class _Audio:
+    def __init__(self, content):
+        self.content = content
+
+
+def transcribe(mp3, skip=0):
+    """mp3 = the audio bytes (made locally from the reel); a URL still works."""
+    if isinstance(mp3, (bytes, bytearray)):
+        audio = _Audio(bytes(mp3))
+    else:
+        try:
+            audio = requests.get(mp3, timeout=120)
+            audio.raise_for_status()
+        except requests.RequestException:
+            return None
     if os.environ.get("GROQ_API_KEY"):  # Groq Whisper first (no Gemini quota); 2nd look = a different Whisper
         try:
             r = requests.post("https://api.groq.com/openai/v1/audio/transcriptions", timeout=120,
@@ -364,6 +373,54 @@ def fetch(url):
         return None
 
 
+# Cloudinary bills every derived file (w_540 copies, so_ video frames, .mp3 audio per second) as transformations.
+# Since 2026-12-13 the watchdog downloads the ORIGINAL files once and makes frames / audio / small copies itself
+# with ffmpeg (only plain bandwidth on Cloudinary).
+_VIDEOS = {}
+
+
+def ffmpeg_ok():
+    import shutil
+    return bool(shutil.which("ffmpeg"))
+
+
+def ff(args, data=None):
+    try:
+        r = subprocess.run(["ffmpeg", "-v", "error", "-y", *args], input=data, capture_output=True, timeout=180)
+        return r.stdout if r.returncode == 0 and r.stdout else None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def reel_file(base, pid):
+    """The reel's original mp4 on disk (downloaded once per run), or None."""
+    if pid not in _VIDEOS:
+        _VIDEOS[pid] = None
+        data = fetch(f"{base}/video/upload/insta/reel/{pid}.mp4")
+        if data:
+            path = os.path.join("/tmp", f"wd_{pid}.mp4")
+            open(path, "wb").write(data)
+            _VIDEOS[pid] = path
+    return _VIDEOS[pid]
+
+
+def reel_audio(base, pid):
+    path = reel_file(base, pid) if ffmpeg_ok() else None
+    return ff(["-i", path, "-vn", "-ac", "1", "-b:a", "64k", "-f", "mp3", "pipe:1"]) if path else None
+
+
+def reel_frame(base, pid, t):
+    path = reel_file(base, pid) if ffmpeg_ok() else None
+    return ff(["-ss", str(t), "-i", path, "-frames:v", "1", "-vf", "scale=540:-2", "-f", "mjpeg", "pipe:1"]) if path else None
+
+
+def small_jpg(data):
+    """A 540 px jpg of an original slide (for the vision model)."""
+    if not data or not ffmpeg_ok():
+        return data
+    return ff(["-i", "pipe:0", "-vf", "scale=540:-2", "-f", "mjpeg", "pipe:1"], data) or data
+
+
 def settled_times(pid):
     """65% into each beat: the visual is fully on screen and no swipe transition is running."""
     try:
@@ -375,7 +432,7 @@ def settled_times(pid):
 
 def check_visuals(base, pid, n_slides, reel_len, carousel_posted, reel_posted):
     """Carousel slides + reel frames: layout defects confirmed by two looks -> queue a re-render / rebuild."""
-    slides = [fetch(f"{base}/image/upload/w_540,f_jpg/insta/post/{pid}/{k:02d}.png") for k in range(1, n_slides + 1)]
+    slides = [small_jpg(fetch(f"{base}/image/upload/insta/post/{pid}/{k:02d}.png")) for k in range(1, n_slides + 1)]
     slides = [s for s in slides if s]
     if len(slides) == n_slides:
         first = vision_bad(slides, "the 10 slides of an Instagram carousel post")
@@ -394,7 +451,7 @@ def check_visuals(base, pid, n_slides, reel_len, carousel_posted, reel_posted):
                 print(f"{pid}: carousel layout doubt not confirmed - ignored ({first})", flush=True)
     if reel_len and not reel_posted:
         times = settled_times(pid)
-        frames = [fetch(f"{base}/video/upload/so_{t},w_540,f_jpg/insta/reel/{pid}.jpg") for t in times]
+        frames = [reel_frame(base, pid, t) for t in times]
         frames = [f for f in frames if f]
         if times and len(frames) >= len(times) - 1:
             first = vision_bad(frames, "frames of a vertical Instagram reel (captions at the bottom are expected)")
@@ -546,8 +603,8 @@ def qa_posts(state):
                 if sc.get("voice", "gemini") != "gemini" and pid not in posted:
                     issues.append(f"reel uses the backup voice ({sc['voice']}), not Gemini Laomedeia")
                 sw = set(words(" ".join(b.get("say", "") for b in sc.get("beats", []))))
-            url = f"{base}/video/upload/insta/reel/{pid}.mp3"
-            heard = transcribe(url)
+            url = reel_audio(base, pid)  # made locally with ffmpeg (no Cloudinary audio transformation)
+            heard = transcribe(url) if url else None
             if heard:
                 first = voice_problem(heard, sw)
                 if first:  # transcription can hallucinate: act only if a second, different transcription agrees
