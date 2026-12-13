@@ -146,7 +146,16 @@ function fitBody(body) {
   const base = els.map(e => parseFloat(getComputedStyle(e).fontSize));
   const bad = () => body.scrollHeight > body.clientHeight + 1 || [...body.querySelectorAll('.code')].some(c => c.scrollWidth > c.clientWidth + 1);
   while (bad() && scale > 0.55) { scale -= 0.03; els.forEach((e, i) => e.style.fontSize = (base[i] * scale) + 'px'); }
-  return scale;
+  // 4:5 slides: grow small content so the page is not half empty (user 2026-12-13), up to 1.4x / 88% of the body
+  const used = () => { const k = [...body.children]; if (!k.length) return 0;
+    return k[k.length - 1].getBoundingClientRect().bottom - k[0].getBoundingClientRect().top; };
+  const gap0 = parseFloat(getComputedStyle(body).rowGap) || 24;
+  while (scale < 1.4 && used() < body.clientHeight * 0.88) {
+    const prev = scale; scale += 0.03;
+    els.forEach((e, i) => e.style.fontSize = (base[i] * scale) + 'px'); body.style.gap = (gap0 * scale) + 'px';
+    if (bad() || used() > body.clientHeight * 0.92) { scale = prev; els.forEach((e, i) => e.style.fontSize = (base[i] * scale) + 'px'); body.style.gap = (gap0 * scale) + 'px'; break; }
+  }
+  return Math.min(scale, 1);
 }
 const HEADS = ['Post kaam aayi? 👀', 'Ruko zara! ✋', 'Samajh aaya? 🤔', 'Notes pasand aaye? 😍', 'Ek kaam karo 👇', 'Yahin ruko! 🛑', 'Bas 2 second 🙏', 'Aage kya? 👀'];
 const CONVS = [
