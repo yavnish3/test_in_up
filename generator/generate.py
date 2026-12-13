@@ -410,6 +410,21 @@ FILLER = re.compile(r"super hit|real (life )?problem|interview mein (aata|pucha|
                     r"|must know|game changer|life saver", re.I)
 
 
+COMMENT_FROM = 166
+COMMENT_Q = {"query": "Is query ka output kitni rows dega? 👇",
+             "difference": "Interview mein tum kaunsa farq sabse pehle bologe? 👇",
+             "definition": "Ek line mein apni definition likho 👇"}
+
+
+def ensure_comment(caption, part):
+    """From SQL166 every caption asks for a comment (user 2026-12-13); the AI sometimes forgets the line."""
+    if part < COMMENT_FROM or re.search(r"comment karo", caption, re.I):
+        return caption
+    line = f"💬 Comment karo: {COMMENT_Q.get(qtype(part), COMMENT_Q['query'])}"
+    m = re.search(r"\n[^\n]*SQL Series", caption)
+    return caption[:m.start()] + "\n" + line + "\n" + caption[m.start():] if m else caption.rstrip() + "\n\n" + line
+
+
 def check_teaching(c, part):
     """Slide plan + 'teach with real values' rules (user 2026-12-10), for the interview posts from SQL152."""
     if part < ALL_INTERVIEW_FROM:
@@ -443,7 +458,8 @@ def validate(c, pid, part, promised=None):
         c["module"] = "Interview Prep"
         c["qtype"] = qtype(part)
     if part > 81 and c.get("caption"):
-        c["caption"] = re.sub(r"(Part\s*\d+)\s*/\s*81\b", r"\1", c["caption"])
+        c["caption"] = re.sub(r"(Part\s*\d+)\s*/\s*\d+", r"\1", c["caption"])  # no "Part 166/180"
+        c["caption"] = ensure_comment(c["caption"], part)
     c["id"], c["part"] = pid, part
     for k in ("module", "topic", "hook", "slides", "caption"):
         if not c.get(k):
@@ -635,6 +651,7 @@ def make_reel_for(c):
         json.dump(sc, open(os.path.join(CONTENT, "reels", f"{pid}.json"), "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1)  # the watchdog checks the voice against this script
         caption = (sc.get("caption") or c["caption"]).strip()
+        caption = ensure_comment(re.sub(r"(Part\s*\d+)\s*/\s*\d+", r"\1", caption), c["part"])
         with open(REELS_CSV, "a", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow([pid, c["module"], c["topic"], c.get("revisit_of") or "",
                                     f"Part {c['part']} | {c['topic']}", caption, ""])
