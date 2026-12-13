@@ -680,6 +680,13 @@ def check_script(sc, post):
     if "quiz" in kinds:
         raise ValueError('no quiz: use that beat to SHOW the query working on the rows (a live "demo")')
     total = sum(len(b["cap"].split()) for b in beats)
+    if ENGINE == "gemini" and total > 125:  # user 2026-12-13: 30-45 s reels
+        raise ValueError(f"the script is {total} words (~{total // 3} s); cut it to 90-110 words - shorter lines, "
+                         "keep only what teaches the topic")
+    first = re.split(r"(?<=[.!?])\s", beats[0]["cap"].strip())[0]
+    if ENGINE == "gemini" and len(first.split()) > 8:
+        raise ValueError(f'hook first sentence "{first}" is {len(first.split())} words; make it <= 8 words that stop '
+                         'the scroll (a challenge / bold claim, e.g. "90% log ye query galat likhte hain")')
     if ENGINE == "gemini" and total < 80:
         raise ValueError(f"the script is only {total} words (~{total // 3} s); write 90-110 words - give the practical "
                          "beats (demo / query / code) more explanation of what happens and why")
