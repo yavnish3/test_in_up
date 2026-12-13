@@ -124,7 +124,8 @@ INTERVIEWER FOLLOW-UP (user 2026-12-13): slide 6 has NO note; instead it has
   e.g. {"q": "Agar do log ki salary same ho to?", "a": "**DENSE_RANK** lagao, ROW_NUMBER nahi - same salary ko same rank milegi."}
 Other (concept) topics: definition first, then a small example, how it works step by step on that example,
 the result, and one deeper point - same "teach with real values" rule.
-Accuracy: example tables, query and result must match each other exactly. No speed claims
+Accuracy: example tables, query and result must match each other exactly - the query is RUN on the sample
+table and compared with the result slide. Use the SAME table and column names in the sample table and the query. No speed claims
 unless generally true for MySQL and PostgreSQL; prefer correctness reasons (NULL-safe, readable).
 
 Return ONE JSON object with exactly these keys:
@@ -567,6 +568,20 @@ def upload(path, public_id, folder, kind):
     raise RuntimeError(f"Could not upload {public_id}")
 
 
+def check_query_runs(c):
+    """Run the post's query on its own sample table (DuckDB); a wrong result / unknown column goes back to the AI."""
+    try:
+        from verify_sql import verify
+        status, msg = verify(c)
+    except Exception as e:  # noqa: BLE001 - the check itself must never stop a post
+        print(f"  query check skipped ({e})", flush=True)
+        return
+    print(f"  query check: {status} - {msg}", flush=True)
+    if status in ("bad", "mismatch"):
+        raise ValueError(f"I ran your query on your sample table: {msg}. Make the sample table (same table and "
+                         "column names as the query), the query and the result slide match exactly")
+
+
 def make_post(pid, part, topic):
     from render import render
     feedback = previous = best = None
@@ -576,6 +591,7 @@ def make_post(pid, part, topic):
         try:
             raw = ask_writer(build_prompt(pid, part, topic, feedback, previous), attempt)
             c = validate(raw, pid, part, topic)
+            check_query_runs(c)
         except (ValueError, KeyError, TypeError, json.JSONDecodeError) as e:
             print(f"  bad answer: {e}", flush=True)
             feedback, previous = str(e), raw
