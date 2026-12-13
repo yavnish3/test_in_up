@@ -680,11 +680,11 @@ def check_script(sc, post):
     if "quiz" in kinds:
         raise ValueError('no quiz: use that beat to SHOW the query working on the rows (a live "demo")')
     total = sum(len(b["cap"].split()) for b in beats)
-    if ENGINE == "gemini" and total > 125:  # user 2026-12-13: 30-45 s reels
+    if ENGINE == "gemini" and total > 165:  # target 30-45 s; user allows ~10-15 s more (<= ~60 s)
         raise ValueError(f"the script is {total} words (~{total // 3} s); cut it to 90-110 words - shorter lines, "
                          "keep only what teaches the topic")
     first = re.split(r"(?<=[.!?])\s", beats[0]["cap"].strip())[0]
-    if ENGINE == "gemini" and len(first.split()) > 8:
+    if ENGINE == "gemini" and len(first.split()) > 13:  # target 8 words; user allows 4-5 more
         raise ValueError(f'hook first sentence "{first}" is {len(first.split())} words; make it <= 8 words that stop '
                          'the scroll (a challenge / bold claim, e.g. "90% log ye query galat likhte hain")')
     if ENGINE == "gemini" and total < 80:
@@ -700,8 +700,8 @@ def check_script(sc, post):
     if post.get("interview") and qt == "query" and "query" not in kinds[1:4]:
         raise ValueError('interview reel: one of b2-b4 must be the "query" walkthrough (write the full query line by line)')
     for b in beats[2:5]:
-        if b.get("visual", {}).get("type") == "query" and len(b["cap"].split()) < 20:
-            raise ValueError(f"{b['id']}: explain every line of the query (what + why), 20-30 words")
+        if b.get("visual", {}).get("type") == "query" and len(b["cap"].split()) < 14:
+            raise ValueError(f"{b['id']}: explain every line of the query (what + why), 15-25 words")
     demo_beats = [b for b in beats[2:5] if b.get("visual", {}).get("type") == "demo"]
     for b in demo_beats:
         if len(b["visual"].get("steps") or []) < 2:
@@ -715,8 +715,8 @@ def check_script(sc, post):
                     raise ValueError(f"demo: inserted row {new_row} is already in the starting rows - start with the rows that "
                                      "exist BEFORE the operation (the table may even start empty)")
                 rows.append(new_row)
-        if len(b["cap"].split()) < 20:
-            raise ValueError(f"{b['id']} demo: too fast - narrate each step (what changes on the table and why), 25-40 words")
+        if len(b["cap"].split()) < 14:
+            raise ValueError(f"{b['id']} demo: too fast - narrate each step (what changes on the table and why), 15-25 words")
     if "cliff" in kinds:
         raise ValueError('do not use the "cliff" visual; the recap ends with takeaways (checklist / kinetic)')
     if os.environ.get("REEL_TONE", "").strip():
