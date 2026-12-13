@@ -155,7 +155,7 @@ SQL153,Interview Prep,Primary vs Foreign Key,"PK: Unique + NOT NULL + 1 per tabl
 SQL154,Interview Prep,Products Never Sold,"Unsold items = LEFT JOIN + IS NULL pattern, Left table ke saare rows safe rehte hain, Match na hone par right side NULL banti hai, Interview alternative: NOT EXISTS query",
 SQL155,Interview Prep,What is Deadlock,"Deadlock = Queries ka waiting loop, Dono ek doosre ke locks ka wait karte hain, DB detection engine ek query kill karta hai, Solution: Hamesha same order mein lock lo",
 SQL156,Interview Prep,Managers with 5+ Reports,"manager_id par grouping zaroori hai, HAVING COUNT(*) se filter lagao, Subquery se IDs collect karo, Main query se Manager Name fetch karo",
-SQL157,Interview Prep,Bought All Products,"Isse Relational Division kehte hain, GROUP BY se customer bundle karo, HAVING mein count check karo, Subquery se total catalog count laao",
+SQL157,Interview Prep,Bought All Products,"Problem ko Relational Division kehte hain, GROUP BY cust_id se user bundles banao, COUNT(DISTINCT) se duplicates handle karo, HAVING = Subquery se total items match karo",
 SQL158,Interview Prep,JOIN vs Subquery,"JOIN: Tables merge karta hai 🤝, Subquery: Result-based filtering 📦, Performance: JOIN mostly jeet-ta hai ⚡, Reports ke liye JOIN best weapon hai 🎯",
 SQL159,Interview Prep,Rising Temperature,"Self JOIN se aaj/kal ko compare karo, DATEDIFF se 1 din ka gap fix karo, Condition: w1.temp > w2.temp, IDs skip ho sakti hain, Date is King 👑",
 SQL160,Interview Prep,Candidate & Super Key,"Super Key = Unique ID (Extra OK), Candidate Key = Minimal Unique, PK = Winner Candidate Key, CK is a subset of Super Key set",

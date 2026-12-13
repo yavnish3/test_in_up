@@ -4,131 +4,141 @@
  "module": "Interview Prep",
  "topic": "Bought All Products",
  "next": "JOIN vs Subquery",
- "hook": "[[Sab kuch]] kharida? Interview query",
- "cover_sticker": "🛍️",
+ "hook": "Shop ka [[har item]] kisne khareeda?",
+ "cover_sticker": "🛒",
  "slides": [
   {
    "type": "concept",
-   "title": "[[Sawaal]]: Sab kharida?",
-   "sticker": "🛍️",
+   "title": "Sawaal: [[All Products]]",
+   "sticker": "🎯",
    "points": [
-    "**Sawaal**: Woh customer dhoondo jisne catalog ka **har product** liya.",
-    "**Socho**: 1. Total products gino.",
-    "2. Customer ke unique items gino.",
-    "3. Jahan dono **barabar**, wahi winner! 🏆"
+    "Sawaal: Kisne store ke **saare** items liye?",
+    "Socho 1: Har user ke **unique** items gino",
+    "Socho 2: Store ke **total items** se match karo"
    ],
-   "note": "Isse Relational Division kehte hain, FAANG interview favourite hai!",
-   "who": "SIMPLE BHASHA MEIN"
+   "note": "Ise SQL mein classic **Relational Division** bolte hain",
+   "who": "INTERVIEW TIP"
   },
   {
    "type": "table",
-   "title": "[[Table]] ka data",
-   "sticker": "📊",
+   "title": "Sample Table: [[orders]]",
+   "sticker": "📋",
    "columns": [
-    "CID",
-    "PID",
-    "PROD_NAME"
+    "cust_id",
+    "prod_id"
    ],
    "rows": [
     [
      "1",
-     "10",
-     "Chai"
+     "P1"
     ],
     [
      "1",
-     "20",
-     "Rusk"
+     "P2"
     ],
     [
      "2",
-     "10",
-     "Chai"
+     "P1"
+    ],
+    [
+     "3",
+     "P2"
     ]
    ],
-   "note": "Yahan total **2 products** (Chai, Rusk) hain catalog mein.",
-   "who": "DHYAAN DO"
+   "note": "Shop table `products` mein total **2 products** hain (P1, P2)",
+   "who": "SIMPLE BHASHA MEIN"
   },
   {
    "type": "code",
-   "title": "Full [[Query]]",
+   "title": "Solution: [[HAVING + Count]]",
    "sticker": "💻",
    "file": "all_products.sql",
-   "code": "SELECT customer_id\nFROM orders\nGROUP BY customer_id\nHAVING COUNT(DISTINCT product_id) = \n  (SELECT COUNT(*) FROM products);",
-   "note": "Subquery ne total 2 items return kiye, ab bus match karna hai.",
+   "code": "SELECT cust_id\nFROM orders\nGROUP BY cust_id\nHAVING\n  COUNT(DISTINCT prod_id) = (\n    SELECT COUNT(*)\n    FROM products\n  );",
+   "note": "Subquery store ke **total products** (2) count karti hai",
    "who": "BHAI TIP 💡"
   },
   {
    "type": "concept",
-   "title": "Logic [[Breakdown]]",
-   "sticker": "🧩",
+   "title": "Query ka [[Breakdown]]",
+   "sticker": "🔍",
    "points": [
-    "**GROUP BY**: Har customer ka shopping bundle banaya.",
-    "**Subquery**: Poore catalog mein **2 items** hain (10, 20).",
-    "**HAVING**: Check kiya kis customer ke unique items **2** hain."
+    "**GROUP BY cust_id**: Har user ka alag group",
+    "**COUNT(DISTINCT)**: Cust 1 ne 2, baakiyon ne 1 liya",
+    "**Subquery**: Shop catalog ka total count (2)",
+    "**HAVING**: Match hua toh row result mein aayegi"
    ],
-   "note": "Bole toh: Jiska score = full marks, wohi top karega! 💯",
-   "who": "SIMPLE BHASHA MEIN"
+   "note": "DISTINCT zaroori hai taaki repeat item count na badhaye",
+   "who": "DHYAAN DO"
   },
   {
    "type": "table",
-   "title": "[[Dry Run]] result",
+   "title": "Dry Run: [[Counts check]]",
    "sticker": "⚙️",
    "columns": [
-    "CID",
-    "BOUGHT",
-    "TOTAL"
+    "cust_id",
+    "bought",
+    "match?"
    ],
    "rows": [
     [
      "1",
      "2",
-     "2"
+     "✅ 2 == 2"
     ],
     [
      "2",
      "1",
-     "2"
+     "❌ 1 != 2"
+    ],
+    [
+     "3",
+     "1",
+     "❌ 1 != 2"
     ]
    ],
    "highlight": [
     0
    ],
-   "note": "C1 ne items 10 aur 20 liye (count 2), jo total 2 ke barabar hai.",
-   "who": "DHYAAN DO"
+   "note": "Cust 1 ne dono P1 aur P2 liye, isliye match ho gaya!",
+   "who": "SIMPLE BHASHA MEIN"
   },
   {
    "type": "table",
    "title": "Final [[Result]]",
    "sticker": "🏆",
    "columns": [
-    "customer_id"
+    "cust_id"
    ],
    "rows": [
     [
      "1"
     ]
    ],
-   "note": "C1 ne dono (Chai, Rusk) liye, isliye wahi answer row hai.",
-   "who": "INTERVIEW TIP"
+   "highlight": [
+    0
+   ],
+   "followup": {
+    "q": "Agar customer ne same cheez 2 baar li ho to?",
+    "a": "**COUNT(DISTINCT prod_id)** lagaya hai, duplicate khareedne par bhi 1 hi count hoga."
+   }
   },
   {
    "type": "mistake",
-   "wrong": "COUNT(*) = (SELECT COUNT(*) FROM products)",
-   "right": "COUNT(DISTINCT product_id) = (SELECT...)",
-   "why": "Agar C1 ne 'Chai' 2 baar li, toh bina DISTINCT ke count 2 dikhega par item 1 hi hai 🛑"
+   "wrong": "HAVING COUNT(prod_id) = (SELECT COUNT(*) FROM products)",
+   "right": "HAVING COUNT(DISTINCT prod_id) = (SELECT COUNT(*) FROM products)",
+   "why": "Bina DISTINCT ke, ek hi item 2 baar lene par bhi match maan lega ❌"
   },
   {
    "type": "recap",
    "points": [
-    "Isse **Relational Division** kehte hain",
-    "**GROUP BY** se customer bundle karo",
-    "**HAVING** mein count check karo",
-    "**Subquery** se total catalog count laao"
+    "Problem ko **Relational Division** kehte hain",
+    "**GROUP BY cust_id** se user bundles banao",
+    "**COUNT(DISTINCT)** se duplicates handle karo",
+    "**HAVING = Subquery** se total items match karo"
    ]
   }
  ],
- "caption": "Sab kuch kharidne wala customer? 🛍️ Interview query\n\nIs post mein:\n✅ Interview query: Bought all products\n✅ COUNT(DISTINCT) ka logic\n✅ Subquery with HAVING\n✅ Dry run with real values\n✅ Common mistake to avoid\n\nSQL Series · Part 157\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlqueries #learnsql #sqltips #sqltraining #database #mysql #postgresql #dataanalytics #dataanalyst #datascience #coding #programming #interviewprep #sqlskills #sqlforbeginners #techhindi #codinghindi #dataanalysis #backend #softwareengineering #dbms #sqlcommands #sqlpractice #sqltutorial #datavisualization #analytics #itjobs #the30secdev",
+ "caption": "Shop ka har item kisne khareeda? 🛒\n\nIs post mein:\n✅ Relational Division ka concept\n✅ GROUP BY + HAVING ka magic\n✅ Subquery se catalog count nikalna\n✅ COUNT(DISTINCT) kyun zaroori hai\n\n💬 Comment karo: Example table mein Cust 1 ne kitne unique products khareede? (1 ya 2)\n\nSQL Series · Part 157\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #relationaldivision #sqlinterview #sqlinhindi #learnsql",
  "revisit_of": null,
  "interview": true,
  "qtype": "query"

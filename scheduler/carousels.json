@@ -2340,7 +2340,7 @@
   ]
  },
  "SQL157": {
-  "caption": "Sab kuch kharidne wala customer? 🛍️ Interview query\n\nIs post mein:\n✅ Interview query: Bought all products\n✅ COUNT(DISTINCT) ka logic\n✅ Subquery with HAVING\n✅ Dry run with real values\n✅ Common mistake to avoid\n\nSQL Series · Part 157\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlqueries #learnsql #sqltips #sqltraining #database #mysql #postgresql #dataanalytics #dataanalyst #datascience #coding #programming #interviewprep #sqlskills #sqlforbeginners #techhindi #codinghindi #dataanalysis #backend #softwareengineering #dbms #sqlcommands #sqlpractice #sqltutorial #datavisualization #analytics #itjobs #the30secdev",
+  "caption": "Shop ka har item kisne khareeda? 🛒\n\nIs post mein:\n✅ Relational Division ka concept\n✅ GROUP BY + HAVING ka magic\n✅ Subquery se catalog count nikalna\n✅ COUNT(DISTINCT) kyun zaroori hai\n\n💬 Comment karo: Example table mein Cust 1 ne kitne unique products khareede? (1 ya 2)\n\nSQL Series · Part 157\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #relationaldivision #sqlinterview #sqlinhindi #learnsql",
   "slides": [
    "01.jpg",
    "02.jpg",
