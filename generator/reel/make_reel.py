@@ -136,15 +136,26 @@ b2-b4 shows real SQL working (a live "demo", a typed "query", or "code" with its
   - interview patterns (top-N per group, nth highest, gaps & islands, YoY growth) -> typed "query" + "demo" dry run
 STORY FORMAT - choose the one that fits THIS topic best (a format may repeat across reels; the topic decides);
 put its name in "format" and say why in "plan".
-SCROLL-STOPPING HOOK (user 2026-12-13): the FIRST sentence is <= 8 words and stops the scroll in 1.5 s -
-a challenge, a bold claim or a "you are doing it wrong" (e.g. "90% log ye query galat likhte hain",
-"Interview mein ye sawaal pakka aayega"), never a slow intro like "SELECT * se shuru...".
-The HOOK line follows the format's hook pattern (Hinglish, a question or a bold line):
+SCROLL-STOPPING HOOK (user 2026-12-13): the FIRST sentence is <= 8 words and stops the scroll in 1.5 s.
+Our own data (130 reels): BOLD STATEMENT / TRAP hooks got ~450 views on average, plain QUESTION hooks ~265.
+So the hook is a bold claim, a surprising fact, a trap or a "you are doing it wrong" - NOT an open question
+("Interviewer ne poocha ...?", "Kya tum jaante ho ...?"). A tiny teaser question is OK only if the answer comes
+right after it in the hook ("SQL mein loop? Haan bhai, ho sakta hai"). Never a slow intro ("SELECT * se shuru...").
+Our best hooks so far (views) - match this energy, do not copy:
+  1938 "Tum SELECT pehle likhte ho, SQL usse pehle padhta hi nahi 🤯"
+  1458 "SQL mein loop? Haan bhai, ho sakta hai 🔁"
+  1405 "GROUP BY rows kha jaata hai, ye nahi khaata 🪟"
+  1346 "Gap in IDs? Churao mat, dhundho! 🔍"
+  1290 "LEFT JOIN: koi customer peeche nahi chhootega 🫂"
+  1271 "LAST_VALUE ka trap jisme 90% log phaste hain 🪤"
+  1269 "Do toppers ke same marks, ab rank pe jhagda 🥈"
+  1198 "Grand total ke liye calculator mat uthao 🧾"
+The HOOK line follows the format's hook pattern (Hinglish, a bold line):
   - BUG HUNT: "Ye query galat rows de rahi hai, bug dhoondo 👀" -> wrong rows -> find the bug -> fix -> right rows
   - BEFORE / AFTER: "Meri query pehle vs ab" (no made-up timings: show the difference in rows read / steps) -> the slow / wrong way, then the right way, side by side
-  - REAL WORLD: "Swiggy tumhara order kaise dhoondta hai?" -> a Swiggy / bank / Instagram / Flipkart table
-  - BUILD-UP: "SELECT * se shuru, ek clause at a time" -> the result changes on screen after each clause
-  - INTERVIEWER ASKS: "Interviewer ne poocha: ___?" -> think -> solve live
+  - REAL WORLD: "Swiggy tumhara order aise dhoondta hai" -> a Swiggy / bank / Instagram / Flipkart table
+  - BUILD-UP: "Ek query, 3 clause, poora jawab" -> the result changes on screen after each clause
+  - INTERVIEWER ASKS: "Interviewer ye pakka poochega: ___" (a statement, not a question) -> think -> solve live
   - MYTH VS FACT: "Sab bolte hain ___. Sach ye hai" -> the belief, then a demo that breaks it
   - SPEED RUN: "___ 3 tareekon se, 30 second mein" -> 2-3 ways, which one to use when
   - POV: "POV: tumne ___ kar diya 💀" -> the disaster on the rows -> how the topic saves you
@@ -555,9 +566,9 @@ HOOK_PATTERNS = {
     "BUG HUNT": ([r"bug|galat|wrong"], "Ye query galat rows de rahi hai, bug dhoondo 👀"),
     "BEFORE AFTER": ([r"pehle|before", r"\bab\b|after|baad|now"], "Meri query pehle poori table padhti thi, ab sirf index - kaise?"),
     "REAL WORLD": ([r"swiggy|zomato|flipkart|instagram|bank|upi|amazon|uber|netflix|paytm|zepto|blinkit|ola"],
-                   "Swiggy tumhara order kaise dhoondta hai?"),
-    "BUILD UP": ([r"select \*|ek clause|one clause|step by step"], "SELECT * se shuru, ek clause at a time"),
-    "INTERVIEWER ASKS": ([r"interview"], "Interviewer ne poocha: ___?"),
+                   "Swiggy tumhara order aise dhoondta hai"),
+    "BUILD UP": ([r"clause|step by step|ek ek|line by line"], "Ek query, 3 clause, poora jawab"),
+    "INTERVIEWER ASKS": ([r"interview"], "Interviewer ye pakka poochega: ___"),
     "MYTH VS FACT": ([r"sab bolte|log bolte|myth|sach"], "Sab bolte hain ___. Sach ye hai"),
     "SPEED RUN": ([r"tareek|ways|\d+\s*sec"], "___ 3 tareekon se, 30 second mein"),
     "POV": ([r"^\W*pov"], "POV: tumne WHERE bhool ke DELETE chala diya 💀"),
@@ -568,7 +579,7 @@ HOOK_PATTERNS = {
     "STORYTIME": ([r"\b(meri|mera|maine|mujhe)\b"], "Meri query galat rows de rahi thi, phir ye seekha"),
     "HOT TAKE": ([r"unpopular|hot take"], "Unpopular opinion: ___"),
     "TIER LIST": ([r"rank|tier"], "Saare ___ ranked, worst to best"),
-    "REPLY TO COMMENT": ([r"poocha|pucha|comment|asked"], "Kisi ne poocha: ___? Dekho"),
+    "REPLY TO COMMENT": ([r"poocha|pucha|comment|asked"], "Kisi ne comment kiya: ___. Jawab ye raha"),
     "MISTAKES": ([r"galti|mistake"], "Interview clear karna hai? Ye galti mat karna"),
     "STEAL MY CHEAT SHEET": ([r"cheat ?sheet|steal"], "Meri ___ cheat sheet le lo 📸"),
 }
@@ -591,7 +602,7 @@ def check_script(sc, post):
     beats = sc.get("beats") or []
     if len(beats) != 7:
         raise ValueError(f"need 7 beats, got {len(beats)}")
-    check_hook(sc, str(beats[0].get("say", "")))
+    # check_hook(sc, ...) disabled 2026-12-13: forcing the format's example pattern made the AI copy it; data-driven hook rules below instead
     used = {e["format"] for e in earlier_reels(post) if e.get("format")}
     if sc.get("format") in used:  # a follow-up on a topic must not look like the earlier post
         raise ValueError(f'this topic already had a {sc["format"]} reel; pick a different story format')
@@ -683,7 +694,12 @@ def check_script(sc, post):
     if ENGINE == "gemini" and total > 165:  # target 30-45 s; user allows ~10-15 s more (<= ~60 s)
         raise ValueError(f"the script is {total} words (~{total // 3} s); cut it to 90-110 words - shorter lines, "
                          "keep only what teaches the topic")
-    first = re.split(r"(?<=[.!?])\s", beats[0]["cap"].strip())[0]
+    parts = re.split(r"(?<=[.!?])\s", beats[0]["cap"].strip())
+    first = parts[0]
+    if ENGINE == "gemini" and first.rstrip(" 🤔👀🧐").endswith("?") and (len(first.split()) > 5 or len(parts) < 2):
+        raise ValueError(f'hook "{first}" is an open question - question hooks get ~40% fewer views here. Use a bold '
+                         'statement / trap (e.g. "GROUP BY rows kha jaata hai, ye nahi khaata"), or a 2-4 word teaser '
+                         'question answered right away ("SQL mein loop? Haan bhai, ho sakta hai")')
     if ENGINE == "gemini" and len(first.split()) > 13:  # target 8 words; user allows 4-5 more
         raise ValueError(f'hook first sentence "{first}" is {len(first.split())} words; make it <= 8 words that stop '
                          'the scroll (a challenge / bold claim, e.g. "90% log ye query galat likhte hain")')

@@ -13,7 +13,7 @@ REPO_ROOT = os.path.dirname(HERE)
 # (one carousel per reel, never ahead of the reels)
 # user 2026-12-13: 4 fixed peak times a day (IST 09:00, 13:00, 18:00, 21:00), reel + its carousel together.
 # A run waits at most BUDGET, then hands over to the next run (2-3 runs between slots); posting happens only at a slot.
-TIMES = {"reel": [(3, 30), (7, 30), (12, 30), (15, 30)]}  # IST 09:00, 13:00, 18:00, 21:00
+TIMES = {"reel": [(2, 30), (7, 30), (12, 30), (16, 0)]}  # IST 08:00, 13:00, 18:00, 21:30 (best hours in our data)
 MIN_SLOT_GAP = timedelta(hours=2, minutes=30)
 EVERY = {}
 POLL = 300
