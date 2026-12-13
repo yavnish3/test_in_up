@@ -510,7 +510,7 @@ def upload_slide(png, pid):
     transformation, and the grainy covers are ~6x smaller than PNG."""
     jpg = png[:-4] + ".jpg"
     try:
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", png, "-q:v", "3", jpg], check=True, timeout=120)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", png, "-q:v", "2", jpg], check=True, timeout=120)
     except (OSError, subprocess.SubprocessError) as e:
         print(f"  jpg conversion failed ({e}); uploading the PNG", flush=True)
         jpg = png
