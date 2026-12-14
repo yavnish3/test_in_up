@@ -2488,5 +2488,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL167": {
+  "caption": "Har mahine ka topper kaun? SQL se dhoondo 🏆\n\nIs post mein:\n✅ Top per group logic\n✅ Month-wise ranking\n✅ Window function with GROUP BY\n✅ Dry run aur breakdown\n\n💬 Comment karo: Agar Feb mein Food 500 hota, toh topper kaun hota?\n\nSQL Series · Part 167\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #dataanalytics #learnsql #sqlinhindi #coding #dataanalysis #database #mysql",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

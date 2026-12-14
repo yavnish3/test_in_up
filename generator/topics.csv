@@ -165,3 +165,4 @@ SQL163,Interview Prep,CTE vs Temp Table,"CTE = Short-lived (Single query), Temp 
 SQL164,Interview Prep,Same Salary Employees,"Pehle repeating salaries dhoondo, GROUP BY + HAVING COUNT > 1 use karo, Subquery se main table filter karo, Unique values apne aap bahar ho jayengi",
 SQL165,Interview Prep,Isolation Levels,"Isolation = Transaction visibility rules, 4 types: Loose (fast) to Strict (safe), Read Committed sabse zyada use hota hai, Strictness badhne se speed kam ho sakti hai",
 SQL166,Interview Prep,Request Accept Rate,"Accept Rate = Unique Accepts / Total Requests, COUNT(DISTINCT) se duplicates handle karo, IFNULL lagao division error se bachne ke liye, ROUND se result ko clean (0.00) format do",
+SQL167,Interview Prep,Top Category per Month,"Month extraction zaroori hai, PARTITION BY month rank lagao, WHERE rank = 1 se top chuno, Window functions grouping mein king hain",

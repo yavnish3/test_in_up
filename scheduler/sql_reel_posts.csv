@@ -1620,3 +1620,16 @@ SQL Series · Part 166
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #dataanalytics #database #interviewprep #datascience",
+SQL167,Interview Prep,Top Category per Month,,Part 167 | Top Category per Month,"Har mahine ka Topper kaun? SQL se dhoondo 🏆
+
+✅ Month extraction zaroori hai
+✅ PARTITION BY month se rank lagao
+✅ WHERE rank = 1 se top chuno
+✅ Window functions grouping mein king hain
+
+💬 Comment karo: Agar sales tie ho toh RANK kya return karega?
+
+SQL Series · Part 167
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #windowfunctions #sqlqueries",
