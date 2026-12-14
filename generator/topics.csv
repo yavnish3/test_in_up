@@ -168,3 +168,4 @@ SQL166,Interview Prep,Request Accept Rate,"Accept Rate = Unique Accepts / Total 
 SQL167,Interview Prep,Top Category per Month,"Month extraction zaroori hai, PARTITION BY month rank lagao, WHERE rank = 1 se top chuno, Window functions grouping mein king hain",
 SQL168,Interview Prep,Clustered vs Non-Clust.,"Clustered = table ka physical order, Har table pe sirf 1 clustered index, Non-Clustered = alag pointers (multiple OK), PK clustered hoti hai, filter cols non-clustered",
 SQL169,Interview Prep,Students & Exams,"Har combo ke liye CROSS JOIN best hai., Missing data match karne ke liye LEFT JOIN., COUNT(column) NULL ko skip karke 0 deta hai., Reporting queries mein ye pattern super hit hai 🎯",
+SQL170,Interview Prep,What is a Cursor,"Cursor = Row-by-row pointer, Steps: Declare → Open → Fetch → Close, Types: Forward-only, Scrollable, Rule: Use only when necessary",

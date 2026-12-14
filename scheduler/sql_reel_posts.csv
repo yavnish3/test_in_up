@@ -1660,3 +1660,17 @@ SQL Series · Part 169
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #dataanalytics #backend #coding",
+SQL170,Interview Prep,What is a Cursor,,Part 170 | What is a Cursor,"SQL mein loop? Haan, Cursor ka scene samajhte hain bro! 🔄
+
+✅ Cursor = Row-by-row pointer
+✅ Process: Declare → Open → Fetch → Close
+✅ Types: Forward-only & Scrollable
+✅ Performance: Slow (use only when necessary)
+
+💬 Comment karo: Cursor fast hota hai ya slow?
+
+SQL Series · Part 170
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #the30secdev",
