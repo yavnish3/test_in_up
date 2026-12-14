@@ -1633,3 +1633,16 @@ SQL Series · Part 167
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #dataanalytics #windowfunctions #sqlqueries",
+SQL168,Interview Prep,Clustered vs Non-Clust.,,Part 168 | Clustered vs Non-Clust.,"Clustered vs Non-Clustered? 📖
+
+✅ Clustered = Table ka physical order
+✅ Non-Clustered = Separate pointer list
+✅ Har table par sirf 1 Clustered index ho sakta hai
+
+💬 Comment karo: Kya Primary Key hamesha clustered hoti hai?
+
+SQL Series · Part 168
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #indexing #backend #programming",
