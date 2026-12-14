@@ -1646,3 +1646,17 @@ SQL Series · Part 168
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #indexing #backend #programming",
+SQL169,Interview Prep,Students & Exams,,Part 169 | Students & Exams,"Har student + Har subject = CROSS JOIN 🎯
+
+✅ Har combo ke liye CROSS JOIN use karo
+✅ Missing data ke liye LEFT JOIN best hai
+✅ COUNT(column) NULL ko skip karke 0 deta hai
+✅ Reporting queries ka Master Pattern!
+
+💬 Comment karo: CROSS JOIN mein kitne rows aayenge agar 5 students aur 3 subjects hon?
+
+SQL Series · Part 169
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #backend #coding",

@@ -2518,5 +2518,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL169": {
+  "caption": "Har student + Har subject = CROSS JOIN 🤝\n\nIs post mein:\n✅ Har student ke exams count karna\n✅ CROSS JOIN kyun zaroori hai\n✅ 0 count handle karne ka logic\n✅ Dry run with real values\n\n💬 Comment karo: Is query mein COUNT(*) use karte toh Alice-Phy ka result kya aata?\n\nSQL Series · Part 169\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #crossjoin #leftjoin #sqlinhindi #learnsql #dataanalyst #coding #dbms #sqlqueries",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
