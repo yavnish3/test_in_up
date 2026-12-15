@@ -1700,3 +1700,17 @@ SQL Series · Part 172
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #dataanalytics #sqlqueries #interviewprep",
+SQL173,Interview Prep,ISNULL vs COALESCE,,Part 173 | ISNULL vs COALESCE,"ISNULL vs COALESCE ka confusion aaj khatam! 🛠️
+
+✅ ISNULL sirf SQL Server mein chalta hai (2 args max)
+✅ COALESCE global standard hai aur list mein se pehla non-NULL uthata hai
+✅ MySQL mein replacement ke liye IFNULL use karein
+✅ Portable code ke liye hamesha COALESCE best hai
+
+💬 Comment karo: Interview mein tum kaunsa farq sabse pehle bologe? 👇
+
+SQL Series · Part 173
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #coding #backend #interviewtips",

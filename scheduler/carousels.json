@@ -2578,5 +2578,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL173": {
+  "caption": "ISNULL vs COALESCE? Dono NULL ke dushman hain! ⚖️\n\nIs post mein:\n✅ ISNULL (SQL Server) vs COALESCE (Global)\n✅ Multiple columns handle karna\n✅ MySQL ka special ISNULL trap\n✅ Interview follow-up questions\n\n💬 Comment karo: COALESCE(NULL, NULL, 5) ka output kya hoga?\n\nSQL Series · Part 173\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlserver #sqlinterview #sqlinhindi #learnsql #dataanalyst #database #coding #backend #mysql #postgresql",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
