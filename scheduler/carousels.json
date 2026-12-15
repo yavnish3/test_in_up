@@ -2608,5 +2608,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL175": {
+  "caption": "Dirty Read transaction ka sabse bada dushman hai ⚠️\n\nIs post mein:\n✅ Dirty read ka matlab (uncommitted data)\n✅ Real life example (Aman ka balance)\n✅ Kaise kaam karta hai (T1 vs T2)\n✅ Interview mein crisp jawab\n\n💬 Comment karo: Ek line mein apni definition likho 👇\n\nSQL Series · Part 175\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #dirtyread #sqlinterview #dbms #transactions #learnsql #sqlinhindi #coding #dataengineering #techhindi",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
