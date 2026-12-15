@@ -172,3 +172,4 @@ SQL170,Interview Prep,What is a Cursor,"Cursor = Row-by-row pointer, Steps: Decl
 SQL171,Interview Prep,Last Person in Bus,"Running Total is logic ka hero hai, Window Function use karna simple hai, WHERE se limit filter karo, ORDER BY DESC + LIMIT 1 winner deta hai",
 SQL172,Interview Prep,Price on a Date,"Target date ke baad ka data filter out karo., PARTITION BY product zaroori hai., ORDER BY date DESC se latest upar aayega., Inner query/CTE se Rank 1 filter karo.",
 SQL173,Interview Prep,ISNULL vs COALESCE,"ISNULL: SQL Server only, 2 args, COALESCE: SQL Standard, many args, COALESCE pehla non-NULL uthata hai, Portable code ke liye COALESCE best",
+SQL174,Interview Prep,Biggest Single Number,"Single number = jo sirf ek baar aaye., GROUP BY + HAVING se filter karo., MAX() se sabse bada dhoondo., No match? Result NULL aayega.",

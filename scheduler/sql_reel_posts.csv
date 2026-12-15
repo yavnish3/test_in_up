@@ -1714,3 +1714,17 @@ SQL Series · Part 173
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #coding #backend #interviewtips",
+SQL174,Interview Prep,Biggest Single Number,,Part 174 | Biggest Single Number,"Sabse bada single number? 90% log yahan phaste hain! 🪤
+
+✅ GROUP BY + HAVING se duplicates filter karo
+✅ Subquery use karke aggregation manage karo
+✅ MAX() handle karta hai final calculation
+✅ Empty result par logically NULL return hoga
+
+💬 Comment karo: Agar subquery ka alias hata dein toh kya query chalegi?
+
+SQL Series · Part 174
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #backend #interviewtips",
