@@ -1728,3 +1728,32 @@ SQL Series · Part 174
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #dataanalytics #backend #interviewtips",
+SQL175,Interview Prep,Dirty Read,,Part 175 | Dirty Read,"Transaction mein Dirty Read kya hai? 🧐
+
+✅ Dirty Read = Uncommitted data padhna
+✅ Rollback hone par data galat ho jata hai
+✅ Solution: Read Committed isolation level
+✅ Ye DB inconsistency ka bada karan hai
+
+💬 Comment karo: Read Committed ka default level kya hota hai?
+
+SQL Series · Part 175
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #dirtyread #coding",
+SQL176,Interview Prep,Tree Node Type,,Part 176 | Tree Node Type,"Tree nodes pehchano: Root ya Leaf? 🌳
+
+Interview mein ye hierarchy wala sawaal aksar pucha jaata hai. Logic simple hai:
+✅ p_id IS NULL matlab Root node
+✅ id agar p_id ki list mein hai toh Inner node
+✅ Baaki sab default Leaf nodes
+⚠️ Danger: Subquery mein NULL ho toh NOT IN kabhi use mat karna!
+
+💬 Comment karo: AGAR table mein 1 hi row ho toh uska type kya hoga?
+
+SQL Series · Part 176
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #interviewprep #coding #techhindi",
