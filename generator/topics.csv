@@ -170,3 +170,4 @@ SQL168,Interview Prep,Clustered vs Non-Clust.,"Clustered = table ka physical ord
 SQL169,Interview Prep,Students & Exams,"Har combo ke liye CROSS JOIN best hai., Missing data match karne ke liye LEFT JOIN., COUNT(column) NULL ko skip karke 0 deta hai., Reporting queries mein ye pattern super hit hai 🎯",
 SQL170,Interview Prep,What is a Cursor,"Cursor = Row-by-row pointer, Steps: Declare → Open → Fetch → Close, Types: Forward-only, Scrollable, Rule: Use only when necessary",
 SQL171,Interview Prep,Last Person in Bus,"Running Total is logic ka hero hai, Window Function use karna simple hai, WHERE se limit filter karo, ORDER BY DESC + LIMIT 1 winner deta hai",
+SQL172,Interview Prep,Price on a Date,"Target date ke baad ka data filter out karo., PARTITION BY product zaroori hai., ORDER BY date DESC se latest upar aayega., Inner query/CTE se Rank 1 filter karo.",

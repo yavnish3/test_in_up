@@ -1686,3 +1686,17 @@ SQL171,Interview Prep,Last Person in Bus,,Part 171 | Last Person in Bus,"Running
 SQL Series · Part 171
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 #sql #database #analytics #dataengineering #interviewprep",
+SQL172,Interview Prep,Price on a Date,,Part 172 | Price on a Date,"Past date ki price nikaalna real interview trap hai 🪤
+
+✅ Future data filter out karo
+✅ PARTITION BY product zaroori hai
+✅ RANK() se latest date pick karo
+✅ CTE use karo clean code ke liye
+
+💬 Comment karo: Agar ek hi din 2 prices ho, toh kya use karoge?
+
+SQL Series · Part 172
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #sqlqueries #interviewprep",
