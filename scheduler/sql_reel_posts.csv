@@ -1813,3 +1813,16 @@ SQL Series · Part 180
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #backend #dataengineering #coding",
+SQL181,Interview Prep,Find Duplicate Emails,SQL086,Part 181 | Find Duplicate Emails,"Ek email, do log? Duplicates pakdo! 🪤
+
+✅ GROUP BY se same items ka bundle banao
+✅ COUNT(*) > 1 matlab duplicate data
+✅ Aggregates filter karne ke liye HAVING use karo
+
+💬 Comment karo: WHERE aggregate functions ke sath chalta hai? (Haan/Nahi)
+
+SQL Series · Part 181
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #backend #interviewtips",

@@ -179,3 +179,4 @@ SQL177,Interview Prep,Employee Hierarchy,"Recursive CTE hierarchy ke liye best h
 SQL178,Interview Prep,View vs Table,"Table = Storage, View = Virtual Window., View disk space nahi leta (except Materialized)., Security aur simplicity ke liye View best hai., Base table delete = View dead.",
 SQL179,Interview Prep,Exchange Seats,"Problem: Adjacent student names swap karo, Odd ID: LEAD se aage wala naam lao, Even ID: LAG se peeche wala naam lao, Edge Case: Last odd ID ko waisa hi rakho",
 SQL180,Interview Prep,Types of Constraints,"Constraints = Data ke security rules, PK, Unique, Check, Not Null, Default, Data integrity maintain karte hain, Interview ka favourite topic",
+SQL181,Interview Prep,Find Duplicate Emails,"GROUP BY se same items ka group banao, COUNT(*) se unki ginti karo, HAVING se groups par condition lagao, Duplicate matlab COUNT > 1",SQL086
