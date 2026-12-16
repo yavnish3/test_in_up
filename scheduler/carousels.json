@@ -2668,5 +2668,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL179": {
+  "caption": "Adjacent seats swap karne ka logic! 💺\n\nIs post mein:\n✅ Exchange Seats problem logic\n✅ LEAD aur LAG ka combination\n✅ Edge case: Last odd ID handling\n✅ Full query breakdown\n\n💬 Comment karo: Agar total 6 rows hoti, toh kya Vijay ka seat swap hota?\n\nSQL Series · Part 179\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #windowfunctions #sqlinhindi #learnsql #dataanalyst #coding #datascience #sqlqueries",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

@@ -1785,3 +1785,17 @@ SQL Series · Part 178
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #backend #programming #interviewtips",
+SQL179,Interview Prep,Exchange Seats,,Part 179 | Exchange Seats,"Adjacent seats swap logic: interviewer ka favorite trap! 🪤
+
+✅ Odd ID? LEAD use karke agla student lao
+✅ Even ID? LAG use karke pichla student lao
+✅ Last odd row ko handle karna mat bhoolna
+✅ Don't change IDs, always swap values!
+
+💬 Comment karo: SWAP
+
+SQL Series · Part 179
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #leetcode #programming #backend",
