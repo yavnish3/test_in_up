@@ -1771,3 +1771,17 @@ SQL Series · Part 177
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #engineering #backend #dataanalytics",
+SQL178,Interview Prep,View vs Table,,Part 178 | View vs Table,"View disk space nahi leta, par Table ki jaan hai 💀
+
+✅ Table is physical storage, View is logical window.
+✅ Views save disk space by storing only the query.
+✅ Base table delete = View becomes broken/dead.
+✅ Caution: Updating a View changes the underlying table data!
+
+💬 Comment karo: Interview mein tum kaunsa farq sabse pehle bologe? 👇
+
+SQL Series · Part 178
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #interviewtips",

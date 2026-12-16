@@ -2653,5 +2653,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL178": {
+  "caption": "Table vs View: Asli antar kya hai? 🪟\n\nInterviewer ka favourite sawaal! Dono dikhte table jaise hain, par kaam alag hai.\n\nIs post mein:\n✅ Table vs View definition\n✅ Disk space ka logic\n✅ Kab kise use karein\n✅ Updatability ka sach\n\n💬 Comment karo: Agar View delete karein, toh kya Table ka data delete hoga? (Haan/Nahi)\n\nSQL Series · Part 178\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #learnsql #sqlinhindi #dataanalyst #dbms #database #backend #coding #programming #dataengineering",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
