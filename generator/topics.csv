@@ -175,3 +175,4 @@ SQL173,Interview Prep,ISNULL vs COALESCE,"ISNULL: SQL Server only, 2 args, COALE
 SQL174,Interview Prep,Biggest Single Number,"Single number = jo sirf ek baar aaye., GROUP BY + HAVING se filter karo., MAX() se sabse bada dhoondo., No match? Result NULL aayega.",
 SQL175,Interview Prep,Dirty Read,"Dirty Read = Uncommitted data padhna, Rollback hua toh data galat ho gaya, Solution: Read Committed isolation level, DB inconsistency ka sabse bada karan",
 SQL176,Interview Prep,Tree Node Type,"`p_id` NULL matlab Root node 🌳, `id` in `p_id` list matlab Inner 🌿, Baaki saare Leaf nodes hote hain 🍃, NOT IN + NULL values = big trap! ⚠️",
+SQL177,Interview Prep,Employee Hierarchy,"Recursive CTE hierarchy ke liye best hai, Anchor part se CEO/Root start hota hai, JOIN se levels connect hote hain, CONCAT se pura path build hota hai",

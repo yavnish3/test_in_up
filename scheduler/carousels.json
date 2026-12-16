@@ -2638,5 +2638,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL177": {
+  "caption": "Interviewer: \"Employee tree nikaalo\" 🌳\n\nIs post mein:\n✅ Employee Hierarchy logic\n✅ Recursive CTE ka use case\n✅ Path kaise build karte hain\n✅ Dry run step-by-step\n\n💬 Comment karo: Is example mein 'Raj' kis round mein select hua?\n\nSQL Series · Part 177\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #dataanalyst #sqlinterview #learnsql #coding #database #hierarchy #sqlinhindi #dataengineering",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
