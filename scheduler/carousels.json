@@ -2683,5 +2683,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL180": {
+  "caption": "Data ki safety? SQL constraints se bolo! 🛡️\n\nIs post mein:\n✅ Constraint kya hai (rules)\n✅ CREATE TABLE example\n✅ Constraints ke types\n✅ Interview mein kya bolna hai\n\n💬 Comment karo: Ek line mein apni definition likho 👇\n\nSQL Series · Part 180\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqltips #learnsql #sqlinhindi #dataanalyst #coding #database #constraints #sqlinterview #dataengineering",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

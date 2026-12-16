@@ -1799,3 +1799,17 @@ SQL Series · Part 179
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #leetcode #programming #backend",
+SQL180,Interview Prep,Types of Constraints,,Part 180 | Types of Constraints,"Tumhara data safe nahi hai bina SQL constraints ke! 🔒
+
+✅ Constraints = Data security rules
+✅ PK, Unique, Check, Not Null, Default
+✅ Maintain Data Integrity
+✅ ALTER TABLE se baad mein bhi add ho sakte hain
+
+💬 Comment karo: PRIMARY KEY null values allow karti hai? (Yes/No)
+
+SQL Series · Part 180
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #dataengineering #coding",
