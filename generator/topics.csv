@@ -182,3 +182,4 @@ SQL180,Interview Prep,Types of Constraints,"Constraints = Data ke security rules
 SQL181,Interview Prep,Find Duplicate Emails,"GROUP BY se same items ka group banao, COUNT(*) se unki ginti karo, HAVING se groups par condition lagao, Duplicate matlab COUNT > 1",SQL086
 SQL182,Interview Prep,Max Orders per Cust,"GROUP BY se customer grouping, COUNT(*) se orders ki ginti, ORDER BY DESC se winner top par, LIMIT 1 se sirf top row fetch",
 SQL183,Interview Prep,GROUP BY vs DISTINCT,"DISTINCT: Unique values dhoondna, GROUP BY: Data bundle + math, DISTINCT aggregates ke saath nahi, Performance mostly dono ki same",SQL011
+SQL184,Interview Prep,Customer Retention,"Retention = Common users across months, INTERSECT sabse clean logic hai, MySQL mein INNER JOIN alternative, Business reports ka must-know sawal",

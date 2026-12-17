@@ -1840,3 +1840,28 @@ SQL Series · Part 182
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #dataanalytics #backend #coding",
+SQL183,Interview Prep,GROUP BY vs DISTINCT,SQL011,Part 183 | GROUP BY vs DISTINCT,"DISTINCT vs GROUP BY confusion? Bro, trap mat bano! 🪤
+
+✅ DISTINCT: Unique values nikalne aur cleaning ke liye
+✅ GROUP BY: Data bundling aur math calculations ke liye
+✅ SUM/AVG aggregates sirf GROUP BY ke saath chalte hain
+✅ Dono ki performance generally identical hoti hai
+
+💬 Comment karo: Total nikalne ke liye kya use karoge?
+
+SQL Series · Part 183
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #backend #interviewtips",
+SQL184,Interview Prep,Customer Retention,,Part 184 | Customer Retention,"Customer retention? Query se nikalo, scene simple hai bro. 📦
+
+✅ Retention = Common users across months
+✅ INTERSECT sabse clean logic hai
+✅ MySQL mein INNER JOIN alternative
+
+💬 Comment karo: Retention nikalne ka aur kya trick hai?
+
+SQL Series · Part 184
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #dataanalytics #interviewtips #database #coding",
