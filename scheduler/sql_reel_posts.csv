@@ -1826,3 +1826,17 @@ SQL Series · Part 181
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #dataanalytics #backend #interviewtips",
+SQL182,Interview Prep,Max Orders per Cust,,Part 182 | Max Orders per Cust,"Top customer nikaalna hai? 90% log MAX mein phaste hain 🪤
+
+✅ GROUP BY se bundling
+✅ COUNT(*) se counting
+✅ ORDER BY + LIMIT 1 for winner
+✅ SQL aggregates avoid nesting
+
+💬 Comment karo: Agar top 3 customers chahiye toh query mein kya badlav karenge?
+
+SQL Series · Part 182
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #backend #coding",

@@ -180,3 +180,4 @@ SQL178,Interview Prep,View vs Table,"Table = Storage, View = Virtual Window., Vi
 SQL179,Interview Prep,Exchange Seats,"Problem: Adjacent student names swap karo, Odd ID: LEAD se aage wala naam lao, Even ID: LAG se peeche wala naam lao, Edge Case: Last odd ID ko waisa hi rakho",
 SQL180,Interview Prep,Types of Constraints,"Constraints = Data ke security rules, PK, Unique, Check, Not Null, Default, Data integrity maintain karte hain, Interview ka favourite topic",
 SQL181,Interview Prep,Find Duplicate Emails,"GROUP BY se same items ka group banao, COUNT(*) se unki ginti karo, HAVING se groups par condition lagao, Duplicate matlab COUNT > 1",SQL086
+SQL182,Interview Prep,Max Orders per Cust,"GROUP BY se customer grouping, COUNT(*) se orders ki ginti, ORDER BY DESC se winner top par, LIMIT 1 se sirf top row fetch",
