@@ -1865,3 +1865,17 @@ SQL Series · Part 184
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #dataanalytics #interviewtips #database #coding",
+SQL185,Interview Prep,What is a Trigger,SQL089,Part 185 | What is a Trigger,"SQL ka automation weapon? Trigger! ⚡
+
+✅ Trigger = Event-driven automation
+✅ INSERT, UPDATE, DELETE pe auto-fire
+✅ BEFORE for validation, AFTER for logging
+✅ No manual CALL possible
+
+💬 Comment karo: Kya trigger se INFINITE loop ho sakta hai?
+
+SQL Series · Part 185
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #triggers",

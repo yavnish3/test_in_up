@@ -2758,5 +2758,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL185": {
+  "caption": "SQL ka automation weapon? Trigger! ⚡\n\nIs post mein:\n✅ Trigger kya hai (auto-run logic)\n✅ BEFORE vs AFTER ka farq\n✅ Real example: Auto stock update\n✅ Interview follow-up tips\n\n💬 Comment karo: Kya ek table pe multiple triggers ho sakte hain?\n\nSQL Series · Part 185\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqltriggers #database #sqlinhindi #learnsql #dataanalytics #backend #coding #sqlinterview #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
