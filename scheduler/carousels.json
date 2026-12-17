@@ -2728,5 +2728,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL183": {
+  "caption": "DISTINCT vs GROUP BY: Interview mein confuse mat hona! ⚔️\n\nIs post mein:\n✅ DISTINCT ka use (Unique values)\n✅ GROUP BY ka use (Calculations)\n✅ Query examples + Table results\n✅ Interview follow-up questions\n\n💬 Comment karo: Agar table mein 10 rows hain aur sab 'IT' hain, toh DISTINCT kitni rows dega?\n\nSQL Series · Part 183\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalytics #database #coding #programming #dataanalyst #backend",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
