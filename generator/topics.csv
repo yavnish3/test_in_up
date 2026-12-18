@@ -188,3 +188,4 @@ SQL186,Interview Prep,Window Frame Logic,"Window Frame = Calculation ki boundary
 SQL187,Interview Prep,Longest Streak,"ROW_NUMBER se counting karo, Date se RN minus karo, Same difference = Consecutive login, Group by count karke MAX chuno",
 SQL188,Interview Prep,CTE vs Subquery,"CTE query ko readable banata hai, Subquery simple filtering ke liye, CTE supports recursion (loops), Interviews mein CTE prefer karo",SQL040
 SQL189,Interview Prep,SQL Data Cleaning,"TRIM() leading & trailing space hatata hai, REPLACE() specific unwanted characters hatata, UPPER() / LOWER() casing standard karta hai, Data analysis se pehle cleaning zaroori hai",
+SQL190,Interview Prep,What is Surrogate Key,"Surrogate = Artificial unique ID 🆔, Business data se iska taluk nahi, Joins aur indexing mein tez ⚡, Unique aur permanent identity 🔒",
