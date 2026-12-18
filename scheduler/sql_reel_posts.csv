@@ -1879,3 +1879,16 @@ SQL Series · Part 185
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #backend #programming #triggers",
+SQL186,Interview Prep,Window Frame Logic,,Part 186 | Window Frame Logic,"Window Frame logic ka funda samjho 📏
+
+✅ Window Frame = Calculation boundary
+✅ ROWS BETWEEN = Physical rows count
+✅ UNBOUNDED PRECEDING = Start line
+✅ CURRENT ROW = Stop line
+
+💬 Comment karo: AGGREGATE
+
+SQL Series · Part 186
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #datascience #dataanalytics #database #coding",

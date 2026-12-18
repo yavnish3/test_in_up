@@ -184,3 +184,4 @@ SQL182,Interview Prep,Max Orders per Cust,"GROUP BY se customer grouping, COUNT(
 SQL183,Interview Prep,GROUP BY vs DISTINCT,"DISTINCT: Unique values dhoondna, GROUP BY: Data bundle + math, DISTINCT aggregates ke saath nahi, Performance mostly dono ki same",SQL011
 SQL184,Interview Prep,Customer Retention,"Retention = Common users across months, INTERSECT sabse clean logic hai, MySQL mein INNER JOIN alternative, Business reports ka must-know sawal",
 SQL185,Interview Prep,What is a Trigger,"Trigger = Event-driven automation, INSERT, UPDATE, DELETE pe active, BEFORE (check) vs AFTER (log), Integrity ke liye super weapon",SQL089
+SQL186,Interview Prep,Window Frame Logic,"Window Frame = Calculation ki boundary 📏, ROWS BETWEEN: Physical rows ginta hai, UNBOUNDED PRECEDING: Ekdum shuru se, CURRENT ROW: Jahan query abhi hai 🛑",

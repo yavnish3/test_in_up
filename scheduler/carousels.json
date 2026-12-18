@@ -2773,5 +2773,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL186": {
+  "caption": "Window Frame logic ka funda samjho 🖼️\n\nInterviewer poochega ki running total kaise banta hai, toh ye frame clause yaad rakhna!\n\nIs post mein:\n✅ Running Total logic step-by-step\n✅ UNBOUNDED PRECEDING ka matlab\n✅ Dry run with real values\n✅ ROWS vs RANGE ka difference\n\nComment karo: Agar hum 'AND 1 PRECEDING' likhte, toh result kya hota? 🤔\n\nSQL Series · Part 186\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlwindowfunctions #windowfunctions #sqlinterview #sqlinhindi #learnsql #dataanalytics #database #coding #backend",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
