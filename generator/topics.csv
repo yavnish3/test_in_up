@@ -186,3 +186,4 @@ SQL184,Interview Prep,Customer Retention,"Retention = Common users across months
 SQL185,Interview Prep,What is a Trigger,"Trigger = Event-driven automation, INSERT, UPDATE, DELETE pe active, BEFORE (check) vs AFTER (log), Integrity ke liye super weapon",SQL089
 SQL186,Interview Prep,Window Frame Logic,"Window Frame = Calculation ki boundary 📏, ROWS BETWEEN: Physical rows ginta hai, UNBOUNDED PRECEDING: Ekdum shuru se, CURRENT ROW: Jahan query abhi hai 🛑",
 SQL187,Interview Prep,Longest Streak,"ROW_NUMBER se counting karo, Date se RN minus karo, Same difference = Consecutive login, Group by count karke MAX chuno",
+SQL188,Interview Prep,CTE vs Subquery,"CTE query ko readable banata hai, Subquery simple filtering ke liye, CTE supports recursion (loops), Interviews mein CTE prefer karo",SQL040

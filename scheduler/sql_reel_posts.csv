@@ -1906,3 +1906,16 @@ SQL Series · Part 187
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #dataengineering #analytics #database #interviewprep",
+SQL188,Interview Prep,CTE vs Subquery,SQL040,Part 188 | CTE vs Subquery,"Subquery spaghetti band karo, CTE chuno bro! 🍝
+
+✅ CTE query ko readable banata hai
+✅ Subquery simple filtering ke liye
+✅ CTE supports recursion (loops)
+✅ Interviews mein CTE prefer karo
+
+💬 Comment karo: CTE keyword? (Answer: WITH)
+
+SQL Series · Part 188
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #cte #subquery #backend",
