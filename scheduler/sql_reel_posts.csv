@@ -1919,3 +1919,16 @@ SQL Series · Part 188
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #cte #subquery #backend",
+SQL189,Interview Prep,SQL Data Cleaning,,Part 189 | SQL Data Cleaning,"Dirty data tumhari SQL query doobayega! 🧼
+
+✅ TRIM() leading & trailing space hatata hai
+✅ REPLACE() specific unwanted characters hatata
+✅ UPPER() / LOWER() casing standard karta hai
+✅ Data analysis se pehle cleaning zaroori hai
+
+💬 Comment karo: Agar text ke beech wale spaces hatane ho toh kya use karoge?
+
+SQL Series · Part 189
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #datacleaning #database #backend #coding",

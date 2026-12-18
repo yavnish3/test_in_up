@@ -2818,5 +2818,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL189": {
+  "caption": "Dirty data analysis ko kharab karta hai! 🧹\n\nIs post mein:\n✅ TRIM() se extra spaces hatayein\n✅ REPLACE() se unwanted characters remove\n✅ Real-world cleaning breakdown\n✅ WHERE clause mein space handling\n\n💬 Comment karo: Agar ' a b ' pe TRIM lagayein toh length kitni bachegi?\n\nSQL Series · Part 189\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #datacleaning #sqlinterview #sqlinhindi #learnsql",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
