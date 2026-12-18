@@ -1,9 +1,9 @@
-# Watchdog report - 2026-12-19 02:59 IST
+# Watchdog report - 2026-12-19 03:20 IST
 
-**1 problem(s), 0 auto-fix(es), 14 ok**
+**1 problem(s), 0 auto-fix(es), 15 ok**
 
 ## Needs attention
-- Cloudinary credits 22.47/25.0
+- Cloudinary credits 22.48/25.0
 
 ## OK
 - Generate loop running
@@ -11,12 +11,13 @@
 - Reel loop running
 - YouTube loop running
 - no failed runs in the last 24 h
-- last reel 5.5 h ago (150 posted)
-- last carousel 5.4 h ago (150 posted)
-- last YouTube Short 3.8 h ago (130 uploaded)
-- next reels have videos (39 queued)
-- next carousels have slides (39 queued)
+- last reel 5.8 h ago (150 posted)
+- last carousel 5.8 h ago (150 posted)
+- last YouTube Short 0.1 h ago (131 uploaded)
+- next reels have videos (40 queued)
+- next carousels have slides (40 queued)
 - Gemini not pinged by the watchdog (saves quota)
 - Groq backup answers
 - Instagram token works (@the30secdev)
-- 189 topics, no exact repeats
+- SQL190 QA passed (What is Surrogate Key, reel 48s)
+- 190 topics, no exact repeats
