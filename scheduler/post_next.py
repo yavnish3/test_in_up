@@ -207,7 +207,8 @@ def main():
 YT_POSTED_URL = "https://raw.githubusercontent.com/yavnish3/test_y_30sec/main/yt/yt_posted.csv"
 
 
-def posted_on_both():
+def posted_on_both(kind="reel"):
+    """Ids posted on Instagram AND YouTube (YouTube names quick reels "SQLxxx-quick")."""
     import io
     try:
         resp = requests.get(YT_POSTED_URL, params={"t": int(time.time())}, timeout=30)
@@ -216,7 +217,9 @@ def posted_on_both():
     except Exception as e:
         print(f"Could not read YouTube's posted list ({e}): keeping the video")
         return []
-    return sorted(load_posted("reel") & yt)[-100:]
+    if kind == "quick":
+        yt = {i[:-6] for i in yt if i.endswith("-quick")}
+    return sorted(load_posted(kind) & yt)[-100:]
 
 
 def delete_from_cloudinary(kind, post_id, item, media):
@@ -226,8 +229,9 @@ def delete_from_cloudinary(kind, post_id, item, media):
         print("Cloudinary keys not set: keeping the files")
         return
     cloud = media.rstrip("/").rsplit("/", 1)[-1]
-    if kind == "quick":
-        groups = {"video": [f"insta/quick/{post_id}"]}
+    if kind == "quick":  # shared with the YouTube loop: delete only what is on both
+        both = posted_on_both("quick")
+        groups = {"video": [f"insta/quick/{i}" for i in both]} if both else {}
     elif kind == "reel":
         both = posted_on_both()
         groups = {"video": [f"insta/reel/{i}" for i in both], "image": [f"insta/thumbnails/{i}" for i in both]}

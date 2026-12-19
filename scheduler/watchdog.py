@@ -157,11 +157,16 @@ def last_time(rows, col="posted_at"):
 
 
 def check_posting():
-    for name, path, limit in (("Reel", "posted.csv", 17.0), ("Carousel", "posted_posts.csv", 17.0)):
-        rows = read_csv(os.path.join(HERE, path))
+    # since 2026-12-20 full reels + carousels go up at 18:00 + 21:30 only (quick reels at 08:00 + 13:00):
+    # any reel (full or quick) <= 17 h apart, carousels <= 23 h apart
+    for name, paths, limit in (("Reel", ("posted.csv", "posted_quick.csv"), 17.0), ("Carousel", ("posted_posts.csv",), 23.0)):
+        rows, dup = [], []
+        for path in paths:
+            part = read_csv(os.path.join(HERE, path)) if os.path.exists(os.path.join(HERE, path)) else []
+            ids = [r["id"] for r in part]
+            dup += sorted({i for i in ids if ids.count(i) > 1})
+            rows += part
         t = last_time(rows)
-        ids = [r["id"] for r in rows]
-        dup = sorted({i for i in ids if ids.count(i) > 1})
         if dup:
             bad(f"{name}s posted more than once: {dup}")
         if not t:
