@@ -102,8 +102,11 @@
       const active = t >= w.t - 0.03 && (!nxt || t < nxt.t - 0.03);
       const k = Math.max(0, 1 - (t - w.t) / 0.18);
       el.style.color = active ? (getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#FFC857') : '#FFFFFF';
-      el.style.opacity = t >= w.t - 0.03 ? 1 : 0.45;
-      el.style.transform = `scale(${active ? 1 + 0.2 * k : 1}) rotate(${active ? -2 * k : 0}deg)`;
+      // kinetic slam: each word lands on its spoken time (0.4 -> overshoot -> 1), not shown before
+      const d = t - (w.t - 0.03), x = Math.min(1, Math.max(0, d / 0.24)), c = 2.2;
+      const back = 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2);
+      el.style.opacity = d < 0 ? 0 : Math.min(1, d / 0.08);
+      el.style.transform = `scale(${0.4 + 0.6 * back + (active ? 0.08 : 0)}) rotate(${active ? -2 * k : 0}deg)`;
     });
     const e = Math.min(1, (t - g.start) / 0.12);
     capbox.style.transform = `translateY(${(1 - e) * 14}px)`;
