@@ -43,11 +43,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Wait until 5 hours after the last topic
+      - name: Wait until 8 hours after the last topic (user 2026-12-20, was 5 h)
         if: ${{ github.actor == 'github-actions[bot]' }}
         run: |
           last=$(cat scheduler/last_generated.txt 2>/dev/null || echo 0)
-          left=$(( last + 18000 - $(date +%s) ))
+          left=$(( last + 28800 - $(date +%s) ))
           if [ "$left" -gt 0 ]; then echo "Next topic in $(( left / 60 )) min"; sleep "$left"; fi
           git pull -q --rebase
 
@@ -67,7 +67,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           date +%s > scheduler/last_generated.txt
-          for f in scheduler/last_generated.txt scheduler/carousels.json scheduler/sql_reel_posts.csv generator/content generator/topics.csv scheduler/fix_queue.json; do
+          for f in scheduler/last_generated.txt scheduler/carousels.json scheduler/sql_reel_posts.csv scheduler/quick_posts.csv generator/content generator/topics.csv scheduler/fix_queue.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           git diff --cached --quiet && exit 0

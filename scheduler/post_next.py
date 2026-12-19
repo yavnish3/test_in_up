@@ -1,4 +1,4 @@
-"""Post the next reel or carousel."""
+"""Post the next reel, quick reel or carousel."""
 
 import csv
 import json
@@ -13,7 +13,7 @@ import requests
 from upload import check, create_container, graph_host, load_env, publish, wait_until_ready
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-POSTED = {"reel": "posted.csv", "carousel": "posted_posts.csv"}
+POSTED = {"reel": "posted.csv", "carousel": "posted_posts.csv", "quick": "posted_quick.csv"}
 
 
 MAX_TAGS = 30
@@ -88,6 +88,28 @@ def reel_queue():
     return {pid: f"{r['caption'].strip()}\n\n{(r.get('hashtags') or '').strip()}".strip() for pid, r in rows.items()}
 
 
+def quick_queue():
+    """Quick reels (10-15 s, no voice). One goes up only after its topic's full reel is posted, because its caption
+    sends people to that reel + carousel on the profile."""
+    path = os.path.join(HERE, "quick_posts.csv")
+    if not os.path.exists(path):
+        return {}
+    reels = load_posted("reel")
+    with open(path, encoding="utf-8-sig") as f:
+        return {r["id"].strip(): r for r in csv.DictReader(f) if r["id"].strip() in reels}
+
+
+def post_quick(base, user_id, token, media, post_id, item):
+    video_url = f"{media}/video/upload/insta/quick/{post_id}.mp4"
+    if not reachable(video_url):
+        raise SystemExit(f"Quick reel not found on Cloudinary: {video_url}")
+    dur = float(item.get("dur") or 12)
+    container_id = create_container(base, user_id, token, item["caption"], video_url=video_url,
+                                    thumb_offset=max(0, dur - 2.2) * 1000)  # cover = the finished result
+    wait_until_ready(base, container_id, token)
+    return publish(base, user_id, token, container_id)
+
+
 def carousel_queue():
     with open(os.path.join(HERE, "carousels.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -130,10 +152,10 @@ def main():
     args = sys.argv[1:]
     kind = next((a for a in args if a in POSTED), None)
     if not kind:
-        sys.exit("Usage: python post_next.py reel|carousel [--dry-run]")
+        sys.exit("Usage: python post_next.py reel|quick|carousel [--dry-run]")
     dry_run = "--dry-run" in args
 
-    queue = reel_queue() if kind == "reel" else carousel_queue()
+    queue = reel_queue() if kind == "reel" else quick_queue() if kind == "quick" else carousel_queue()
     posted = load_posted(kind)
     todo = sorted(pid for pid in queue if pid not in posted)
     if not todo:
@@ -142,7 +164,12 @@ def main():
     post_id = todo[0]
     item = queue[post_id]
     original = item
-    item = fill_hashtags(item, post_id) if kind == "reel" else {**item, "caption": fill_hashtags(item["caption"], post_id)}
+    if kind == "reel":
+        item = fill_hashtags(item, post_id)
+    elif kind == "quick":  # the AI's own few hashtags, never topped up
+        item = {**item, "caption": trim_hashtags(re.sub(r"\[\[|\]\]|\*\*", "", item["caption"]))}
+    else:
+        item = {**item, "caption": fill_hashtags(item["caption"], post_id)}
     print(f"=== {kind} {post_id} ({len(todo)} left) ===")
     print(item if kind == "reel" else item["caption"])
     if dry_run:
@@ -157,6 +184,8 @@ def main():
         try:
             if kind == "reel":
                 media_id = post_reel(base, user_id, token, media, post_id, item)
+            elif kind == "quick":
+                media_id = post_quick(base, user_id, token, media, post_id, item)
             else:
                 media_id = post_carousel(base, user_id, token, media, post_id, item)
             break
@@ -197,7 +226,9 @@ def delete_from_cloudinary(kind, post_id, item, media):
         print("Cloudinary keys not set: keeping the files")
         return
     cloud = media.rstrip("/").rsplit("/", 1)[-1]
-    if kind == "reel":
+    if kind == "quick":
+        groups = {"video": [f"insta/quick/{post_id}"]}
+    elif kind == "reel":
         both = posted_on_both()
         groups = {"video": [f"insta/reel/{i}" for i in both], "image": [f"insta/thumbnails/{i}" for i in both]}
         groups = {k: v for k, v in groups.items() if v}

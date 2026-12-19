@@ -1,0 +1,200 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+:root{--bg:#0B0716;--ink:#F4F1FF;--muted:#9C94B8;--gold:#FFC857;--pink:#FF4FD8;--cyan:#3DF5FF;--green:#5CFFB0;--red:#FF5C7A;
+--head:'Space Grotesk',system-ui,sans-serif;--text:'Inter',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--text)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.035) 2px,transparent 2px);background-size:72px 72px}
+#glow{position:absolute;left:140px;top:380px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(255,79,216,.14),transparent 65%)}
+#tag{position:absolute;top:120px;width:100%;text-align:center;font:600 26px var(--mono);color:var(--pink);letter-spacing:.12em}
+#title{position:absolute;top:170px;left:40px;right:40px;text-align:center;font:800 84px/1 var(--head);letter-spacing:-.03em}
+#title b{color:var(--gold)}
+#sub{position:absolute;top:275px;width:100%;text-align:center;font:500 32px var(--mono);color:var(--muted)}
+#chip{position:absolute;left:50%;top:262px;transform:translateX(-50%);font:800 40px var(--head);color:#0B0716;background:var(--green);padding:12px 30px;border-radius:20px;white-space:nowrap;opacity:0;box-shadow:7px 7px 0 var(--pink)}
+#area{position:absolute;left:0;top:370px;width:1080px;transform-origin:540px 0}
+.t{position:absolute;top:0}
+.t .nm{font:600 28px var(--mono);color:var(--muted);margin-bottom:10px;text-align:center}
+.t .hd{display:flex;height:48px;align-items:center;font:500 24px var(--mono);color:var(--muted);border-bottom:2px solid rgba(61,245,255,.25)}
+.t .body{position:relative}
+.t .r{position:absolute;left:0;right:0;display:flex;align-items:center;border-radius:14px;background:rgba(21,14,39,.95);border:2px solid rgba(61,245,255,.16);font-weight:600}
+.t span,.res span{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
+.r .x{position:absolute;left:18px;right:18px;top:50%;height:6px;border-radius:6px;background:var(--red);transform:scaleX(0);transform-origin:left}
+.r .nul{position:absolute;right:-14px;top:50%;transform:translate(100%,-50%);font:700 24px var(--mono);color:#0B0716;background:var(--red);padding:4px 10px;border-radius:10px;opacity:0;white-space:nowrap}
+.res{position:absolute;left:150px;width:780px}
+.res .nm{font:600 28px var(--mono);color:var(--gold);margin-bottom:8px;text-align:center}
+.res .hd{display:flex;height:48px;align-items:center;font:500 26px var(--mono);color:var(--muted);border-bottom:2px solid rgba(255,200,87,.35)}
+.res .body{position:relative}
+.res .r{position:absolute;left:0;right:0;display:flex;align-items:center;border-radius:14px;background:rgba(21,14,39,.95);border:2px solid rgba(255,200,87,.35);font:700 38px var(--text)}
+#links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#ed{position:absolute;left:60px;width:960px;border-radius:30px;background:#120C22;border:3px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#ed .bar{position:absolute;left:28px;top:22px;display:flex;gap:12px;align-items:center;font:500 26px var(--mono);color:var(--muted)}
+#ed .bar i{width:18px;height:18px;border-radius:50%;display:inline-block}
+.ln{position:absolute;left:40px;font:500 36px/1 var(--mono);white-space:pre;clip-path:inset(0 100% 0 0)}
+.kw{color:var(--pink)}.st{color:var(--gold)}.nu{color:var(--cyan)}.fn{color:var(--green)}
+#cur{position:absolute;width:5px;height:42px;background:var(--gold);opacity:0}
+#hl{position:absolute;left:18px;width:924px;height:56px;border-radius:12px;background:rgba(255,200,87,.12);opacity:0}
+#handle{position:absolute;bottom:80px;width:100%;text-align:center;font:500 30px var(--mono);color:var(--muted)}
+#fade{position:absolute;inset:0;background:var(--bg);opacity:0}
+</style></head><body>
+<div id="grid"></div><div id="glow"></div>
+<div id="tag"></div><div id="title"></div><div id="sub"></div><div id="chip"></div>
+<div id="area"><svg id="links" width="1080" height="1500"></svg></div>
+<div id="ed"><div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>&nbsp;query.sql</div><div id="hl"></div><div id="cur"></div></div>
+<div id="handle">@the30secdev</div>
+<div id="fade"></div>
+<script src="gsap.min.js"></script>
+<script>
+const S = __SPEC__;
+const PAL = ['#3DF5FF', '#FF4FD8', '#FFC857', '#5CFFB0', '#B18CFF', '#FF9A3C'];
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const $ = s => document.querySelector(s), area = $('#area');
+$('#tag').textContent = S.part ? `🎯 INTERVIEW Q · PART ${S.part}` : '';
+$('#title').innerHTML = esc(S.title).replace(/\[\[(.+?)\]\]/g, '<b>$1</b>');
+$('#sub').textContent = S.sub || 'Har line pe table badlegi';
+
+// ---- layout: tables side by side, sizes by count
+const n = S.tables.length, mode = S.mode;
+const W = n === 1 ? 900 : n === 2 ? 480 : 316, GAP = n === 1 ? 0 : n === 2 ? 40 : 36;
+const RH = n === 1 ? 84 : n === 2 ? 70 : 62, FS = n === 1 ? 42 : n === 2 ? 34 : 30;
+const left0 = (1080 - (n * W + (n - 1) * GAP)) / 2;
+const tbl = [];
+S.order.forEach((ti, k) => {
+  const t = S.tables[ti], x = left0 + k * (W + GAP);
+  area.insertAdjacentHTML('beforeend', `<div class="t" id="t${ti}" style="left:${x}px;width:${W}px"><div class="nm">${esc(t.name)}</div>` +
+    `<div class="hd">${t.cols.map((c, j) => `<span class="h${j}">${esc(c)}</span>`).join('')}</div><div class="body" style="height:${t.rows.length * (RH + 8) + 8}px">` +
+    t.rows.map((r, i) => `<div class="r" id="t${ti}r${i}" style="top:${8 + i * (RH + 8)}px;height:${RH}px;font-size:${FS}px">` +
+      r.map((v, j) => `<span class="c${j}" style="${/^-?\d/.test(v) ? 'font-family:var(--mono);color:var(--cyan)' : ''}">${esc(v)}</span>`).join('') +
+      `<i class="x"></i><b class="nul">NULL</b></div>`).join('') + `</div></div>`);
+  tbl[ti] = { x, w: W };
+});
+const tH = Math.max(...S.tables.map(t => 38 + 48 + t.rows.length * (RH + 8) + 8));
+let resTop = tH + 50;
+const resEv = S.events.find(e => e.do === 'result');
+if (resEv) {
+  const RR = 62;
+  area.insertAdjacentHTML('beforeend', `<div class="res" id="res" style="top:${resTop}px"><div class="nm">RESULT</div>` +
+    `<div class="hd">${resEv.cols.map(c => `<span>${esc(c)}</span>`).join('')}</div><div class="body" style="height:${resEv.rows.length * (RR + 8) + 8}px">` +
+    resEv.rows.map((r, i) => `<div class="r" id="q${i}" style="top:${8 + i * (RR + 8)}px;height:${RR}px">` +
+      r.map(v => `<span style="color:${resEv.color[i] >= 0 ? PAL[resEv.color[i] % PAL.length] : 'var(--ink)'}">${esc(v)}</span>`).join('') + `<i class="x"></i></div>`).join('') + `</div></div>`);
+}
+// editor at the bottom; the table area shrinks if it would run into it
+const LH = 58, edH = 86 + S.lines.length * LH + 20, edTop = 1920 - 150 - edH;
+$('#ed').style.top = edTop + 'px'; $('#ed').style.height = edH + 'px';
+const areaH = resEv ? resTop + 38 + 48 + resEv.rows.length * 70 + 8 : tH;
+const avail = edTop - 40 - 360, spanW = n * W + (n - 1) * GAP, scale = Math.min(1.2, avail / areaH, 1040 / spanW);   // fill the space between title and editor
+area.style.top = (360 + Math.max(0, (avail - areaH * scale) / 2)) + 'px';
+area.style.transform = `scale(${scale})`;
+
+// syntax colours for the typed lines
+const hlsql = l => esc(l).replace(/'[^']*'/g, m => `<span class="st">${m}</span>`)
+  .replace(/\b(SELECT|DISTINCT|FROM|LEFT|RIGHT|INNER|CROSS|JOIN|ON|AND|OR|NOT|WHERE|GROUP|BY|HAVING|ORDER|LIMIT|AS|IS|NULL|IN|DESC|ASC)\b/g, '<span class="kw">$1</span>')
+  .replace(/\b(COUNT|SUM|AVG|MIN|MAX|ROUND|COALESCE)\b/g, '<span class="fn">$1</span>')
+  .replace(/(^|[^\w.#])(\d+)\b/g, '$1<span class="nu">$2</span>');
+const EFS = Math.min(36, Math.floor(880 / (Math.max(...S.lines.map(l => l.length)) * 0.6)));  // long line -> smaller code font
+S.lines.forEach((l, i) => $('#ed').insertAdjacentHTML('beforeend', `<div class="ln" id="l${i}" style="top:${86 + i * LH}px;font-size:${EFS}px">${hlsql(l)}</div>`));
+
+// ---- timeline
+const tl = gsap.timeline({ paused: true });
+const svg = $('#links');
+const pos = el => { let x = 0, y = 0; for (let e = el; e && e !== area; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
+function link(a, b, color, id) {
+  const A = pos(a), B = pos(b), lr = A.x < B.x;
+  const ax = lr ? A.x + A.w : A.x, bx = lr ? B.x : B.x + B.w, ay = A.y + A.h / 2, by = B.y + B.h / 2, m = (ax + bx) / 2;
+  svg.insertAdjacentHTML('beforeend', `<path id="${id}" d="M${ax},${ay} C${m},${ay} ${m},${by} ${bx},${by}" stroke="${color}" stroke-width="6" fill="none" stroke-linecap="round"/>`);
+  const p = document.getElementById(id), L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+}
+let built = false;
+function build() {
+  tl.fromTo('#tag', { opacity: 0 }, { opacity: 1, duration: .3 }, 0.05);
+  tl.fromTo('#title', { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: .35, ease: 'back.out(2)' }, 0.05);
+  tl.fromTo('#sub', { opacity: 0 }, { opacity: 1, duration: .3 }, 0.25);
+  tl.fromTo('#ed', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .35, ease: 'power3.out' }, 0.2);
+  S.order.forEach((ti, k) => tl.fromTo(`#t${ti}`, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .35, ease: 'back.out(1.6)' }, 0.35 + k * .12));
+  if (resEv) tl.fromTo('#res', { opacity: 0 }, { opacity: .3, duration: .3 }, 1.0);
+  if (resEv) gsap.set('#res .r', { opacity: 0 });
+  S.lines.forEach((l, i) => {
+    const t = S.t_line[i], len = l.length, d = S.d_line[i], cw = EFS * 0.6;
+    tl.set('#cur', { opacity: 1, top: 86 + i * LH - 4, left: 40 }, t);
+    tl.to('#cur', { left: 40 + len * cw, duration: d, ease: `steps(${len})` }, t);
+    tl.to('#l' + i, { clipPath: 'inset(0 0% 0 0)', duration: d, ease: `steps(${len})` }, t);
+    tl.to('#hl', { opacity: 1, top: 86 + i * LH - 10, duration: .2 }, t);
+  });
+  let resOrder = resEv ? resEv.rows.map((_, i) => i) : [];
+  const srcOrder = S.tables[0].rows.map((_, i) => i);
+  let srcLeft = srcOrder.slice();
+  S.events.forEach((e, k) => {
+    const t = e.t;
+    if (e.do === 'focus') {
+      tl.to(`#t${e.table} .r`, { borderColor: 'rgba(255,200,87,.85)', duration: .25, stagger: .05 }, t);
+      S.tables.forEach((_, ti) => { if (ti !== e.table) tl.to(`#t${ti}`, { opacity: .4, duration: .25 }, t); });
+    } else if (e.do === 'links') {
+      tl.to(`#t${e.b}`, { opacity: 1, duration: .2 }, t - .1);
+      e.pairs.forEach(([a, b], i) => {
+        const c = PAL[b % PAL.length], id = `lk${k}_${i}`;
+        link(document.getElementById(`t${e.a}r${a}`), document.getElementById(`t${e.b}r${b}`), c, id);
+        tl.to('#' + id, { strokeDashoffset: 0, duration: .35, ease: 'power2.out' }, t + i * .15);
+        tl.to(`#t${e.b}r${b}`, { borderColor: c, duration: .15 }, t + i * .15);
+      });
+      e.unmatched.forEach((a, i) => {
+        tl.to(`#t${e.a}r${a}`, { borderColor: '#FF5C7A', background: 'rgba(255,92,122,.16)', duration: .2 }, t + .5 + i * .1);
+        tl.fromTo(`#t${e.a}r${a} .nul`, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2.5)' }, t + .55 + i * .1);
+      });
+      tl.to(`#links path[id^=lk${k}_]`, { opacity: .35, duration: .3 }, t + 1.6);
+    } else if (e.do === 'flash') {  // a subquery reads this table
+      tl.to(`#t${e.table}`, { opacity: 1, duration: .2 }, t);
+      tl.fromTo(`#t${e.table} .r`, { borderColor: 'rgba(61,245,255,.16)' }, { borderColor: '#B18CFF', boxShadow: '0 0 24px rgba(177,140,255,.5)', duration: .25, stagger: .06 }, t);
+    } else if (e.do === 'cross') {
+      tl.to(`#t${e.b}`, { opacity: 1, duration: .2 }, t - .1);
+      tl.fromTo([`#t${e.a} .r`, `#t${e.b} .r`], { borderColor: 'rgba(61,245,255,.16)' }, { borderColor: '#B18CFF', duration: .2, yoyo: true, repeat: 3 }, t);
+    } else if (e.do === 'strike') {
+      e.rows.forEach(r => {
+        tl.to(`#t${e.table}r${r}`, { borderColor: 'rgba(255,92,122,.8)', background: 'rgba(255,92,122,.16)', duration: .2 }, t);
+        tl.to(`#t${e.table}r${r} .x`, { scaleX: 1, duration: .3, ease: 'power2.out' }, t + .1);
+        tl.to(`#t${e.table}r${r}`, e.mode === 'A' ? { opacity: 0, x: -200, duration: .35, ease: 'power2.in' } : { opacity: .3, duration: .3 }, t + .6);
+      });
+      if (e.mode === 'A') {
+        srcLeft = srcLeft.filter(r => !e.rows.includes(r));
+        srcLeft.forEach((r, s) => tl.to(`#t${e.table}r${r}`, { top: 8 + s * (RH + 8), duration: .4, ease: 'power3.inOut' }, t + .95));
+      }
+    } else if (e.do === 'groups') {
+      Object.entries(e.groups).forEach(([r, g]) => tl.to(`#t${e.table}r${r}`, { borderColor: PAL[g % PAL.length], background: PAL[g % PAL.length] + '22', duration: .25 }, t + .1 * g));
+    } else if (e.do === 'result') {
+      tl.to('#res', { opacity: 1, duration: .25 }, t);
+      e.rows.forEach((_, i) => tl.fromTo(`#q${i}`, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .28, ease: 'back.out(2)' }, t + .12 * i));
+    } else if (e.do === 'res_strike') {
+      e.rows.forEach(r => {
+        tl.to(`#q${r}`, { borderColor: 'rgba(255,92,122,.8)', duration: .2 }, t);
+        tl.to(`#q${r} .x`, { scaleX: 1, duration: .3 }, t + .1);
+        tl.to(`#q${r}`, { opacity: 0, x: -160, duration: .35, ease: 'power2.in' }, t + .6);
+      });
+      resOrder = resOrder.filter(r => !e.rows.includes(r));
+      resOrder.forEach((r, s) => tl.to(`#q${r}`, { top: 8 + s * 70, duration: .4, ease: 'power3.inOut' }, t + .95));
+    } else if (e.do === 'res_sort') {
+      resOrder = e.order;
+      e.order.forEach((r, s) => tl.to(`#q${r}`, { top: 8 + s * 70, duration: .55, ease: 'power3.inOut' }, t));
+    } else if (e.do === 'res_limit') {
+      resOrder.filter(r => !e.keep.includes(r)).forEach(r => tl.to(`#q${r}`, { opacity: 0, y: 24, duration: .35, ease: 'power2.in' }, t));
+      resOrder = e.keep;
+    } else if (e.do === 'sort') {
+      srcLeft = e.order;
+      e.order.forEach((r, s) => tl.to(`#t0r${r}`, { top: 8 + s * (RH + 8), duration: .55, ease: 'power3.inOut' }, t));
+    } else if (e.do === 'limit') {
+      srcLeft.filter(r => !e.keep.includes(r)).forEach(r => tl.to(`#t0r${r}`, { opacity: 0, y: 24, duration: .35, ease: 'power2.in' }, t));
+      srcLeft = e.keep;
+    } else if (e.do === 'project') {
+      S.tables[0].cols.forEach((_, j) => { if (!e.keep.includes(j)) tl.to([`#t0 .h${j}`, `#t0 .c${j}`], { opacity: .12, duration: .3 }, t); });
+    } else if (e.do === 'chip') {
+      $('#chip').textContent = e.text;
+      const fin = resEv ? resOrder.map(r => `#q${r}`) : srcLeft.map(r => `#t0r${r}`);
+      if (fin.length) tl.to(fin, { borderColor: '#FFC857', boxShadow: '0 0 30px rgba(255,200,87,.4)', duration: .3 }, t - .2);
+      tl.to('#sub', { opacity: 0, duration: .2 }, t - .1);
+      tl.fromTo('#chip', { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2.4)' }, t);
+      tl.set('#cur', { opacity: 0 }, t);
+    }
+  });
+  tl.to('#fade', { opacity: 1, duration: .35 }, S.dur - .4);
+  tl.set({}, {}, S.dur);
+}
+window.renderFrame = t => { if (!built) { built = true; build(); } tl.seek(t, false); $('#cur').style.visibility = (Math.floor(t * 3) % 2 === 0) ? 'visible' : 'hidden'; };
+window.ready = true;
+</script></body></html>

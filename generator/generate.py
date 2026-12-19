@@ -364,8 +364,12 @@ def build_prompt(pid, part, topic, feedback=None, previous=None):
     if planned:
         want += f' "next" MUST be exactly "{planned}".'
     elif part + 1 >= ALL_INTERVIEW_FROM:
-        want += (f' "next" MUST be {QTYPE_NEXT[qtype(part + 1)]}, <= 22 chars, one that is asked OFTEN in interviews'
-                 ' and NOT covered yet. Only if no popular new one is left: a harder follow-up of a covered'
+        want += (f' "next" MUST be {QTYPE_NEXT[qtype(part + 1)]}, <= 22 chars, one of the FAMOUS, most-asked SQL'
+                 ' interview questions (the classics from LeetCode SQL 50 / top-50 interview lists / product-company'
+                 ' rounds, e.g. Nth Highest Salary, Department Top 3, Consecutive Numbers, Game Play Analysis, Trips &'
+                 ' Users, Friend Requests, Monthly Transactions, Confirmation Rate, Running Total, Median Salary,'
+                 ' Gaps & Islands, Pivot Rows) that is NOT covered yet - never a niche or made-up question.'
+                 ' Only if no famous new one is left: a harder follow-up of a covered'
                  ' interview question with its own new name (it becomes a revisit, deeper material only).')
     elif is_interview(part + 1):
         want += (' "next" MUST be the title of a real SQL INTERVIEW QUERY question (<= 18 chars, e.g. "Duplicate'
@@ -624,6 +628,8 @@ def main():
         retry_missing_reels()
     if need <= 0:
         print(f"Stock is fine: {len(left)} unposted carousels ready.")
+        if "--preview" not in args and "--no-reel" not in args:
+            quick_safely()
         return
 
     for _ in range(need):
@@ -662,6 +668,8 @@ def main():
         print(f"{pid}: ready ({c['topic']}), next: {c.get('next')}", flush=True)
         if "--no-reel" not in args:
             make_reel_for(c)
+    if "--preview" not in args and "--no-reel" not in args:
+        quick_safely()  # the new topic (if it is a query question) + a few older ones
 
 
 REELS_CSV = os.path.join(SCHED, "sql_reel_posts.csv")
@@ -688,6 +696,90 @@ def make_reel_for(c):
     except Exception as e:
         print(f"{pid}: reel failed ({type(e).__name__}: {e}); the carousel is still queued", flush=True)
         return False
+
+
+QUICK_CSV = os.path.join(SCHED, "quick_posts.csv")
+QUICK_FROM, QUICK_PER_RUN = 152, 3
+
+
+def make_quick_for(c):
+    """Quick reel (10-15 s, no voice, music): the query typed line by line, the tables change at every line.
+    Only for interview QUERY questions; every on-screen state comes from DuckDB (generator/quick/quick_reel.py)."""
+    pid = c["id"]
+    try:
+        sys.path.insert(0, os.path.join(HERE, "quick"))
+        from quick_reel import make_quick
+        video, plan = make_quick(c, OUT)
+        upload(video, f"insta/quick/{pid}", "insta/quick", "video")
+        os.makedirs(os.path.join(CONTENT, "quick"), exist_ok=True)
+        plan.pop("_needs_sub", None)
+        caption = re.sub(r"(Part\s*\d+)\s*/\s*\d+", r"\1", (plan.get("caption") or c["caption"]).strip())
+        plan["caption"] = ensure_comment(caption, c["part"])
+        dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video],
+                             capture_output=True, text=True).stdout.strip() or "12"
+        plan["dur"], plan["topic"], plan["uploaded"] = round(float(dur), 2), c["topic"], True
+        json.dump(plan, open(os.path.join(CONTENT, "quick", f"{pid}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        sync_quick_csv()
+        print(f"{pid}: quick reel ready", flush=True)
+        return True
+    except Exception as e:  # noqa: BLE001 - a quick reel must never stop the post / reel
+        print(f"{pid}: quick reel failed ({type(e).__name__}: {e})", flush=True)
+        return False
+
+
+def sync_quick_csv():
+    """quick_posts.csv = every uploaded quick reel in generator/content/quick/ (so a run that could not save the
+    CSV loses nothing: the next run rebuilds the missing rows)."""
+    rows, have = [], set()
+    if os.path.exists(QUICK_CSV):
+        with open(QUICK_CSV, encoding="utf-8-sig") as f:
+            rows = list(csv.DictReader(f))
+        have = {r["id"] for r in rows}
+    qdir = os.path.join(CONTENT, "quick")
+    for name in sorted(os.listdir(qdir)) if os.path.isdir(qdir) else []:
+        pid = name[:-5]
+        if not name.endswith(".json") or pid in have:
+            continue
+        plan = json.load(open(os.path.join(qdir, name), encoding="utf-8"))
+        if plan.get("uploaded") and plan.get("caption"):
+            rows.append({"id": pid, "topic": plan.get("topic", ""), "caption": plan["caption"], "dur": plan.get("dur", 12)})
+    with open(QUICK_CSV, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["id", "topic", "caption", "dur"])
+        w.writeheader()
+        w.writerows(sorted(rows, key=lambda r: r["id"]))
+
+
+def quick_safely():
+    try:
+        make_missing_quick()
+    except Exception as e:  # noqa: BLE001 - quick reels must never break the Generate run
+        print(f"quick reels skipped ({type(e).__name__}: {e})", flush=True)
+
+
+def quick_wanted(c):
+    return int(c["id"][3:]) >= QUICK_FROM and c.get("qtype") == "query"
+
+
+def make_missing_quick():
+    """Backfill: quick reels for queued / posted interview query topics that do not have one yet (oldest first)."""
+    sync_quick_csv()
+    have = set()
+    if os.path.exists(QUICK_CSV):
+        with open(QUICK_CSV, encoding="utf-8-sig") as f:
+            have = {r["id"] for r in csv.DictReader(f)}
+    done = 0
+    for name in sorted(os.listdir(CONTENT)):
+        pid = name[:-5]
+        if done >= QUICK_PER_RUN or not (name.endswith(".json") and pid[3:].isdigit()) or pid in have:
+            continue
+        path = os.path.join(CONTENT, name)
+        c = json.load(open(path, encoding="utf-8"))
+        if not quick_wanted(c) or c.get("quick_tries", 0) >= MAX_REEL_TRIES:
+            continue
+        done += 1
+        if not make_quick_for(c):
+            c["quick_tries"] = c.get("quick_tries", 0) + 1
+            json.dump(c, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 FIX_QUEUE = os.path.join(SCHED, "fix_queue.json")

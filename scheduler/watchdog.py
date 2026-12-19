@@ -225,6 +225,15 @@ def check_queues():
         ok(f"next carousels have slides ({len(ctodo)} queued)")
     if len(ctodo) < 3:
         bad(f"only {len(ctodo)} carousels left in the queue")
+    qpath = os.path.join(HERE, "quick_posts.csv")  # quick reels (10-15 s): next ones need their video
+    if os.path.exists(qpath):
+        qposted = {r["id"] for r in read_csv(os.path.join(HERE, "posted_quick.csv"))}
+        qtodo = [r["id"] for r in read_csv(qpath) if r["id"] not in qposted]
+        qmiss = [p for p in qtodo[:3] if not head(f"{base}/video/upload/insta/quick/{p}.mp4")]
+        if qmiss:
+            bad(f"next quick reels have no video on Cloudinary: {qmiss}")
+        else:
+            ok(f"next quick reels have videos ({len(qtodo)} queued)")
 
 
 # ---------------------------------------------------------------- 5. AI model health -> model order for the generator

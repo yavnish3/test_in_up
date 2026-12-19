@@ -32,10 +32,12 @@ def check(resp):
     return data
 
 
-def create_container(base, user_id, token, caption, video_url=None, cover_url=None):
+def create_container(base, user_id, token, caption, video_url=None, cover_url=None, thumb_offset=None):
     params = {"media_type": "REELS", "caption": caption, "access_token": token}
     if cover_url:
         params["cover_url"] = cover_url
+    elif thumb_offset is not None:
+        params["thumb_offset"] = str(int(thumb_offset))  # cover = this frame (ms)
     if video_url:
         params["video_url"] = video_url
     else:

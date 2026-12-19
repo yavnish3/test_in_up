@@ -14,18 +14,25 @@ REPO_ROOT = os.path.dirname(HERE)
 # user 2026-12-13: 4 fixed peak times a day (IST 09:00, 13:00, 18:00, 21:00), reel + its carousel together.
 # A run waits at most BUDGET, then hands over to the next run (2-3 runs between slots); posting happens only at a slot.
 TIMES = {"reel": [(2, 30), (7, 30), (12, 30), (16, 0)]}  # IST 08:00, 13:00, 18:00, 21:30 (best hours in our data)
+# user 2026-12-20: quick reels (10-15 s, no voice) at 08:00 + 13:00, full reels (+ their carousel) at 18:00 + 21:30.
+# A quick slot with no quick reel ready posts a full reel instead, so no slot stays empty.
+SLOT_KIND = {(2, 30): "quick", (7, 30): "quick", (12, 30): "reel", (16, 0): "reel"}
 MIN_SLOT_GAP = timedelta(hours=2, minutes=30)
 EVERY = {}
 POLL = 300
-CSV = {"reel": "posted.csv", "carousel": "posted_posts.csv"}
+CSV = {"reel": "posted.csv", "carousel": "posted_posts.csv", "quick": "posted_quick.csv"}
 BUDGET = 5 * 3600 + 30 * 60
 START = time.time()
 
 
 def last_posted_at(kind):
     import csv
-    with open(os.path.join(HERE, CSV[kind]), encoding="utf-8") as f:
-        times = [datetime.fromisoformat(r["posted_at"]) for r in csv.DictReader(f) if r["posted_at"]]
+    times = []
+    for k in (("reel", "quick") if kind == "reel" else (kind,)):  # full + quick reels share the slot gap
+        path = os.path.join(HERE, CSV[k])
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                times += [datetime.fromisoformat(r["posted_at"]) for r in csv.DictReader(f) if r["posted_at"]]
     times = [t if t.tzinfo else t.replace(tzinfo=timezone.utc) for t in times]
     return max(times) if times else None
 
@@ -132,8 +139,16 @@ def main():
             return
         print(f"Next: {kind} at {slot:%Y-%m-%d %H:%M} UTC, sleeping {wait / 60:.0f} min", flush=True)
         time.sleep(max(0, wait))
-    if post(kind):
-        print(f"No {kind} ready right now; checking again in 1 hour.", flush=True)
+    what = kind
+    if kind == "reel" and os.environ.get("POST_NOW", "no") != "yes":
+        what = SLOT_KIND.get((slot.hour, slot.minute), "reel")
+    if what == "quick":
+        if not post("quick"):
+            return
+        print("No quick reel ready for this slot: posting a full reel instead.", flush=True)
+        what = "reel"
+    if post(what):
+        print(f"No {what} ready right now; checking again in 1 hour.", flush=True)
         time.sleep(3600)
 
 
