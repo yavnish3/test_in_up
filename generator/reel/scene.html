@@ -18,6 +18,13 @@
 b{color:var(--gold);font-weight:800}
 .hk{position:absolute;left:80px;top:300px;width:900px;font:800 124px/1 var(--head);letter-spacing:-.03em}
 .hk .w{display:inline-block;margin-right:22px}
+.tz{position:absolute;left:80px;top:740px;width:800px;border-radius:26px;background:#120C22;border:4px solid var(--green);padding:70px 30px 26px;box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 60px rgba(61,255,140,.25);transform:rotate(-1.5deg)}
+.tz.bad{border-color:#FF4D4D;box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 60px rgba(255,77,77,.35)}
+.tz .bar{position:absolute;left:26px;top:22px;display:flex;gap:10px;align-items:center;font:500 24px var(--mono);color:var(--muted)}
+.tz .bar i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.tz .cl{font:600 40px/58px var(--mono);clip-path:none}
+.tz .tr{margin-top:14px;border-top:2px dashed rgba(255,255,255,.25);padding-top:14px;font:800 38px var(--mono);color:var(--green)}
+.tz.bad .tr{color:#FF6B6B}
 .emo{position:absolute;font-size:170px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.5))}
 .topic{position:absolute;left:80px;top:1060px;font:800 54px var(--head);color:#0B0716;background:var(--gold);padding:16px 34px;border-radius:24px;transform:rotate(-2deg);white-space:nowrap;box-shadow:8px 8px 0 var(--pink)}
 .topic small{display:block;font:600 26px var(--mono);letter-spacing:.08em;color:#2a1f40}
@@ -223,8 +230,17 @@ R.beats.forEach((b, bi) => {
     words.forEach((w, k) => els.push({ sel: `#${id}-w${k}`, kind: 'bomb', k }));
     h += `<div class="emo" id="${id}-e" style="right:70px;top:820px">${esc(P.cover_sticker || '🔥')}</div>`;
     if (IV) { h += `<div class="ivs" id="${id}-iv">INTERVIEW<br>QUESTION 🎯</div>`; els.unshift({ sel: `#${id}-iv`, at: words[0], kind: 'stamp' }); }
-    h += `<div class="topic" id="${id}-t"><small>AAJ KA TOPIC</small>${esc(P.topic)}</div>`;
-    els.push({ sel: `#${id}-t` }, { sel: `#${id}-e` });
+    const tz = b.teaser && (b.teaser.lines || []).length ? b.teaser : null;
+    if (tz) {  // payoff on screen from 0.3 s: the answer (or the trap) before anyone can scroll away
+      h += `<div class="tz${tz.bad ? ' bad' : ''}" id="${id}-tz"><div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>&nbsp;${tz.bad ? 'galat.sql' : 'answer.sql'}</div>` +
+        tz.lines.slice(0, 3).map(l => `<span class="cl">${hl(l)}</span>`).join('') +
+        (tz.result ? `<div class="tr" id="${id}-tr">${tz.bad ? '❌' : '▶'} ${esc(tz.result)}</div>` : '') + `</div>`;
+      els.push({ sel: `#${id}-tz`, kind: 'teaser' }, { sel: `#${id}-e` });
+      h = h.replace('class="ivs"', 'class="ivs" style="top:1120px"');  // stamp below the teaser card
+    } else {
+      h += `<div class="topic" id="${id}-t"><small>AAJ KA TOPIC</small>${esc(P.topic)}</div>`;
+      els.push({ sel: `#${id}-t` }, { sel: `#${id}-e` });
+    }
   } else if (t === 'kinetic') {
     (v.lines || []).slice(0, 4).forEach((l, k) => { h += `<div class="kl s${k % 3 + 1}" id="${id}-k${k}" style="top:${600 + k * 140}px">${md(l.text)}</div>`; els.push({ sel: `#${id}-k${k}`, at: l.at }); });
   } else if (t === 'code') {
@@ -386,6 +402,13 @@ R.beats.forEach((b, bi) => {
     });
   }
   add(h + `</div>`);
+  if (bi === 0 && document.getElementById(`${id}-tz`)) {  // teaser card sits right under the hook text (never covers it)
+    const hk = document.querySelector(`#v-${id} .hk`), tz = document.getElementById(`${id}-tz`);
+    const bottom = hk.offsetTop + hk.offsetHeight;
+    tz.style.top = Math.max(600, bottom + 40) + 'px';
+    const ivs = document.getElementById(`${id}-iv`);
+    if (ivs) ivs.style.top = (tz.offsetTop + tz.offsetHeight + 40) + 'px';
+  }
   document.querySelectorAll(`[id^="${id}-sq"]`).forEach(el => {  // long SQL: shrink until it fits in 2 lines
     let f = parseFloat(el.style.fontSize) || 34;
     while (f > 14 && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > 2 * Math.round(f * 1.2) + 14)) {
@@ -440,7 +463,13 @@ Reel.build(R2 => {
     const sels = els.map(e => e.sel);
     els.forEach(e => {
       const at = e.t;
-      if (e.kind === 'bomb') { gsap.set(e.sel, { opacity: 0, scale: 1.6, y: -30 }); master.to(e.sel, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: 'back.out(2.5)' }, 0.02 + e.k * 0.04); }
+      if (e.kind === 'teaser') {  // slams in at 0.3 s, result pops at 0.9 s
+        gsap.set(e.sel, { opacity: 0, scale: 0.6, y: 80 });
+        master.to(e.sel, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: 'back.out(2.2)' }, 0.3);
+        master.fromTo(e.sel.replace('-tz', '-tr'), { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, 0.9);
+        master.to(e.sel, { x: 14, duration: 0.05, yoyo: true, repeat: 3 }, 0.95);
+      }
+      else if (e.kind === 'bomb') { gsap.set(e.sel, { opacity: 0, scale: 1.6, y: -30 }); master.to(e.sel, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: 'back.out(2.5)' }, 0.02 + e.k * 0.04); }
       else if (e.kind === 'word') { gsap.set(e.sel, { opacity: 0, y: 60, rotate: 6 }); master.to(e.sel, { opacity: 1, y: 0, rotate: 0, duration: 0.3, ease: 'back.out(2.2)' }, at); }
       else if (e.kind === 'line') {
         master.set(e.sel, { opacity: 1 }, at);

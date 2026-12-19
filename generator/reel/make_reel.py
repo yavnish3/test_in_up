@@ -177,7 +177,13 @@ cleaning), "gold" (transactions, money, banking), "candy" (functions, strings, d
 
 Return JSON: {"format": "one STORY FORMAT name", "plan": "1-2 lines: why this format and these visuals teach THIS topic best", "theme": "...", "beats": [...], "caption": "..."}
 beats = exactly 7, in this order, ids: "hook", "b1", "b2", "b3", "b4", "galti", "recap"
-  hook:  the chosen format's hook line, about the real problem this topic solves (__W_HOOK__ words). No visual needed.
+  hook:  the chosen format's hook line, about the real problem this topic solves (__W_HOOK__ words).
+         It also has "teaser": the PAYOFF shown on screen from 0.3 s, before the viewer can scroll away
+         (the viewer must SEE the problem or the answer, not only read a sentence):
+         {"lines": ["<= 32 chars SQL", ... 1-3 lines: the key line(s) of the answer, or the WRONG line for a trap],
+          "result": "<= 28 chars: what it gives, e.g. 'Rahul ✅ (5 reports)' or 'ERROR ❌'", "bad": true if the lines are the wrong way}
+         The recap's closing line comes BACK to this teaser (same query / same trap, now understood), so the end
+         echoes the start and the reel loops cleanly.
   b1-b4: teach the topic step by step (__W_BEAT__ words each; a "query" walkthrough beat needs 6-8 words
          PER query line, e.g. 5 lines -> 30-40 words); together they explain it fully.
   galti: the common mistake, why it is wrong, and the right way (__W_GALTI__ words)
