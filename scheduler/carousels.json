@@ -2878,5 +2878,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL193": {
+  "caption": "JOIN mein WHERE lagayein ya ON? ⚖️\n\nIs post mein:\n✅ ON filter vs WHERE filter\n✅ LEFT JOIN wala classic interview trap\n✅ Kab kaunsa use karein\n✅ Interview follow-up questions\n\n💬 Comment karo: Agar hum INNER JOIN use karein, toh kya dono ka result same hoga? (Yes/No)\n\nSQL Series · Part 193\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqljoin #sqlinterview #dataanalyst #database #sqlinhindi #learnsql #coding #datascience #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

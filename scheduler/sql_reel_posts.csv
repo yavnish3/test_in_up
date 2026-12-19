@@ -1972,3 +1972,17 @@ SQL Series · Part 192
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #backend #mysql #interviewprep",
+SQL193,Interview Prep,WHERE vs ON filter,,Part 193 | WHERE vs ON filter,"LEFT JOIN + WHERE is a trap! 🪤
+
+✅ ON = filter during the join process
+✅ WHERE = filter after the join result
+✅ LEFT JOIN + WHERE drops NULLs (acts like INNER)
+✅ Use ON to keep unmatched left rows
+
+💬 Comment karo: Kya INNER JOIN mein output badlega? (Haan/Nahi)
+
+SQL Series · Part 193
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #backend #interviewtips",
