@@ -76,9 +76,12 @@ const W = n === 1 ? 900 : n === 2 ? 480 : 316, GAP = n === 1 ? 0 : n === 2 ? 40 
 const RH = n === 1 ? 84 : n === 2 ? 70 : 62, FS = n === 1 ? 42 : n === 2 ? 34 : 30;
 const left0 = (1080 - (n * W + (n - 1) * GAP)) / 2;
 const tbl = [];
+const resEv = S.events.find(e => e.do === 'result');
+// user 2026-12-20: query on top, the RESULT (output) in the middle, the tables below
+const resH = resEv ? 38 + 48 + resEv.rows.length * 70 + 8 : 0, tTop = resEv ? resH + 50 : 0;
 S.order.forEach((ti, k) => {
   const t = S.tables[ti], x = left0 + k * (W + GAP);
-  area.insertAdjacentHTML('beforeend', `<div class="t" id="t${ti}" style="left:${x}px;width:${W}px"><div class="nm">${esc(t.name)}</div>` +
+  area.insertAdjacentHTML('beforeend', `<div class="t" id="t${ti}" style="left:${x}px;top:${tTop}px;width:${W}px"><div class="nm">${esc(t.name)}</div>` +
     `<div class="hd">${t.cols.map((c, j) => `<span class="h${j}">${esc(c)}</span>`).join('')}</div><div class="body" style="height:${t.rows.length * (RH + 8) + 8}px">` +
     t.rows.map((r, i) => `<div class="r" id="t${ti}r${i}" style="top:${8 + i * (RH + 8)}px;height:${RH}px;font-size:${FS}px">` +
       r.map((v, j) => `<span class="c${j}" style="${/^-?\d/.test(v) ? 'font-family:var(--mono);color:var(--cyan)' : ''}">${esc(v)}</span>`).join('') +
@@ -86,8 +89,7 @@ S.order.forEach((ti, k) => {
   tbl[ti] = { x, w: W };
 });
 const tH = Math.max(...S.tables.map(t => 38 + 48 + t.rows.length * (RH + 8) + 8));
-let resTop = tH + 50;
-const resEv = S.events.find(e => e.do === 'result');
+let resTop = 0;
 if (resEv) {
   const RR = 62;
   area.insertAdjacentHTML('beforeend', `<div class="res" id="res" style="top:${resTop}px"><div class="nm">RESULT</div>` +
@@ -99,7 +101,7 @@ if (resEv) {
 // user 2026-12-20: the query on top (under the title), the tables below it
 const LH = 58, edH = 86 + S.lines.length * LH + 20, edTop = 350;
 $('#ed').style.top = edTop + 'px'; $('#ed').style.height = edH + 'px';
-const areaH = resEv ? resTop + 38 + 48 + resEv.rows.length * 70 + 8 : tH;
+const areaH = tTop + tH;
 const areaTop = edTop + edH + 40, avail = 1920 - 140 - areaTop, spanW = n * W + (n - 1) * GAP;
 const scale = Math.min(1.2, avail / areaH, 1040 / spanW);   // fill the space between the editor and the bottom
 area.style.top = (areaTop + Math.max(0, (avail - areaH * scale) / 2)) + 'px';
