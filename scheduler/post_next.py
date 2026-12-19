@@ -38,6 +38,7 @@ def trim_hashtags(caption, limit=MAX_TAGS):
 
 
 def fill_hashtags(caption, post_id=""):
+    caption = re.sub(r"\[\[|\]\]|\*\*", "", caption)  # slide highlight markup must not reach the caption (SQL151)
     if post_id[3:].isdigit() and int(post_id[3:]) >= FEW_TAGS_FROM:
         return trim_hashtags(caption)  # user 2026-12-13: keep the AI's own hashtags as they are (no top-up, max 30)
     caption = trim_hashtags(caption)
