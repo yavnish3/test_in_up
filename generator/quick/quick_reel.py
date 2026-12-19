@@ -594,6 +594,7 @@ def make_quick(item, out_root):
     qid = item["qid"]
     wd = os.path.join(out_root, f"quick_{qid}")
     plan, spec = ask_plan(item)
+    plan["cover_at"] = round(spec["intro"] - 0.5, 2)  # cover = the topic card (question typed, no answer) - user 2026-12-20
     os.makedirs(wd, exist_ok=True)
     json.dump(plan, open(os.path.join(wd, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"  quick reel {qid}: {len(plan['tables'])} table(s), mode {spec['mode']}, {spec['dur']} s", flush=True)

@@ -716,9 +716,10 @@ def sync_quick_csv():
             continue
         plan = json.load(open(os.path.join(QUICK_DIR, name), encoding="utf-8"))
         if plan.get("uploaded") and plan.get("caption"):
-            rows.append({"id": qid, "topic": plan.get("topic", ""), "caption": plan["caption"], "dur": plan.get("dur", 12)})
+            rows.append({"id": qid, "topic": plan.get("topic", ""), "caption": plan["caption"], "dur": plan.get("dur", 12),
+                         "cover": plan.get("cover_at", 2.5)})
     with open(QUICK_CSV, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["id", "topic", "caption", "dur"])
+        w = csv.DictWriter(f, fieldnames=["id", "topic", "caption", "dur", "cover"], extrasaction="ignore")
         w.writeheader()
         w.writerows(sorted(rows, key=lambda r: r["id"]))
 

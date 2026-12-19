@@ -101,9 +101,9 @@ def post_quick(base, user_id, token, media, post_id, item):
     video_url = f"{media}/video/upload/insta/quick/{post_id}.mp4"
     if not reachable(video_url):
         raise SystemExit(f"Quick reel not found on Cloudinary: {video_url}")
-    dur = float(item.get("dur") or 12)
+    cover = float(item.get("cover") or 2.5)  # cover = the topic card with the question (no answer spoiler)
     container_id = create_container(base, user_id, token, item["caption"], video_url=video_url,
-                                    thumb_offset=max(0, dur - 2.2) * 1000)  # cover = the finished result
+                                    thumb_offset=cover * 1000)
     wait_until_ready(base, container_id, token)
     return publish(base, user_id, token, container_id)
 
