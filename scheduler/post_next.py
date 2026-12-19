@@ -89,14 +89,12 @@ def reel_queue():
 
 
 def quick_queue():
-    """Quick reels (10-15 s, no voice). One goes up only after its topic's full reel is posted, because its caption
-    sends people to that reel + carousel on the profile."""
+    """Quick SQL series QUK001, QUK002, ... (10-30 s, no voice, one famous interview question each)."""
     path = os.path.join(HERE, "quick_posts.csv")
     if not os.path.exists(path):
         return {}
-    reels = load_posted("reel")
     with open(path, encoding="utf-8-sig") as f:
-        return {r["id"].strip(): r for r in csv.DictReader(f) if r["id"].strip() in reels}
+        return {r["id"].strip(): r for r in csv.DictReader(f) if r["id"].strip()}
 
 
 def post_quick(base, user_id, token, media, post_id, item):

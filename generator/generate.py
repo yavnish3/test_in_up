@@ -699,32 +699,7 @@ def make_reel_for(c):
 
 
 QUICK_CSV = os.path.join(SCHED, "quick_posts.csv")
-QUICK_FROM, QUICK_PER_RUN = 152, 3
-
-
-def make_quick_for(c):
-    """Quick reel (10-15 s, no voice, music): the query typed line by line, the tables change at every line.
-    Only for interview QUERY questions; every on-screen state comes from DuckDB (generator/quick/quick_reel.py)."""
-    pid = c["id"]
-    try:
-        sys.path.insert(0, os.path.join(HERE, "quick"))
-        from quick_reel import make_quick
-        video, plan = make_quick(c, OUT)
-        upload(video, f"insta/quick/{pid}", "insta/quick", "video")
-        os.makedirs(os.path.join(CONTENT, "quick"), exist_ok=True)
-        plan.pop("_needs_sub", None)
-        caption = re.sub(r"(Part\s*\d+)\s*/\s*\d+", r"\1", (plan.get("caption") or c["caption"]).strip())
-        plan["caption"] = ensure_comment(caption, c["part"])
-        dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video],
-                             capture_output=True, text=True).stdout.strip() or "12"
-        plan["dur"], plan["topic"], plan["uploaded"] = round(float(dur), 2), c["topic"], True
-        json.dump(plan, open(os.path.join(CONTENT, "quick", f"{pid}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        sync_quick_csv()
-        print(f"{pid}: quick reel ready", flush=True)
-        return True
-    except Exception as e:  # noqa: BLE001 - a quick reel must never stop the post / reel
-        print(f"{pid}: quick reel failed ({type(e).__name__}: {e})", flush=True)
-        return False
+QUICK_DIR = os.path.join(CONTENT, "quick")
 
 
 def sync_quick_csv():
@@ -735,51 +710,67 @@ def sync_quick_csv():
         with open(QUICK_CSV, encoding="utf-8-sig") as f:
             rows = list(csv.DictReader(f))
         have = {r["id"] for r in rows}
-    qdir = os.path.join(CONTENT, "quick")
-    for name in sorted(os.listdir(qdir)) if os.path.isdir(qdir) else []:
-        pid = name[:-5]
-        if not name.endswith(".json") or pid in have:
+    for name in sorted(os.listdir(QUICK_DIR)) if os.path.isdir(QUICK_DIR) else []:
+        qid = name[:-5]
+        if not re.fullmatch(r"QUK\d{3}\.json", name) or qid in have:
             continue
-        plan = json.load(open(os.path.join(qdir, name), encoding="utf-8"))
+        plan = json.load(open(os.path.join(QUICK_DIR, name), encoding="utf-8"))
         if plan.get("uploaded") and plan.get("caption"):
-            rows.append({"id": pid, "topic": plan.get("topic", ""), "caption": plan["caption"], "dur": plan.get("dur", 12)})
+            rows.append({"id": qid, "topic": plan.get("topic", ""), "caption": plan["caption"], "dur": plan.get("dur", 12)})
     with open(QUICK_CSV, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["id", "topic", "caption", "dur"])
         w.writeheader()
         w.writerows(sorted(rows, key=lambda r: r["id"]))
 
 
-def quick_safely():
+def make_next_quick():
+    """Quick SQL series (user 2026-12-20): QUK001, QUK002, ... one FAMOUS interview question each, picked daily
+    (generator/quick/quick_reel.py FAMOUS, then the AI). 10-30 s, no voice; every on-screen state from DuckDB and
+    the query checked against an independent AI solution on random data."""
+    sys.path.insert(0, os.path.join(HERE, "quick"))
+    from quick_reel import make_quick, pick_topic
+    os.makedirs(QUICK_DIR, exist_ok=True)
+    done = sorted(n for n in os.listdir(QUICK_DIR) if re.fullmatch(r"QUK\d{3}\.json", n))
+    covered = [json.load(open(os.path.join(QUICK_DIR, n), encoding="utf-8")).get("topic", "") for n in done]
+    fpath = os.path.join(QUICK_DIR, "_failed.json")
+    failed = json.load(open(fpath, encoding="utf-8")) if os.path.exists(fpath) else {}
+    topic = pick_topic(covered, failed)
+    if not topic:
+        return print("quick reel: no topic left", flush=True)
+    n = len(done) + 1
+    qid = f"QUK{n:03d}"
+    print(f"{qid}: quick reel on {topic!r}", flush=True)
     try:
-        make_missing_quick()
+        video, plan = make_quick({"qid": qid, "n": n, "topic": topic}, OUT)
+        upload(video, f"insta/quick/{qid}", "insta/quick", "video")
+        dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video],
+                             capture_output=True, text=True).stdout.strip() or "12"
+        plan["caption"] = re.sub(r"\[\[|\]\]|\*\*", "", plan.get("caption", "")).strip()
+        plan["dur"], plan["uploaded"] = round(float(dur), 2), True
+        json.dump(plan, open(os.path.join(QUICK_DIR, f"{qid}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        sync_quick_csv()
+        print(f"{qid}: quick reel ready ({topic})", flush=True)
+    except Exception as e:  # noqa: BLE001
+        failed[topic] = failed.get(topic, 0) + 1
+        json.dump(failed, open(fpath, "w", encoding="utf-8"), indent=1)
+        print(f"{qid}: quick reel failed ({type(e).__name__}: {e}); topic tries {failed[topic]}/2", flush=True)
+
+
+def quick_safely():
+    """One quick reel is posted a day: make one only while fewer than 3 are waiting (2 when none is)."""
+    try:
+        sync_quick_csv()
+        posted = set()
+        path = os.path.join(SCHED, "posted_quick.csv")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                posted = {r["id"] for r in csv.DictReader(f)}
+        with open(QUICK_CSV, encoding="utf-8-sig") as f:
+            waiting = [r["id"] for r in csv.DictReader(f) if r["id"] not in posted]
+        for _ in range(0 if len(waiting) >= 3 else 2 if not waiting else 1):
+            make_next_quick()
     except Exception as e:  # noqa: BLE001 - quick reels must never break the Generate run
         print(f"quick reels skipped ({type(e).__name__}: {e})", flush=True)
-
-
-def quick_wanted(c):
-    return int(c["id"][3:]) >= QUICK_FROM and c.get("qtype") == "query"
-
-
-def make_missing_quick():
-    """Backfill: quick reels for queued / posted interview query topics that do not have one yet (oldest first)."""
-    sync_quick_csv()
-    have = set()
-    if os.path.exists(QUICK_CSV):
-        with open(QUICK_CSV, encoding="utf-8-sig") as f:
-            have = {r["id"] for r in csv.DictReader(f)}
-    done = 0
-    for name in sorted(os.listdir(CONTENT)):
-        pid = name[:-5]
-        if done >= QUICK_PER_RUN or not (name.endswith(".json") and pid[3:].isdigit()) or pid in have:
-            continue
-        path = os.path.join(CONTENT, name)
-        c = json.load(open(path, encoding="utf-8"))
-        if not quick_wanted(c) or c.get("quick_tries", 0) >= MAX_REEL_TRIES:
-            continue
-        done += 1
-        if not make_quick_for(c):
-            c["quick_tries"] = c.get("quick_tries", 0) + 1
-            json.dump(c, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 FIX_QUEUE = os.path.join(SCHED, "fix_queue.json")

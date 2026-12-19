@@ -14,9 +14,9 @@ REPO_ROOT = os.path.dirname(HERE)
 # user 2026-12-13: 4 fixed peak times a day (IST 09:00, 13:00, 18:00, 21:00), reel + its carousel together.
 # A run waits at most BUDGET, then hands over to the next run (2-3 runs between slots); posting happens only at a slot.
 TIMES = {"reel": [(2, 30), (7, 30), (12, 30), (16, 0)]}  # IST 08:00, 13:00, 18:00, 21:30 (best hours in our data)
-# user 2026-12-20: quick reels (10-15 s, no voice) at 08:00 + 13:00, full reels (+ their carousel) at 18:00 + 21:30.
-# A quick slot with no quick reel ready posts a full reel instead, so no slot stays empty.
-SLOT_KIND = {(2, 30): "quick", (7, 30): "quick", (12, 30): "reel", (16, 0): "reel"}
+# user 2026-12-20: ONE Quick SQL reel a day (QUK series, 10-30 s, no voice) at 08:00; full reels (+ their carousel)
+# at 13:00, 18:00 + 21:30. A quick slot with no quick reel ready posts a full reel instead, so no slot stays empty.
+SLOT_KIND = {(2, 30): "quick", (7, 30): "reel", (12, 30): "reel", (16, 0): "reel"}
 MIN_SLOT_GAP = timedelta(hours=2, minutes=30)
 EVERY = {}
 POLL = 300
