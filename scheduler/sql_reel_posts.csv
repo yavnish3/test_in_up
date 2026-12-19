@@ -1958,3 +1958,17 @@ SQL Series · Part 191
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #backend #programming #interviewtips",
+SQL192,Interview Prep,Mutual Friends,,Part 192 | Mutual Friends,"Alice aur Bob ke Mutual Friends? 🤝
+
+INTERSECT operator do result sets ka common part dhoondhne ke liye perfect hai. Interview mein ye set theory ka logic pakka pucha jata hai!
+
+✅ INTERSECT common rows nikalta hai
+✅ MySQL 8.0.31+ required
+✅ Both SELECT queries must match columns
+
+💬 Comment karo: Agar Alice, Bob aur Priya teeno ke mutual friends chahiye, toh kya query likhoge?
+
+SQL Series · Part 192
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #mysql #interviewprep",

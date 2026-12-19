@@ -2863,5 +2863,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL192": {
+  "caption": "Alice aur Bob ke mutual friends kaise dhoondein? 👥\n\nIs post mein:\n✅ Mutual friends logic (intersection)\n✅ INTERSECT operator ka use\n✅ Clause-by-clause breakdown\n✅ Dry run with real IDs\n\n💬 Comment karo: Agar INTERSECT ki jagah JOIN use karein, toh kaunsa JOIN lagega?\n\nSQL Series · Part 192\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #programming #mysql #postgresql",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }
