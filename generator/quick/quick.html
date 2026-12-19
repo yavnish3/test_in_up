@@ -96,11 +96,13 @@ if (resEv) {
       r.map(v => `<span style="color:${resEv.color[i] >= 0 ? PAL[resEv.color[i] % PAL.length] : 'var(--ink)'}">${esc(v)}</span>`).join('') + `<i class="x"></i></div>`).join('') + `</div></div>`);
 }
 // editor at the bottom; the table area shrinks if it would run into it
-const LH = 58, edH = 86 + S.lines.length * LH + 20, edTop = 1920 - 150 - edH;
+// user 2026-12-20: the query on top (under the title), the tables below it
+const LH = 58, edH = 86 + S.lines.length * LH + 20, edTop = 350;
 $('#ed').style.top = edTop + 'px'; $('#ed').style.height = edH + 'px';
 const areaH = resEv ? resTop + 38 + 48 + resEv.rows.length * 70 + 8 : tH;
-const avail = edTop - 40 - 360, spanW = n * W + (n - 1) * GAP, scale = Math.min(1.2, avail / areaH, 1040 / spanW);   // fill the space between title and editor
-area.style.top = (360 + Math.max(0, (avail - areaH * scale) / 2)) + 'px';
+const areaTop = edTop + edH + 40, avail = 1920 - 140 - areaTop, spanW = n * W + (n - 1) * GAP;
+const scale = Math.min(1.2, avail / areaH, 1040 / spanW);   // fill the space between the editor and the bottom
+area.style.top = (areaTop + Math.max(0, (avail - areaH * scale) / 2)) + 'px';
 area.style.transform = `scale(${scale})`;
 
 // syntax colours for the typed lines
