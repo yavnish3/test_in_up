@@ -407,8 +407,13 @@ R.beats.forEach((b, bi) => {
     const hk = document.querySelector(`#v-${id} .hk`), tz = document.getElementById(`${id}-tz`);
     const bottom = hk.offsetTop + hk.offsetHeight;
     tz.style.top = Math.max(600, bottom + 40) + 'px';
+    const longest = Math.max(...[...tz.querySelectorAll('.cl')].map(l => l.textContent.length));  // long SQL line -> smaller font
+    const fs = Math.max(26, Math.min(40, Math.floor(730 / (Math.max(1, longest) * 0.62))));
+    tz.querySelectorAll('.cl').forEach(l => { l.style.fontSize = fs + 'px'; l.style.lineHeight = Math.round(fs * 1.45) + 'px'; });
     const ivs = document.getElementById(`${id}-iv`);
     if (ivs) ivs.style.top = (tz.offsetTop + tz.offsetHeight + 40) + 'px';
+    const emo = document.getElementById(`${id}-e`);  // sticker emoji next to the stamp, never on the card
+    if (emo) { emo.style.top = (tz.offsetTop + tz.offsetHeight + 30) + 'px'; emo.style.right = '90px'; }
   }
   document.querySelectorAll(`[id^="${id}-sq"]`).forEach(el => {  // long SQL: shrink until it fits in 2 lines
     let f = parseFloat(el.style.fontSize) || 34;
@@ -464,7 +469,8 @@ Reel.build(R2 => {
       const t0 = Math.max(0.05, lead(0) - 0.1);
       master.fromTo('#flash', { opacity: 0.35 }, { opacity: 0, duration: 0.25, immediateRender: false }, t0);
       master.to('#stage', { x: 18, duration: 0.05, yoyo: true, repeat: 5 }, t0 + 0.05);
-      add(`<div class="burst" id="hook-burst" style="left:760px;top:980px">${esc(P.cover_sticker || '🔥')}</div>`);
+      const tzc = document.getElementById(`${b.id}-tz`);  // with a teaser card the burst goes below it, not on it
+      add(`<div class="burst" id="hook-burst" style="left:760px;top:${tzc ? tzc.offsetTop + tzc.offsetHeight + 40 : 980}px">${esc(P.cover_sticker || '🔥')}</div>`);
       master.fromTo('#hook-burst', { opacity: 0, scale: 0.2, y: 40 }, { opacity: 1, scale: 1.4, y: 0, duration: 0.3, ease: 'back.out(3)', immediateRender: false }, t0 + 0.1);
       master.to('#hook-burst', { opacity: 0, y: -200, rotate: 25, duration: 0.9, ease: 'power1.in' }, t0 + 0.7);
     }
