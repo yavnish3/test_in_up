@@ -1944,3 +1944,17 @@ SQL Series · Part 190
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #backend #developer #coding",
+SQL191,Interview Prep,Overlapping Shifts,,Part 191 | Overlapping Shifts,"Shift timing overlap? Ye logic kabhi fail nahi hoga 🕒
+
+✅ Overlap means time windows intersect hona
+✅ Self JOIN comparison ka asli weapon hai
+✅ id1 < id2 fixes duplicate pairs issue
+✅ Magic Condition: S1 < E2 AND S2 < E1
+
+💬 Comment karo: Agar boundary touch ko overlap maanna ho toh kaunsa operator use karenge?
+
+SQL Series · Part 191
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #interviewtips",
