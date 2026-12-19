@@ -192,3 +192,4 @@ SQL190,Interview Prep,What is Surrogate Key,"Surrogate = Artificial unique ID �
 SQL191,Interview Prep,Overlapping Shifts,"Overlapping shift = windows match hona 🕒, Self JOIN logic ka asli hero hai, Condition: S1 < E2 AND S2 < E1, id1 < id2 se result clean rehta hai ✨",
 SQL192,Interview Prep,Mutual Friends,"INTERSECT common rows nikalta hai, Dono lists alag-alag select karo, Sirf friend_id compare karna zaroori, MySQL < 8.0.31 mein INNER JOIN use karo",
 SQL193,Interview Prep,WHERE vs ON filter,"ON = filter during join process, WHERE = filter after the join result, LEFT JOIN + WHERE = INNER JOIN trap, Output row count dono mein alag ho sakti hai",
+SQL194,Interview Prep,New vs Old Customers,"History ke liye MIN() OVER best hai, New: current_date = first_date, Old: current_date > first_date, Aggregation ke liye CASE WHEN use karo",
