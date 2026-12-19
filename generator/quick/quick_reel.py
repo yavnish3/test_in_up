@@ -22,9 +22,10 @@ sys.path.insert(0, GEN)
 sys.path.insert(0, os.path.join(GEN, "reel"))
 
 FPS = 30
+JOINISH = ("FROM", "JOIN", "LEFT JOIN", "RIGHT JOIN", "INNER JOIN", "CROSS JOIN")
 STEP = 2.2       # seconds between two typed lines
 CHAR = 0.045     # typing speed: seconds per character
-KW = r"(SELECT|FROM|LEFT JOIN|RIGHT JOIN|INNER JOIN|CROSS JOIN|JOIN|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT)"
+KW = r"(SELECT|FROM|LEFT JOIN|RIGHT JOIN|INNER JOIN|CROSS JOIN|JOIN|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|AND|OR)\b"
 
 PROMPT = """You plan a QUICK REEL (10-15 s, NO voice, only music) for an Instagram SQL interview series.
 Style: the query is typed one clause per line at the bottom; the tables above change at every line, so the viewer
@@ -39,12 +40,15 @@ Rules:
   1 table: <= 3 columns, 4-5 rows. 2 tables: <= 3 columns each, 3-5 rows. 3 tables: <= 2 columns each, 3-4 rows.
   Cell values <= 8 characters; numbers as plain numbers (90, 75000); NULL as null.
 - The query: 3-8 lines (as long as the real answer needs), ONE clause per line, each line <= 34 characters, starting with exactly one of
-  SELECT / FROM / JOIN / LEFT JOIN / CROSS JOIN / WHERE / GROUP BY / HAVING / ORDER BY / LIMIT (SELECT first).
+  SELECT / FROM / JOIN / LEFT JOIN / CROSS JOIN / WHERE / GROUP BY / HAVING / ORDER BY / LIMIT (SELECT first),
+  or AND / OR to continue the WHERE / HAVING / ON condition of the line above (one condition per line).
+  NEVER drop a condition of the real answer (e.g. Consecutive Numbers needs BOTH l1.num = l2.num AND l2.num = l3.num).
   A JOIN line holds its ON condition, a HAVING / WHERE line holds its whole subquery on the SAME line
   (e.g. "HAVING COUNT(DISTINCT pid) = (SELECT COUNT(*) FROM products)", such a line may be up to 50 characters).
   Short table aliases (o, c, p). Standard SQL that runs in DuckDB.
 - No CTE, no window functions, no subquery - unless the question cannot be solved without one (then one short line).
-- Solve it the SAME way as the carousel's query (same idea / same trick), only shorter. Never hard-code a number that
+- Solve it the SAME way as the carousel's query (same idea / same trick) and use the SAME table and column
+  names as the carousel query: your query is checked against it on random data. Never hard-code a number that
   the real answer computes (e.g. "= 2" instead of "= (SELECT COUNT(*) FROM products)").
 - The result: 1-4 rows, <= 3 columns, and it must answer the question.
 - Choose the data so every line visibly changes something: a WHERE removes 1-2 rows, a LEFT JOIN has 1 unmatched row,
@@ -132,6 +136,9 @@ def check_plan(plan):
             raise ValueError(f'line "{l}" is too long (34 characters, 50 with a subquery)')
         if l.count("(") != l.count(")"):
             raise ValueError(f'line "{l}": keep a subquery / function call on ONE line (brackets must close on the same line)')
+    for a, b in zip(lines, lines[1:]):
+        if kind(b) in ("AND", "OR") and kind(a) not in ("WHERE", "HAVING", "JOIN", "LEFT JOIN", "INNER JOIN", "RIGHT JOIN", "AND", "OR"):
+            raise ValueError(f'line "{b}": AND / OR must follow a WHERE / HAVING / JOIN ... ON line')
     if kind(lines[0]) != "SELECT" or any(kind(l) == "SELECT" for l in lines[1:]):
         raise ValueError("SELECT only on the first line; a subquery stays on the line of its clause")
     q = " ".join(lines)
@@ -151,6 +158,55 @@ def check_plan(plan):
     if not 1 <= len(rows) <= 4 or len(cur.description) > 3:
         raise ValueError(f"the result must be 1-4 rows and <= 3 columns, it is {len(rows)} rows x {len(cur.description)} columns")
     return db
+
+
+# ---------------------------------------------------------------- same answer as the real (carousel) query
+
+def rows_of(db, sql):
+    return sorted(tuple(show(v) for v in r) for r in db.execute(sql).fetchall())
+
+
+def random_plan(plan, seed):
+    """Same tables / columns, 8-10 rows mixed from each column's own values (+ small number changes)."""
+    import random
+    rnd = random.Random(seed)
+    out = {**plan, "tables": []}
+    for t in plan["tables"]:
+        cols = list(zip(*t["rows"]))
+        rows = []
+        for _ in range(rnd.randint(8, 10)):
+            row = []
+            for vals in cols:
+                v = rnd.choice(vals)
+                n = num(v)
+                if n is not None and rnd.random() < 0.3 and str(v).lower() != "null":
+                    v = int(n) + rnd.choice([-1, 1, 2]) if float(n).is_integer() else round(n + rnd.choice([-1, 1]), 2)
+                row.append(v)
+            rows.append(row)
+        out["tables"].append({**t, "rows": rows + [list(r) for r in t["rows"]]})
+    return out
+
+
+def same_answer(plan, ref_sql, tries=5):
+    """The quick query must give the SAME result as the verified carousel query, on the reel's own tables and on
+    random mixes of them - so a dropped condition (e.g. half of Consecutive Numbers' WHERE) is caught."""
+    ref = re.sub(r";\s*$", "", ref_sql.strip())
+    mine = "\n".join(plan["lines"])
+    if re.search(r"\bLIMIT\b|\bTOP\b", ref + mine, re.I):
+        tries = 0  # ties on random data make LIMIT answers ambiguous: check on the reel's own tables only
+    for k in range(tries + 1):
+        p = plan if k == 0 else random_plan(plan, k)
+        db = load_db({**p, "tables": [dict(t, columns=list(t["columns"])) for t in p["tables"]]})
+        try:
+            want = rows_of(db, ref)
+        except Exception as e:  # noqa: BLE001
+            raise ValueError("use the SAME table and column names as the carousel query, so I can check your query "
+                             f"against it (the carousel query does not run on your tables: {str(e).splitlines()[0][:100]})")
+        got = rows_of(db, mine)
+        if got != want:
+            where = "your tables" if k == 0 else "other data with the same columns"
+            raise ValueError(f"on {where} your query returns {got[:4]} but the real answer (carousel query) returns "
+                             f"{want[:4]}: a condition or step of the real answer is missing - keep ALL of its logic")
 
 
 # ---------------------------------------------------------------- what happens on screen at each line
@@ -182,6 +238,10 @@ def aliases(plan, lines):
 def build_events(plan, db):
     lines = plan["lines"]
     kinds = [kind(l) for l in lines]
+    for i, k in enumerate(kinds):  # an AND / OR line belongs to the clause above it
+        if k in ("AND", "OR") and i:
+            kinds[i] = kinds[i - 1]
+    cont = [kind(l) in ("AND", "OR") for l in lines]
     al, base = aliases(plan, lines)
     base_t = al[base]
     agg = re.search(r"\b(COUNT|SUM|AVG|MIN|MAX)\s*\(|\bOVER\s*\(|\(\s*SELECT", " ".join(lines), re.I)
@@ -205,6 +265,8 @@ def build_events(plan, db):
         t = fx[i]
         if k == "FROM":
             ev.append({"t": t, "do": "focus", "table": base_t})
+        elif k in ("JOIN", "LEFT JOIN", "INNER JOIN", "RIGHT JOIN", "CROSS JOIN") and cont[i]:
+            continue  # an extra ON condition: the links of the JOIN line above stay
         elif k in ("JOIN", "LEFT JOIN", "INNER JOIN", "RIGHT JOIN", "CROSS JOIN"):
             new = None
             mj = re.search(r"\bJOIN\s+(\w+)(?:\s+(?:AS\s+)?(\w+))?", l, re.I)
@@ -218,7 +280,8 @@ def build_events(plan, db):
                 continue
             refs = [a.lower() for a in re.findall(r"(\w+)\.\w+", l.split(" ON ", 1)[-1] if re.search(r"\bON\b", l, re.I) else "")]
             left = next((a for a in refs if a != new and a in al), base)
-            q = f"SELECT {rid(left)}, {rid(new)} " + "\n".join(x for x in upto(i) if kind(x) != "WHERE")
+            q = f"SELECT {rid(left)}, {rid(new)} " + "\n".join(x for j, x in enumerate(lines)
+                                                              if j <= i and kinds[j] in JOINISH)
             pairs = db.execute(q).fetchall()
             ev.append({"t": t, "do": "links", "a": al[left], "b": al[new],
                        "pairs": [[int(x), int(y)] for x, y in pairs if x is not None and y is not None],
@@ -369,6 +432,8 @@ def ask_plan(post, tries=3):
             codes = [x.get("code", "") for x in post.get("slides", []) if x.get("type") == "code" and x.get("code")]
             plan["_needs_sub"] = bool(codes and re.search(r"\(\s*SELECT\s+COUNT", codes[-1], re.I))
             db = check_plan(plan)
+            if codes:
+                same_answer(plan, codes[-1])
             try:
                 spec = build_events(plan, db)
             except Exception as e:  # noqa: BLE001 - a DuckDB error in a step query: let the AI simplify
