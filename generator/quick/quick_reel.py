@@ -39,7 +39,7 @@ KW = r"(SELECT|FROM|LEFT JOIN|RIGHT JOIN|INNER JOIN|CROSS JOIN|JOIN|WHERE|GROUP 
 PROMPT = """You plan a QUICK REEL (10-30 s, NO voice, only music) for the Instagram series "Quick SQL" by @the30secdev:
 every day one FAMOUS SQL interview question, solved on screen. EVERYTHING is in plain ENGLISH (no Hindi / Hinglish words). Style: the query is typed one clause per line at the
 bottom; the tables above change at every line, so the viewer SEES what each clause does. Return ONLY JSON:
-{"title": "<= 22 chars: the question as a short title, ONE word in [[ ]], e.g. 'Top [[2]] IT Salaries'",
+{"title": "<= 24 letters (the [[ ]] brackets do not count; never cut a word): the question as a short title, ONE word in [[ ]], e.g. 'Top [[2]] IT Salaries'",
  "sub": "<= 30 chars English teaser, no emoji, e.g. 'Watch the table change'",
  "ask": "<= 70 chars: the question in simple English, shown big at the start, e.g. 'Who earns the 2nd highest salary in each dept?'",
  "question": "the exact interview question in English, <= 200 chars, unambiguous (what to return, ties, order)",
