@@ -101,9 +101,13 @@ def post_quick(base, user_id, token, media, post_id, item):
     video_url = f"{media}/video/upload/insta/quick/{post_id}.mp4"
     if not reachable(video_url):
         raise SystemExit(f"Quick reel not found on Cloudinary: {video_url}")
-    cover = float(item.get("cover") or 2.5)  # cover = the topic card with the question (no answer spoiler)
+    cover_url = f"{media}/image/upload/insta/thumbnails/{post_id}.jpg"  # designed cover, like the full reels
+    if not reachable(cover_url):
+        cover_url = None
+        print(f"Warning: no cover at insta/thumbnails/{post_id}.jpg, using the topic-card frame")
+    cover = float(item.get("cover") or 2.5)
     container_id = create_container(base, user_id, token, item["caption"], video_url=video_url,
-                                    thumb_offset=cover * 1000)
+                                    cover_url=cover_url, thumb_offset=cover * 1000)
     wait_until_ready(base, container_id, token)
     return publish(base, user_id, token, container_id)
 
@@ -229,7 +233,7 @@ def delete_from_cloudinary(kind, post_id, item, media):
     cloud = media.rstrip("/").rsplit("/", 1)[-1]
     if kind == "quick":  # shared with the YouTube loop: delete only what is on both
         both = posted_on_both("quick")
-        groups = {"video": [f"insta/quick/{i}" for i in both]} if both else {}
+        groups = {"video": [f"insta/quick/{i}" for i in both], "image": [f"insta/thumbnails/{i}" for i in both]} if both else {}
     elif kind == "reel":
         both = posted_on_both()
         groups = {"video": [f"insta/reel/{i}" for i in both], "image": [f"insta/thumbnails/{i}" for i in both]}

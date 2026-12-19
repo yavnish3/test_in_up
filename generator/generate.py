@@ -744,6 +744,10 @@ def make_next_quick():
     try:
         video, plan = make_quick({"qid": qid, "n": n, "topic": topic}, OUT)
         upload(video, f"insta/quick/{qid}", "insta/quick", "video")
+        cover = plan.pop("cover_jpg", None)
+        if cover and os.path.exists(cover):  # designed cover, like the full reels' (insta/thumbnails)
+            upload(cover, f"insta/thumbnails/{qid}", "insta/thumbnails", "image")
+            plan["has_cover"] = True
         dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video],
                              capture_output=True, text=True).stdout.strip() or "12"
         plan["caption"] = re.sub(r"\[\[|\]\]|\*\*", "", plan.get("caption", "")).strip()

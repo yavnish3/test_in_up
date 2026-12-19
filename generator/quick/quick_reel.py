@@ -590,6 +590,20 @@ def ask_plan(item, tries=3):
     raise ValueError("no usable quick-reel plan")
 
 
+def quick_cover(plan, out_jpg):
+    """Designed cover like the full reels' (reel/thumb.html), in English: series pill, title + emoji, topic, query."""
+    import make_reel
+    names = ["neon", "ocean", "fire", "candy", "matrix", "gold"]
+    emo = re.findall(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", (plan.get("caption") or "").split("\n")[0])
+    data = {"part": plan.get("n"), "hook": clean(plan.get("title", "")).rstrip("?") + "?" if "?" in plan.get("title", "") else clean(plan.get("title", "")),
+            "emoji": emo[0] if emo else "⚡", "topic": plan.get("topic", ""),
+            "code": " ".join(plan["lines"])[:150], "theme": make_reel.THEMES[names[(plan.get("n") or 0) % len(names)]],
+            "interview": False, "pill": f"⚡ QUICK SQL<i>·</i>#{plan.get('n')}",
+            "foot": "Save it<i>·</i>Asked in interviews 🔥"}
+    asyncio.run(make_reel.render_thumb(data, out_jpg))
+    return out_jpg
+
+
 def make_quick(item, out_root):
     qid = item["qid"]
     wd = os.path.join(out_root, f"quick_{qid}")
@@ -598,7 +612,12 @@ def make_quick(item, out_root):
     os.makedirs(wd, exist_ok=True)
     json.dump(plan, open(os.path.join(wd, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"  quick reel {qid}: {len(plan['tables'])} table(s), mode {spec['mode']}, {spec['dur']} s", flush=True)
-    return render(spec, wd, qid), plan
+    video = render(spec, wd, qid)
+    try:
+        plan["cover_jpg"] = quick_cover(plan, os.path.join(wd, f"{qid}.jpg"))
+    except Exception as e:  # noqa: BLE001 - no designed cover: the topic-card frame is used instead
+        print(f"  quick cover failed ({e})", flush=True)
+    return video, plan
 
 
 if __name__ == "__main__":
