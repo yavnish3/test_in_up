@@ -150,6 +150,11 @@ Our best hooks so far (views) - match this energy, do not copy:
   1271 "LAST_VALUE ka trap jisme 90% log phaste hain 🪤"
   1269 "Do toppers ke same marks, ab rank pe jhagda 🥈"
   1198 "Grand total ke liye calculator mat uthao 🧾"
+HOOK FORMULA (MUST): the hook's first sentence is built from ONE of these 4 proven viral formulas, filled with THIS
+topic's real problem (fill every <...>; <= 8 words; a statement, not a question). Put the formula you used, exactly as
+written below, in "hook_formula" in the JSON. The story format below still decides the rest of the reel:
+__HOOKS__
+NEVER invent numbers or percentages ("90% log fail", "10x fast") - only numbers that are true or shown on screen.
 The HOOK line follows the format's hook pattern (Hinglish, a bold line):
   - BUG HUNT: "Ye query galat rows de rahi hai, bug dhoondo 👀" -> wrong rows -> find the bug -> fix -> right rows
   - BEFORE / AFTER: "Meri query pehle vs ab" (no made-up timings: show the difference in rows read / steps) -> the slow / wrong way, then the right way, side by side
@@ -175,7 +180,7 @@ queries -> query walkthrough...), and a colour "theme" for the mood of the topic
 "fire" (performance, speed, slow queries), "ocean" (joins, relations), "matrix" (data quality, NULLs,
 cleaning), "gold" (transactions, money, banking), "candy" (functions, strings, dates), "neon" (anything else).
 
-Return JSON: {"format": "one STORY FORMAT name", "plan": "1-2 lines: why this format and these visuals teach THIS topic best", "theme": "...", "beats": [...], "caption": "..."}
+Return JSON: {"format": "one STORY FORMAT name", "hook_formula": "the formula used", "plan": "1-2 lines: why this format and these visuals teach THIS topic best", "theme": "...", "beats": [...], "caption": "..."}
 beats = exactly 7, in this order, ids: "hook", "b1", "b2", "b3", "b4", "galti", "recap"
   hook:  the chosen format's hook line, about the real problem this topic solves (__W_HOOK__ words).
          It also has "teaser": the PAYOFF shown on screen from 0.3 s, before the viewer can scroll away
@@ -260,6 +265,42 @@ WORDS = {"edge": ("10-14", "24-30", "18-24", "14-20", "135-155"),
          "gemini": ("8-11", "18-26", "10-14", "8-12", "90-110")}  # user 2026-12-13: 30-45 s reels
 
 
+
+# Viral hook formulas, adapted to Hinglish SQL from rediumvex/viral-hooks-skill (MIT, 100 formulas / 10 triggers).
+# Open-question hooks (category 06) are left out: our own data says statement / trap hooks win.
+# Each script request shows 4 random ones, so hooks keep changing from reel to reel.
+HOOK_FORMULAS = [
+    ("curiosity", "<topic> ke baare mein ye koi nahi batata"),
+    ("curiosity", "Main saalon tak <X> galat likh raha tha"),
+    ("curiosity", "<topic> ka chhupa hua trap"),
+    ("curiosity", "Interviewer ka favourite trap: <X>"),
+    ("contrarian", "<common habit> band karo, ye likho"),
+    ("contrarian", "Sab <X> karte hain, par <detail> miss kar dete hain"),
+    ("contrarian", "Agar abhi bhi <X> likhte ho, ruk jao"),
+    ("contrarian", "Unpopular opinion: <bold but TRUE claim>"),
+    ("listicle", "<topic> cheat sheet, save kar lo 📌"),
+    ("listicle", "Bas <N> cheezein chahiye <result> ke liye"),
+    ("listicle", "<N> galtiyan jo maine ki, tum mat karna"),
+    ("story", "POV: interviewer ne <X> pooch liya 💀"),
+    ("story", "Ek <X> ne poori report bigaad di"),
+    ("story", "Main galat query production mein bhejne wala tha"),
+    ("negation", "<X> nahi. <Y>."),
+    ("negation", "Problem <X> nahi hai, problem <Y> hai"),
+    ("negation", "Myth: <belief>. Sach: <truth>"),
+    ("negation", "<popular way> yahan kaam nahi karta"),
+    ("specificity", "1 line ka farq: <A> vs <B>"),
+    ("specificity", "<N> clause, poora jawab"),
+    ("confession", "Sach bolun? Main bhi ye galti karta tha"),
+    ("confession", "Real talk: <X> mujhe interview mein phasa chuka hai"),
+]
+
+
+def hook_formulas(k=4):
+    import random
+    pick = random.sample(HOOK_FORMULAS, k)
+    return "\n".join(f'  - [{cat}] "{f}"' for cat, f in pick)
+
+
 def style():
     w = WORDS[ENGINE]
     tone = os.environ.get("REEL_TONE", "").strip()
@@ -270,6 +311,7 @@ def style():
                       "lowkey, sach mein, ekdum, chill) - at least ONE in every beat and 5+ in the whole reel.", base)
     from generate import SQL_FACTS
     base = base.replace("Accuracy rules:\n", "Accuracy rules:\n" + SQL_FACTS + "\n", 1)
+    base = base.replace("__HOOKS__", hook_formulas())
     return (base.replace("__SAYCAP__", SAYCAP[SCRIPT].replace("__TOTAL__", w[4]))
             .replace("__W_HOOK__", w[0]).replace("__W_BEAT__", w[1])
             .replace("__W_GALTI__", w[2]).replace("__W_RECAP__", w[3])
